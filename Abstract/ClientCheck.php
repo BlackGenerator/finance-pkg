@@ -6,8 +6,7 @@
  * Time: 16:50
  */
 
-abstract class Client
+abstract class ClientCheck
 {
-
 
 }
