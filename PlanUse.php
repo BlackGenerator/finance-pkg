@@ -6,8 +6,8 @@
  * Time: 17:21
  */
 /*还款方案实现类*/
-namespace app;
-use app\Finance\RepaymentPlan;
+namespace app\Finance;
+use app\Finance\FinanceInterface\RepaymentPlan;
 
 class PlanUse extends RepaymentPlan
 {
