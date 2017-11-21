@@ -2,6 +2,7 @@
 /**
  * 还款方案类
  */
+namespace app\Finance;
 abstract class RepaymentPlan
 {
     // 最大可还款期数
