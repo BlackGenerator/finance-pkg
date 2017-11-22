@@ -1,22 +1,20 @@
 <?php
 /**
- * 还款方案类
+ * Created by PhpStorm.
+ * User: Administrator
+ * Date: 2017/11/21
+ * Time: 17:21
  */
-abstract class RepaymentPlan
-{
-    // 最大可还款期数
-    private $MaxPeriod;
-    // 最小可还款款期数
-    private $MinPeriod;
-    // 利率（单位：%/月）
-    private $InterestRate;
-    // 逾期率（单位：%/天）
-    private $OverdueRate;
+/*还款方案实现类*/
+namespace app\Finance;
+use app\Finance\FinanceInterface\RepaymentPlan;
 
+class PlanUse extends RepaymentPlan
+{
     /**
      * 设置方案
      *
-    */
+     */
     private function storePlan()
     {
 
@@ -25,7 +23,7 @@ abstract class RepaymentPlan
     /**
      * 获取方案
      *
-    */
+     */
     private function gatPlan()
     {
 
@@ -34,7 +32,7 @@ abstract class RepaymentPlan
     /**
      * 更新方案
      *
-    */
+     */
     private function updatePlan()
     {
 
@@ -43,7 +41,7 @@ abstract class RepaymentPlan
     /**
      * 检查方案
      *
-    */
+     */
     private function checkPlan()
     {
 
@@ -52,7 +50,7 @@ abstract class RepaymentPlan
     /**
      * 删除方案
      *
-    */
+     */
     private function destroyPlan()
     {
 
@@ -61,7 +59,7 @@ abstract class RepaymentPlan
     /**
      * 索引方案
      *
-    */
+     */
     private function indexPlan()
     {
 
