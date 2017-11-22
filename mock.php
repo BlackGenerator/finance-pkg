@@ -28,7 +28,9 @@ function checkRequire(int $argc)
  */
 function checkNum(array $argv)
 {
+    // 移除不需要的单元
     $array = array_shift($argv);
+    // 检查
     if (!$array) {
         return 'Please check array !';
     } else {
