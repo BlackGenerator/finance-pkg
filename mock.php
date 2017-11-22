@@ -5,18 +5,20 @@
  * Date: 2017/11/21
  * Time: 17:24
  */
-use Financing;
-use Repayment;
+// use Financing;
+// use Repayment;
+require "Repayment.php";
+require "Financing.php";
 
 /**
  * 检查是否为空
- * @param array $argv
+ * @param int $argc
  * @return bool|string
+ * @internal param array $argv
  */
-function checkRequire(array $argv)
+function checkRequire(int $argc)
 {
-    $num = count($argv);
-    return $num <= 1 ? 'Please check the parameters !' : true;
+    return $argc <= 1 ? 'Please check the parameters !' : true;
 }
 
 /**
@@ -26,38 +28,47 @@ function checkRequire(array $argv)
  */
 function checkNum(array $argv)
 {
-    foreach ($argv as $key => $value) {
-        return !ctype_digit($value) ? 'Please check the parameter type !' : true;
+    $array = array_shift($argv);
+    if (!$array) {
+        return 'Please check array !';
+    } else {
+        foreach ($array as $key => $value) {
+            return !ctype_digit($value) ? 'Please check the parameter type !' : true;
+        }
     }
 }
 
 /**
  * 检查参数
- * @param array $argv
  * @return bool|string
  */
-function check(array $argv){
-    return checkRequire($argv) && checkNum($argv) ? 'Please check the parameters !' : true;
+function check()
+{
+    return checkRequire($_SERVER['argc']) && checkNum($_SERVER['argv']) ? 'Please check the parameters !' : true;
 }
 
 /**
- * @param array $argv
  * @return string
  */
-function test(array $argv)
+function test()
 {
-    list ($file ,$plan ,$money ,$interest ,$nper) = $argv;
-    $repayment = new \Repayment;
-    $finance = new \Financing;
-    if (in_array($plan ,get_class_methods($repayment),true)){
-        return $repayment->$plan($money,$interest,$nper);
-    }elseif (in_array($plan ,get_class_methods($finance),true)){
-        return $finance->$plan($money,$interest,$nper);
-    }else{
-        return 'Please check the plan !';
+    if (check() !== true) {
+        return check();
+    } else {
+        list ($file, $plan, $money, $interest, $nper) = $_SERVER['argv'];
+        $repayment = new Repayment;
+        $finance = new Financing;
+        if (in_array($plan, get_class_methods($repayment), true)) {
+            return $repayment->$plan($money, $interest, $nper);
+        } elseif (in_array($plan, get_class_methods($finance), true)) {
+            return $finance->$plan($money, $interest, $nper);
+        } else {
+            return 'Please check the plan !';
+        }
     }
 }
-var_dump(test($argv));
+var_dump(test());
+// var_dump(get_class_methods(new Repayment));
 // list ($file ,$plan ,$money ,$interest ,$nper) = $argv;
 // var_dump($file ?? $plan ?? $money ?? $interest ?? $nper);
 /*     
