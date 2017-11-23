@@ -1,7 +1,8 @@
 <?php
 /**
+ * 测试计算公式 仅 CLI 模式可用
  * Created by PhpStorm.
- * User: Administrator
+ * User: dennyellen
  * Date: 2017/11/21
  * Time: 17:24
  */
@@ -58,9 +59,11 @@ function test()
     if (check() !== true) {
         return check();
     } else {
+        // 批量赋值
         list ($file, $plan, $money, $interest, $nper) = $_SERVER['argv'];
         $repayment = new Repayment;
         $finance = new Financing;
+        // 判定方案是否有效
         if (in_array($plan, get_class_methods($repayment), true)) {
             return $repayment->$plan($money, $interest, $nper);
         } elseif (in_array($plan, get_class_methods($finance), true)) {
@@ -71,22 +74,3 @@ function test()
     }
 }
 var_dump(test());
-// var_dump(get_class_methods(new Repayment));
-// list ($file ,$plan ,$money ,$interest ,$nper) = $argv;
-// var_dump($file ?? $plan ?? $money ?? $interest ?? $nper);
-/*     
-    // 批量赋值
-    list ($file ,$plan ,$money ,$interest ,$nper) = $argv;
-    // 判定
-    if($file ?? $plan ?? $money ?? $interest ?? $nper){
-        return true;
-    }else{
-        return false;
-    }
-     */
-// var_dump(checkRequire($argv));
-// function checkNum($carry, $item)
-// {
-//     $carry = ctype_digit($item);
-//     return $carry;
-// }
