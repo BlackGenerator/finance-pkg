@@ -18,7 +18,7 @@ require "Financing.php";
  */
 function checkRequire(int $argc)
 {
-    return $argc <= 1 ? 'Please check the parameters !' : true;
+    return $argc <= 1 ? 'Please check the parameters require!' : true;
 }
 
 /**
@@ -29,13 +29,14 @@ function checkRequire(int $argc)
 function checkNum(array $argv)
 {
     // 移除不需要的单元
-    $array = array_shift($argv);
+    $result = array_shift($argv);
+    $result = array_shift($argv);
     // 检查
-    if (!$array) {
+    if (is_null($result)) {
         return 'Please check array !';
     } else {
-        foreach ($array as $key => $value) {
-            return !ctype_digit($value) ? 'Please check the parameter type !' : true;
+        foreach ($argv as $key => $value) {
+            return is_numeric($value) ? true : 'Please check the parameter type !';
         }
     }
 }
@@ -46,7 +47,7 @@ function checkNum(array $argv)
  */
 function check()
 {
-    return checkRequire($_SERVER['argc']) && checkNum($_SERVER['argv']) ? 'Please check the parameters !' : true;
+    return !checkRequire($_SERVER['argc']) && checkNum($_SERVER['argv']) ? 'Please check the parameters !' : true;
 }
 
 /**
