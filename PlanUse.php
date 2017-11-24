@@ -6,12 +6,12 @@
  * Time: 17:21
  */
 /*回款方案实现类*/
+
 namespace app\Finance;
 
 use app\Finance\FinanceInterface\RepaymentPlan;
 
-
-class PlanUse implements RepaymentPlan
+abstract class PlanUse implements RepaymentPlan
 {
     // 最大可还款期数
     protected $Maxperiod = 36;
@@ -26,55 +26,61 @@ class PlanUse implements RepaymentPlan
      * 获取所有已激活方案
      *
      */
-    public function getActivatePlan(object $model,array $param){
-        $plan = $model->where('plan_status','1')->select();
+    public function getActivatePlan(object $model,array $param)
+    {
+        $plan = $model->where('plan_status','1')->get();
         return $plan;
     }
     /**
      * 获取所有未激活方案
      *
      */
-    public function getNotActivatedPlan(object $model,array $param){
-        $plan = $model->where('plan_status','0')->select();
+    public function getNotActivatedPlan(object $model, array $param)
+    {
+        $plan = $model->where('plan_status','0')->get();
         return $plan;
     }
     /**
      * 获取已激活非续贷方案
      *
      */
-    public function getActivateNotAgainPlan(object $model,array $param){
-        $plan = $model->where('is_again','0')->where('plan_status','1')->select();
+    public function getActivateNotAgainPlan(object $model, array $param)
+    {
+        $plan = $model->where('is_again','0')->where('plan_status','1')->get();
         return $plan;
     }
     /**
      * 获取所有未激活非续贷方案
      *
      */
-    public function getNotActivateNotAgainPlan(object $model,array $param){
-        $plan = $model->where('is_again','0')->where('plan_status','0')->select();
+    public function getNotActivateNotAgainPlan(object $model, array $param)
+    {
+        $plan = $model->where('is_again','0')->where('plan_status','0')->get();
         return $plan;
     }
     /**
      * 获取已激活续贷方案
      *
      */
-    public function getActivateAgainPlan(object $model,array $param){
-        $plan = $model->where('is_again','1')->where('plan_status','1')->select();
+    public function getActivateAgainPlan(object $model, array $param)
+    {
+        $plan = $model->where('is_again','1')->where('plan_status','1')->get();
         return $plan;
     }
     /**
      * 获取未激活续贷方案
      *
      */
-    public function getNotActivateAgainPlan(object $model,array $param){
-        $plan = $model->where('is_again','1')->where('plan_status','0')->select();
+    public function getNotActivateAgainPlan(object $model, array $param)
+    {
+        $plan = $model->where('is_again','1')->where('plan_status','0')->get();
         return $plan;
     }
     /**
      * 更新方案
      *
      */
-    public function updatePlan(object $model,array $param,$id) : bool
+    public function updatePlan(object $model, array $param, $id) : bool
     {
         if($model->where('id',$id)->save($param)){
             return true;
@@ -86,41 +92,36 @@ class PlanUse implements RepaymentPlan
      * 检查方案
      *
      */
-    public function checkPlan(object $model,array $param,$id) : bool
+    public function checkPlan(object $model, array $param, $id) : bool
     {
-        $check = true;
         foreach($param as $par){
             if($par['plan_periods'] > $this->Maxperiod){
-                $check = false;
-                break;
+                return false;
             }
             if($par['plan_periods'] < $this->MINPERIOD){
-                $check = false;
-                break;
+                return false;
             }
-            if($par['plan_interest'] > $this->INTERESTRATE){
-                $check = false;
-                break;
+            if ($par['plan_interest'] > $this->INTERESTRATE) {
+                return false;
             }
             if($par['overdue_rate'] > $this->OVERDUERATE){
-                $check = false;
-                break;
+                return false;
             }
             //如果存在相同的一条，就返回错误
             if($model->where('plan_periods',$par['plan_periods'])->where('plan_type',$par['plan_type'])
                 ->where('plan_interest',$par['plan_interest'])->where('plan_periods',$par['plan_periods'])
+                ->get()
             ){
-                $check = false;
-                break;
+                return false;
             }
         }
-        return $check;
+        return true;
     }
     /**
      * 删除方案
      *
      */
-    public function destroyPlan(object $model,array $param,$id) : bool
+    public function destroyPlan(object $model, array $param, $id) : bool
     {
         if($model->where('id',$id)->delete()){
             return true;
@@ -132,9 +133,9 @@ class PlanUse implements RepaymentPlan
      * 索引方案
      *
      */
-    public function indexPlan(object $model,array $param,$id)
+    public function indexPlan(object $model, array $param, $id)
     {
-        if($result = $model->where('id',$id)->select()){
+        if($result = $model->where('id',$id)->get()){
             return $result;
         }else{
             return false;

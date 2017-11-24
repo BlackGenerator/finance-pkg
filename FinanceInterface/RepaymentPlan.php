@@ -2,8 +2,8 @@
 /**
  * 还款方案类
  */
-namespace app\Finance\FinanceInterface;
 
+namespace app\Finance\FinanceInterface;
 
 interface RepaymentPlan
 {
