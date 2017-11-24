@@ -35,7 +35,7 @@ function checkNum(array $argv)
     if (is_null($result)) {
         return 'Please check array !';
     } else {
-        foreach ($argv as $key => $value) {
+        foreach ($argv as $value) {
             return is_numeric($value) ? true : 'Please check the parameter type !';
         }
     }
@@ -68,7 +68,7 @@ function test()
         } elseif (in_array($plan, get_class_methods($finance), true)) {
             return $finance->$plan($money, $interest, $nper);
         } else {
-            return 'Please check the plan !';
+            return "File :$file Please check the plan !";
         }
     }
 }
