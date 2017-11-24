@@ -12,8 +12,12 @@ interface RepaymentRemind
 {
     /**
      * id索引查询
+     * @param object $Model
+     * @param array $param
+     * @param int $id
+     * @return
      */
-    public function getRepaymentInfoById(object $Model,array $param);
+    public function getRepaymentInfoById(object $Model,array $param, int $id);
     /**
      * 获取所有当前需要首次收费客户
      */
