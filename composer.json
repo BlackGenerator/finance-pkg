@@ -1,0 +1,10 @@
+{
+    "name": "miaoChe/finance",
+    "type": "library",
+    "license": "MIT",
+    "minimum-stability": "dev",
+    "require": {},
+    "autoload": {
+        "psr-4": {"Finance\\": "src/"}
+    }
+}

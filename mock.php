@@ -6,10 +6,9 @@
  * Date: 2017/11/21
  * Time: 17:24
  */
-// use Financing;
-// use Repayment;
-require "Repayment.php";
-require "Financing.php";
+require "vendor/autoload.php";
+use Finance\Util\Financing;
+use Finance\Util\Repayment;
 
 /**
  * 检查是否为空
