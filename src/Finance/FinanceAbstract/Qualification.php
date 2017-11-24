@@ -5,9 +5,9 @@
  * Date: 2017/11/23
  * Time: 14:51
  */
-namespace App\Finance;
+namespace Finance\FinanceAbstract;
 
-use app\Finance\FinanceInterface\QualificationRequirement;
+use Finance\FinanceInterface\QualificationRequirement;
 
 abstract class Qualification implements QualificationRequirement
 {

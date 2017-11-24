@@ -5,30 +5,31 @@
  * Date: 2017/11/23
  * Time: 14:55
  */
+namespace Finance\FinanceAbstract;
 
+use Finance\FinanceInterface\RepaymentRemind;
 
-use app\Finance\FinanceInterface\RepaymentRemind;
-
-class Remind implements RepaymentRemind
+abstract class Remind implements RepaymentRemind
 {
     /**
      * id索引查询
-     * @param object $Model
-     * @param array $param
-     * @param int $id
+     * @param object $model
+     * @param int $key
      * @return
      */
-    public function getRepaymentInfoById(object $Model,array $param, $id)
+    public function getRepaymentInfoById(object $model, int $key)
     {
-        $transform = $Model->where('id',$id)->get();
+        $transform = $model->where('id', $key)->get();
         return $transform;
     }
     /**
      * 获取所有当前需要首次收费客户
+     * @param object $model
+     * @param array $param
      */
-    public function getFirstCharge(object $Model, array $param)
+    public function getFirstCharge(object $model, array $param)
     {
-        $transform = $Model->where('charge_sts' , 1)->get();
+        $transform = $model->where('charge_sts', 1)->get();
         return $transform;
     }
     /**
@@ -68,7 +69,7 @@ class Remind implements RepaymentRemind
      */
     public function seedSMSRemindOverdue(array $param)
     {
-        $transform = $Model->where('charge_sts' , 1)->get();
+        $transform = $model->where('charge_sts' , 1)->get();
         return $transform;
     }
 

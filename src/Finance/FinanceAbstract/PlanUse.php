@@ -9,7 +9,7 @@
 
 namespace app\Finance;
 
-use app\Finance\FinanceInterface\RepaymentPlan;
+use Finance\FinanceInterface\RepaymentPlan;
 
 abstract class PlanUse implements RepaymentPlan
 {

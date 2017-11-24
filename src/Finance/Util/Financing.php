@@ -1,5 +1,6 @@
 <?php
 namespace Finance\Util;
+
 class Financing
 {
     public function getEqualPrincipal($money, $interest, $nper)
