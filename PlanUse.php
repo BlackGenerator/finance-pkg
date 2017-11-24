@@ -6,12 +6,12 @@
  * Time: 17:21
  */
 /*回款方案实现类*/
+
 namespace app\Finance;
 
 use app\Finance\FinanceInterface\RepaymentPlan;
 
-
-class PlanUse implements RepaymentPlan
+abstract class PlanUse implements RepaymentPlan
 {
     // 最大可还款期数
     protected $Maxperiod = 36;
@@ -88,33 +88,27 @@ class PlanUse implements RepaymentPlan
      */
     public function checkPlan(object $model,array $param,$id) : bool
     {
-        $check = true;
         foreach($param as $par){
             if($par['plan_periods'] > $this->Maxperiod){
-                $check = false;
-                break;
+                return false;
             }
             if($par['plan_periods'] < $this->MINPERIOD){
-                $check = false;
-                break;
+                return false;
             }
-            if($par['plan_interest'] > $this->INTERESTRATE){
-                $check = false;
-                break;
+            if ($par['plan_interest'] > $this->INTERESTRATE) {
+                return false;
             }
             if($par['overdue_rate'] > $this->OVERDUERATE){
-                $check = false;
-                break;
+                return false;
             }
             //如果存在相同的一条，就返回错误
             if($model->where('plan_periods',$par['plan_periods'])->where('plan_type',$par['plan_type'])
                 ->where('plan_interest',$par['plan_interest'])->where('plan_periods',$par['plan_periods'])
             ){
-                $check = false;
-                break;
+                return false;
             }
         }
-        return $check;
+        return true;
     }
     /**
      * 删除方案
