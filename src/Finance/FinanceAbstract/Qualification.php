@@ -4,6 +4,7 @@
  * User: Administrator
  * Date: 2017/11/23
  * Time: 14:51
+ * 资质要求类
  */
 namespace Finance\FinanceAbstract;
 
@@ -14,7 +15,7 @@ abstract class Qualification implements QualificationRequirement
     /**
      * id索引查询
      */
-    public function getCustomerProgressById(object $Model, array $param, $id)
+    public function getCustomerProgressById(object $Model, array $param, int $id = null)
     {
         $transformer = $Model->where('id',$id)->get();
         if(!$transformer->isEmpty()){
@@ -25,7 +26,7 @@ abstract class Qualification implements QualificationRequirement
     /**
      * 查询证件是否齐全
      */
-    public function getDocumentsComplete(object $Model, array $param, $id)
+    public function getDocumentsComplete(object $Model, array $param, int $id = null)
     {
         $transformer = $Model->where('id',$id)->where('inputtwo_sts','1')->get();
         if(!$transformer->isEmpty()){

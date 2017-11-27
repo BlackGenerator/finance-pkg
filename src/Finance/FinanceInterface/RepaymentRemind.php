@@ -4,7 +4,7 @@
  * User: Administrator
  * Date: 2017/11/23
  * Time: 10:34
- * 还款提醒类
+ * 还款提醒接口
  */
 namespace Finance\FinanceInterface;
 

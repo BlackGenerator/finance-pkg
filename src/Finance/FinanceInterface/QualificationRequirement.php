@@ -4,7 +4,7 @@
  * User: Administrator
  * Date: 2017/11/23
  * Time: 10:32
- * 资质要求类
+ * 资质要求接口
  */
 namespace Finance\FinanceInterface;
 
@@ -41,22 +41,6 @@ interface QualificationRequirement
      */
     public function getRiskPass(object $model, array $param, $key);
 
-    /**
-     * 查询手续是否办完
-     * @param object $model
-     * @param array $param
-     * @param int $key
-     * @return
-     */
-    public function getProceduresComplete(object $model, array $param, $key);
 
-    /**
-     * 是否确定同意放款
-     * @param object $model
-     * @param array $param
-     * @param int $key
-     * @return
-     */
-    public function getConfirmLenders(object $model, array $param, $key);
 
 }
