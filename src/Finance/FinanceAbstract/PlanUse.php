@@ -1,11 +1,11 @@
 <?php
 /**
+ * 回款方案实现类
  * Created by PhpStorm.
  * User: Administrator
  * Date: 2017/11/21
  * Time: 17:21
  */
-/*回款方案实现类*/
 
 namespace app\Finance;
 
@@ -175,5 +175,4 @@ abstract class PlanUse implements RepaymentPlan
             return false;
         }
     }
-
 }
