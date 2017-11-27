@@ -6,11 +6,11 @@
  * Time: 下午2:30
  */
 
-namespace Finance\Custom;
+namespace Finance\Customer;
 
 use Finance\FinanceAbstract\RepaymentDetail;
 
-class CustomRepaymentDetail extends RepaymentDetail
+class CustomerRepaymentDetail extends RepaymentDetail
 {
     public function setModel(object $model)
     {
