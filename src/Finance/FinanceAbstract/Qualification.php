@@ -14,9 +14,9 @@ abstract class Qualification implements QualificationRequirement
     /**
      * id索引查询
      */
-    public function getCustomerProgressById(object $Model, array $param, $id)
+    public function getCustomerProgressById(object $Model, array $param, int $id)
     {
-        $transformer = $Model->where('id',$id)->get();
+        $transformer = $Model->where('id', $id)->get();
         if(!$transformer->isEmpty()){
             return true;
         }
@@ -25,9 +25,9 @@ abstract class Qualification implements QualificationRequirement
     /**
      * 查询证件是否齐全
      */
-    public function getDocumentsComplete(object $Model, array $param, $id)
+    public function getDocumentsComplete(object $Model, array $param, int $id)
     {
-        $transformer = $Model->where('id',$id)->where('inputtwo_sts','1')->get();
+        $transformer = $Model->where('id', $id)->where('inputtwo_sts', '1')->get();
         if(!$transformer->isEmpty()){
             return true;
         }
@@ -38,7 +38,7 @@ abstract class Qualification implements QualificationRequirement
      */
     public function getRiskPass(object $Model, array $param, $id)
     {
-        $transformer = $Model->where('id',$id)->where('risk_sts','1')->get();
+        $transformer = $Model->where('id', $id)->where('risk_sts', '1')->get();
         if(!$transformer->isEmpty()){
             return true;
         }
@@ -49,7 +49,7 @@ abstract class Qualification implements QualificationRequirement
      */
     public function getProceduresComplete(object $Model, array $param, $id)
     {
-        $transformer = $Model->where('id',$id)->where('fair_sts','1')->get();
+        $transformer = $Model->where('id', $id)->where('fair_sts', '1')->get();
         if(!$transformer->isEmpty()){
             return true;
         }
@@ -60,7 +60,7 @@ abstract class Qualification implements QualificationRequirement
      */
     public function getConfirmLenders(object $Model, array $param, $id)
     {
-        $transformer = $Model->where('id',$id)->where('releasetion_sts','1')->get();
+        $transformer = $Model->where('id', $id)->where('releasetion_sts', '1')->get();
         if(!$transformer->isEmpty()){
             return true;
         }
