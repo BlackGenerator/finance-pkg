@@ -17,7 +17,7 @@ abstract class Qualification implements QualificationRequirement
     public function getCustomerProgressById(object $Model, array $param, int $id)
     {
         $transformer = $Model->where('id', $id)->get();
-        if(!$transformer->isEmpty()){
+        if (!$transformer->isEmpty()) {
             return true;
         }
         return false;
@@ -28,7 +28,7 @@ abstract class Qualification implements QualificationRequirement
     public function getDocumentsComplete(object $Model, array $param, int $id)
     {
         $transformer = $Model->where('id', $id)->where('inputtwo_sts', '1')->get();
-        if(!$transformer->isEmpty()){
+        if (!$transformer->isEmpty()) {
             return true;
         }
         return false;
@@ -39,7 +39,7 @@ abstract class Qualification implements QualificationRequirement
     public function getRiskPass(object $Model, array $param, $id)
     {
         $transformer = $Model->where('id', $id)->where('risk_sts', '1')->get();
-        if(!$transformer->isEmpty()){
+        if (!$transformer->isEmpty()) {
             return true;
         }
         return false;
@@ -50,7 +50,7 @@ abstract class Qualification implements QualificationRequirement
     public function getProceduresComplete(object $Model, array $param, $id)
     {
         $transformer = $Model->where('id', $id)->where('fair_sts', '1')->get();
-        if(!$transformer->isEmpty()){
+        if (!$transformer->isEmpty()) {
             return true;
         }
         return false;
@@ -61,7 +61,7 @@ abstract class Qualification implements QualificationRequirement
     public function getConfirmLenders(object $Model, array $param, $id)
     {
         $transformer = $Model->where('id', $id)->where('releasetion_sts', '1')->get();
-        if(!$transformer->isEmpty()){
+        if (!$transformer->isEmpty()) {
             return true;
         }
         return false;
