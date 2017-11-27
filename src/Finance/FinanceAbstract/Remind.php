@@ -10,6 +10,10 @@ namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\RepaymentRemind;
 
+/**
+ * Class Remind
+ * @package Finance\FinanceAbstract
+ */
 abstract class Remind implements RepaymentRemind
 {
     /**
