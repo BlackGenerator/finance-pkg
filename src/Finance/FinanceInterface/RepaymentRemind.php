@@ -67,6 +67,4 @@ interface RepaymentRemind
      * @return
      */
     public function seedSMSRemindOverdue(array $param);
-
-
 }
