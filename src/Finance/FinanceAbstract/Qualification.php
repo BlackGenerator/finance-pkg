@@ -13,46 +13,32 @@ abstract class Qualification implements QualificationRequirement
 {
     /**
      * id索引查询
-     * @param object $model
-     * @param array $param
-     * @param int $key
-     * @return bool
      */
-    public function getCustomerProgressById(object $model, array $param, int $key)
+    public function getCustomerProgressById(object $Model, array $param, $id)
     {
-        $transformer = $model->where('id', $key)->get();
+        $transformer = $Model->where('id',$id)->get();
         if(!$transformer->isEmpty()){
             return true;
         }
         return false;
     }
-
     /**
      * 查询证件是否齐全
-     * @param object $model
-     * @param array $param
-     * @param int $key
-     * @return bool
      */
-    public function getDocumentsComplete(object $model, array $param, int $key)
+    public function getDocumentsComplete(object $Model, array $param, $id)
     {
-        $transformer = $model->where('id', $key)->where('inputtwo_sts', '1')->get();
+        $transformer = $Model->where('id',$id)->where('inputtwo_sts','1')->get();
         if(!$transformer->isEmpty()){
             return true;
         }
         return false;
     }
-
     /**
      * 查询风控是否通过
-     * @param object $model
-     * @param array $param
-     * @param int|null $key
-     * @return bool
      */
-    public function getRiskPass(object $model, array $param, int $key)
+    public function getRiskPass(object $Model, array $param, $id)
     {
-        $transformer = $model->where('id', $key)->where('risk_sts', '1')->get();
+        $transformer = $Model->where('id',$id)->where('risk_sts','1')->get();
         if(!$transformer->isEmpty()){
             return true;
         }
@@ -61,9 +47,9 @@ abstract class Qualification implements QualificationRequirement
     /**
      * 查询手续是否办完
      */
-    public function getProceduresComplete(object $Model, array $param, int $key)
+    public function getProceduresComplete(object $Model, array $param, $id)
     {
-        $transformer = $Model->where('id', $key)->where('fair_sts', '1')->get();
+        $transformer = $Model->where('id',$id)->where('fair_sts','1')->get();
         if(!$transformer->isEmpty()){
             return true;
         }
@@ -72,9 +58,9 @@ abstract class Qualification implements QualificationRequirement
     /**
      * 是否确定同意放款
      */
-    public function getConfirmLenders(object $Model, array $param, int $key)
+    public function getConfirmLenders(object $Model, array $param, $id)
     {
-        $transformer = $Model->where('id', $key)->where('releasetion_sts', '1')->get();
+        $transformer = $Model->where('id',$id)->where('releasetion_sts','1')->get();
         if(!$transformer->isEmpty()){
             return true;
         }

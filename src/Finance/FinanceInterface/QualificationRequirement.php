@@ -39,7 +39,7 @@ interface QualificationRequirement
      * @param int $key
      * @return
      */
-    public function getRiskPass(object $model, array $param, int $key);
+    public function getRiskPass(object $model, array $param, $key);
 
     /**
      * 查询手续是否办完
@@ -48,7 +48,7 @@ interface QualificationRequirement
      * @param int $key
      * @return
      */
-    public function getProceduresComplete(object $model, array $param, int $key);
+    public function getProceduresComplete(object $model, array $param, $key);
 
     /**
      * 是否确定同意放款
@@ -57,6 +57,6 @@ interface QualificationRequirement
      * @param int $key
      * @return
      */
-    public function getConfirmLenders(object $model, array $param, int $key);
+    public function getConfirmLenders(object $model, array $param, $key);
 
 }
