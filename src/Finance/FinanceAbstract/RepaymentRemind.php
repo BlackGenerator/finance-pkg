@@ -1,5 +1,6 @@
 <?php
 /**
+ * 还款提醒类
  * Created by PhpStorm.
  * User: Administrator
  * Date: 2017/11/23
@@ -8,24 +9,25 @@
  */
 namespace Finance\FinanceAbstract;
 
-use Finance\FinanceInterface\RepaymentRemind;
+use Finance\FinanceInterface\Remind;
+use Finance\FinanceAbstract\RepaymentDetail;
 
 /**
- * Class Remind
+ * Class RepaymentRemind
  * @package Finance\FinanceAbstract
  */
-abstract class Remind implements RepaymentRemind
+abstract class RepaymentRemind implements Remind
 {
     /**
      * id索引查询
-     * @param object $model
+     * @param \Finance\FinanceAbstract\RepaymentDetail $repaymentDetail
      * @param int $key
-     * @return
+     * @return mixed
      */
-    public function getRepaymentInfoById(object $model, int $key)
+    public function getRepaymentInfoById(RepaymentDetail $repaymentDetail, int $key)
     {
-        $transform = $model->where('id', $key)->get();
-        return $transform;
+        $result = $repaymentDetail->show($key);
+        return $result;
     }
     /**
      * 获取所有当前需要首次收费客户

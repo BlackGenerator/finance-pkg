@@ -8,19 +8,22 @@
  */
 namespace Finance\FinanceInterface;
 
+use Finance\FinanceAbstract\RepaymentDetail;
+use Finance\Util\Repayment;
+
 /**
- * Interface RepaymentRemind
+ * Interface Remind
  * @package Finance\FinanceInterface
  */
-interface RepaymentRemind
+interface Remind
 {
     /**
      * id索引查询
-     * @param object $model
+     * @param RepaymentDetail $repaymentDetail
      * @param int $key
      * @return
      */
-    public function getRepaymentInfoById(object $model, int $key);
+    public function getRepaymentInfoById(RepaymentDetail $repaymentDetail, int $key);
 
     /**
      * 获取所有当前需要首次收费客户
