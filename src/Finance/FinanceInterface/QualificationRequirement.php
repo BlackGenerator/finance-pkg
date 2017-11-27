@@ -58,5 +58,4 @@ interface QualificationRequirement
      * @return
      */
     public function getConfirmLenders(object $model, array $param, $key);
-
 }
