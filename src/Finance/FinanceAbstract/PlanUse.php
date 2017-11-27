@@ -26,9 +26,9 @@ abstract class PlanUse implements RepaymentPlan
      * 获取所有已激活方案
      *
      */
-    public function getActivatePlan(object $model,array $param)
+    public function getActivatePlan(object $model, array $param)
     {
-        $plan = $model->where('plan_status','1')->get();
+        $plan = $model->where('plan_status', '1')->get();
         return $plan;
     }
     /**
@@ -37,7 +37,7 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function getNotActivatedPlan(object $model, array $param)
     {
-        $plan = $model->where('plan_status','0')->get();
+        $plan = $model->where('plan_status', '0')->get();
         return $plan;
     }
     /**
@@ -46,7 +46,7 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function getActivateNotAgainPlan(object $model, array $param)
     {
-        $plan = $model->where('is_again','0')->where('plan_status','1')->get();
+        $plan = $model->where('is_again', '0')->where('plan_status', '1')->get();
         return $plan;
     }
     /**
@@ -55,7 +55,7 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function getNotActivateNotAgainPlan(object $model, array $param)
     {
-        $plan = $model->where('is_again','0')->where('plan_status','0')->get();
+        $plan = $model->where('is_again', '0')->where('plan_status', '0')->get();
         return $plan;
     }
     /**
@@ -64,7 +64,7 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function getActivateAgainPlan(object $model, array $param)
     {
-        $plan = $model->where('is_again','1')->where('plan_status','1')->get();
+        $plan = $model->where('is_again', '1')->where('plan_status', '1')->get();
         return $plan;
     }
     /**
@@ -73,7 +73,7 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function getNotActivateAgainPlan(object $model, array $param)
     {
-        $plan = $model->where('is_again','1')->where('plan_status','0')->get();
+        $plan = $model->where('is_again', '1')->where('plan_status', '0')->get();
         return $plan;
     }
     /**
@@ -82,9 +82,9 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function updatePlan(object $model, array $param, $id) : bool
     {
-        if($model->where('id',$id)->save($param)){
+        if ($model->where('id', $id)->save($param)) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
@@ -94,24 +94,24 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function checkPlan(object $model, array $param, $id) : bool
     {
-        foreach($param as $par){
-            if($par['plan_periods'] > $this->Maxperiod){
+        foreach ($param as $par) {
+            if ($par['plan_periods'] > $this->Maxperiod) {
                 return false;
             }
-            if($par['plan_periods'] < $this->MINPERIOD){
+            if ($par['plan_periods'] < $this->MINPERIOD) {
                 return false;
             }
             if ($par['plan_interest'] > $this->INTERESTRATE) {
                 return false;
             }
-            if($par['overdue_rate'] > $this->OVERDUERATE){
+            if ($par['overdue_rate'] > $this->OVERDUERATE) {
                 return false;
             }
             //如果存在相同的一条，就返回错误
-            if($model->where('plan_periods',$par['plan_periods'])->where('plan_type',$par['plan_type'])
-                ->where('plan_interest',$par['plan_interest'])->where('plan_periods',$par['plan_periods'])
+            if ($model->where('plan_periods', $par['plan_periods'])->where('plan_type', $par['plan_type'])
+                ->where('plan_interest', $par['plan_interest'])->where('plan_periods', $par['plan_periods'])
                 ->get()
-            ){
+            ) {
                 return false;
             }
         }
@@ -123,9 +123,9 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function destroyPlan(object $model, array $param, $id) : bool
     {
-        if($model->where('id',$id)->delete()){
+        if ($model->where('id', $id)->delete()) {
             return true;
-        }else{
+        } else {
             return false;
         }
     }
@@ -135,9 +135,9 @@ abstract class PlanUse implements RepaymentPlan
      */
     public function indexPlan(object $model, array $param, $id)
     {
-        if($result = $model->where('id',$id)->get()){
+        if ($result = $model->where('id', $id)->get()) {
             return $result;
-        }else{
+        } else {
             return false;
         }
     }
