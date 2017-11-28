@@ -43,6 +43,7 @@ class Financing
                 $array[$i]['surplus_principal'] = $money-$one_nper-$res_nper*($i-1);                                        //剩余本金
                 $array[$i]['rental'] = sprintf("%.2f", ($money-$one_nper-$res_nper*($i-1)) * $interest / 100 + $res_nper);   //应还总额
             }
+            $array[$i]['current_repayment'] = $this->getNextAddMonth(time(),$i);//当期应还款时间
         }
         return $array;
     }
@@ -65,7 +66,52 @@ class Financing
                 $array[$i]['surplus_principal'] = $money;                       //剩余本金
                 $array[$i]['rental'] = $nper_interest;                            //应还总额
             }
+            $array[$i]['current_repayment'] = $this->getNextAddMonth(time(),$i);//当期应还款时间
         }
             return $array;
+    }
+    /**
+     *    日期-获取当月最后一天
+     *  @return int
+     */
+    public function get_lastday($year,$month) {
+        if($month==2) {
+            $lastday = $this->is_leapyear($year) ? 29 : 28;
+        } elseif($month==4 || $month==6 || $month==9 || $month==11) {
+            $lastday = 30;
+        } else {
+            $lastday = 31;
+        }
+        return $lastday;
+    }
+    /**
+     *    日期-是否是闰年
+     *  @return int
+     */
+    public function is_leapyear($year) {
+        return date('L', $year);
+    }
+    public function getNextAddMonth($date,$number){//获取当前时间加一个月天数
+        //$date = '2017-1-31';
+        //$number = 1;
+        $year = date("Y",$date);
+        $month = date("m",$date);
+        $day = date("d",$date);
+        $max = date("t",$date);
+        $add = $month+$number;
+        if($add > 12){
+            $add = $add - 12;
+            $year = $year + 1;
+            if($add > 12){
+                $add = $add - 12;
+                $year = $year + 1;
+            }
+        }
+        $lastday = $this->get_lastday($year,$add);
+        $newdate = "$year"."-$add-"."$day";
+        if($day > $lastday){
+            $newdate = "$year"."-$add-"."$lastday";
+        }
+        return $newdate;
     }
 }
