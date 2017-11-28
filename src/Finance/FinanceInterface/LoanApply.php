@@ -8,6 +8,10 @@
 
 namespace Finance\FinanceInterface;
 
+/**
+ * Interface LoanApply
+ * @package Finance\FinanceInterface
+ */
 interface LoanApply
 {
     /**

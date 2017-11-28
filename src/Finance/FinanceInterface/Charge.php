@@ -8,6 +8,10 @@
 
 namespace Finance\FinanceInterface;
 
+/**
+ * Interface Charge
+ * @package Finance\FinanceInterface
+ */
 interface Charge
 {
     /**
