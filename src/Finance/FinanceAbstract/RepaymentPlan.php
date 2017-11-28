@@ -3,13 +3,13 @@
  * 还款方案类
  */
 
-namespace Finance\FinanceInterface;
+namespace Finance\FinanceAbstract;
 
 /**
- * Interface RepaymentPlan
- * @package Finance\FinanceInterface
+ * Class RepaymentPlan
+ * @package Finance\FinanceAbstract
  */
-interface RepaymentPlan
+abstract class RepaymentPlan
 {
     /**
      * 获取所有已激活方案
@@ -17,7 +17,10 @@ interface RepaymentPlan
      * @param array $param
      * @return
      */
-    public function getActivatePlan(object $model, array $param);
+    public function getActivatePlan(object $model, array $param)
+    {
+
+    }
 
     /**
      * 获取所有未激活方案
@@ -25,7 +28,10 @@ interface RepaymentPlan
      * @param array $param
      * @return
      */
-    public function getNotActivatedPlan(object $model, array $param);
+    public function getNotActivatedPlan(object $model, array $param)
+    {
+
+    }
 
     /**
      * 获取已激活非续贷方案
@@ -33,7 +39,10 @@ interface RepaymentPlan
      * @param array $param
      * @return
      */
-    public function getActivateNotAgainPlan(object $model, array $param);
+    public function getActivateNotAgainPlan(object $model, array $param)
+    {
+
+    }
 
     /**
      * 获取所有未激活非续贷方案
@@ -41,7 +50,10 @@ interface RepaymentPlan
      * @param array $param
      * @return
      */
-    public function getNotActivateNotAgainPlan(object $model, array $param);
+    public function getNotActivateNotAgainPlan(object $model, array $param)
+    {
+
+    }
 
     /**
      * 获取已激活续贷方案
@@ -49,7 +61,10 @@ interface RepaymentPlan
      * @param array $param
      * @return
      */
-    public function getActivateAgainPlan(object $model, array $param);
+    public function getActivateAgainPlan(object $model, array $param)
+    {
+
+    }
 
     /**
      * 获取未激活续贷方案
@@ -57,7 +72,10 @@ interface RepaymentPlan
      * @param array $param
      * @return
      */
-    public function getNotActivateAgainPlan(object $model, array $param);
+    public function getNotActivateAgainPlan(object $model, array $param)
+    {
+
+    }
 
     /**
      * 更新方案
@@ -66,7 +84,10 @@ interface RepaymentPlan
      * @param $key
      * @return
      */
-    public function updatePlan(object $model, array $param, $key);
+    public function updatePlan(object $model, array $param, $key)
+    {
+
+    }
 
     /**
      * 检查方案
@@ -75,7 +96,10 @@ interface RepaymentPlan
      * @param $key
      * @return
      */
-    public function checkPlan(object $model, array $param, $key);
+    public function checkPlan(object $model, array $param, $key)
+    {
+
+    }
 
     /**
      * 删除方案
@@ -84,7 +108,10 @@ interface RepaymentPlan
      * @param $key
      * @return
      */
-    public function destroyPlan(object $model, array $param, $key);
+    public function destroyPlan(object $model, array $param, $key)
+    {
+
+    }
 
     /**
      * 索引方案
@@ -93,5 +120,8 @@ interface RepaymentPlan
      * @param $key
      * @return
      */
-    public function indexPlan(object $model, array $param, $key);
+    public function indexPlan(object $model, array $param, $key)
+    {
+
+    }
 }
