@@ -13,42 +13,69 @@ namespace Finance\FinanceInterface;
  */
 interface QualificationCheck
 {
-    /**
-     * id索引查询
-     * @param $key
-     * @return
-     */
-    public function getClientProgressById(int $key);
 
     /**
-     * 查询证件是否齐全
-     * @param array $param
-     * @param int $key
-     * @return
+     * 获取客户方方资质要求
+     * @return mixed
      */
-    public function checkDocumentsComplete(array $param, int $key);
+    public function getClientQualificationRequire();
 
     /**
-     * 查询风控是否通过
-     * @param array $param
-     * @param int $key
-     * @return
+     * 获取服务方资质要求
+     * @return mixed
      */
-    public function checkRiskPassed(array $param, int $key);
+    public function getServerQualificationRequire();
 
     /**
-     * 查询手续是否办完
-     * @param array $param
-     * @param int $key
-     * @return
+     * 检查资质
+     * @return mixed
      */
-    public function checkProceduresComplete(array $param, int $key);
+    public function checkQualification();
 
     /**
-     * 是否确定同意放款
-     * @param array $param
-     * @param int $key
-     * @return
+     * 获取检查结果
+     * @return mixed
      */
-    public function checkConfirmLoan(array $param, int $key);
+    public function getCheckResult();
+
+
+
+//    /**
+//     * id索引查询
+//     * @param $key
+//     * @return
+//     */
+//    public function getClientProgressById(int $key);
+//
+//    /**
+//     * 查询证件是否齐全
+//     * @param array $param
+//     * @param int $key
+//     * @return
+//     */
+//    public function checkDocumentsComplete(array $param, int $key);
+//
+//    /**
+//     * 查询风控是否通过
+//     * @param array $param
+//     * @param int $key
+//     * @return
+//     */
+//    public function checkRiskPassed(array $param, int $key);
+//
+//    /**
+//     * 查询手续是否办完
+//     * @param array $param
+//     * @param int $key
+//     * @return
+//     */
+//    public function checkProceduresComplete(array $param, int $key);
+//
+//    /**
+//     * 是否确定同意放款
+//     * @param array $param
+//     * @param int $key
+//     * @return
+//     */
+//    public function checkConfirmLoan(array $param, int $key);
 }
