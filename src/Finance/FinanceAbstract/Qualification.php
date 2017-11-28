@@ -7,13 +7,13 @@
  */
 namespace Finance\FinanceAbstract;
 
-use Finance\FinanceInterface\QualificationRequirement;
+use Finance\FinanceInterface\QualificationCheck;
 
 /**
  * Class Qualification
  * @package Finance\FinanceAbstract
  */
-abstract class Qualification implements QualificationRequirement
+abstract class Qualification implements QualificationCheck
 {
     /**
      * id索引查询
