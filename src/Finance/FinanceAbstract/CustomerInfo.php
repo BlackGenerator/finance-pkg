@@ -42,7 +42,7 @@ class CustomerInfo implements CustomerInformation
     {
         // TODO: Implement basisCar() method.
         $data = $request->all();
-        $result = $this->customerModel->firstOrCreate($data);
+        $result = $this->carModel->firstOrCreate($data);
         return response('添加成功!', 200)
             ->header('Content-Type', 'text/plain');
     }
@@ -56,7 +56,7 @@ class CustomerInfo implements CustomerInformation
     {
         // TODO: Implement basisLoan() method.
         $data = $request->all();
-        $result = $this->customerModel->firstOrCreate($data);
+        $result = $this->orderModel->firstOrCreate($data);
         return response('添加成功!', 200)
             ->header('Content-Type', 'text/plain');
     }
@@ -70,7 +70,7 @@ class CustomerInfo implements CustomerInformation
     {
         // TODO: Implement basisFinancing() method.
         $data = $request->all();
-        $result = $this->customerModel->firstOrCreate($data);
+        $result = $this->financingModel->firstOrCreate($data);
         return response('添加成功!', 200)
             ->header('Content-Type', 'text/plain');
     }
@@ -100,7 +100,7 @@ class CustomerInfo implements CustomerInformation
         // TODO: Implement modifyBasisCar() method.
         $data = $request->all();
         unset($data['car_id']);
-        $result = $this->customerModel->where('car_id', $data['car_id'])->update($data);
+        $result = $this->carModel->where('car_id', $data['car_id'])->update($data);
         return response('更新成功!', 200)
             ->header('Content-Type', 'text/plain');
     }
@@ -115,7 +115,7 @@ class CustomerInfo implements CustomerInformation
         // TODO: Implement modifyBasisLoan() method.
         $data = $request->all();
         unset($data['order_id']);
-        $result = $this->customerModel->where('order_id', $data['order_id'])->update($data);
+        $result = $this->orderModel->where('order_id', $data['order_id'])->update($data);
         return response('更新成功!', 200)
             ->header('Content-Type', 'text/plain');
     }
@@ -130,7 +130,7 @@ class CustomerInfo implements CustomerInformation
         // TODO: Implement modifyBasisFinancing() method.
         $data = $request->all();
         unset($data['fin_id']);
-        $result = $this->customerModel->where('fin_id', $data['fin_id'])->update($data);
+        $result = $this->financingModel->where('fin_id', $data['fin_id'])->update($data);
         return response('更新成功!', 200)
             ->header('Content-Type', 'text/plain');
     }
