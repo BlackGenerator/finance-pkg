@@ -1,6 +1,6 @@
 <?php
 /**
- * Created by PhpStorm.
+ * 客户还款类
  * User: Administrator
  * Date: 2017/11/28
  * Time: 17:35
@@ -12,7 +12,8 @@ use Illuminate\Http\Request;
 
 class Repayments implements Repayment
 {
-
+    protected $CustomerList;
+    protected $CustomerRepayment;
     /**
      * @param Request $request
      * @return mixed
@@ -23,6 +24,32 @@ class Repayments implements Repayment
     public function checkRepayment(Request $request)
     {
         // TODO: Implement checkRepayment() method.
+        $input = $request->all();
+        //如果是再次提交
+        if ($input['force_sta'] === "true") {
+            return '';
+        }
+        //不是再次提交
+
+        return null;
+    }
+    /**
+     * @param array $submit
+     * @return mixed
+     * 检查输入字符
+     */
+    public function checkSubmitString(array $submit)
+    {
+        return null;
+    }
+    /**
+     * @param array $submit
+     * @return mixed
+     * 查表对比当期应还金额
+     */
+    protected function equalShould(array $submit)
+    {
+        return null;
     }
 
     /**
@@ -104,5 +131,41 @@ class Repayments implements Repayment
     public function continue(Request $request)
     {
         // TODO: Implement continue() method.
+    }
+    /**
+     * @param object $model
+     * @return mixed
+     * 设置客户流水表
+     */
+    public function setCustomerList(object $model) : void
+    {
+        $this->CustomerList = $model;
+    }
+    /**
+     * @param object $model
+     * @return mixed
+     * 获取客户流水表
+     */
+    public function getCustomerList()
+    {
+        return $this->CustomerList;
+    }
+    /**
+     * @param object $model
+     * @return mixed
+     * 设置客户流水表
+     */
+    public function setCustomerRepayment(object $model) : void
+    {
+        $this->CustomerRepayment = $model;
+    }
+    /**
+     * @param object $model
+     * @return mixed
+     * 获取客户流水表
+     */
+    public function getCustomerRepayment()
+    {
+        return $this->CustomerRepayment;
     }
 }
