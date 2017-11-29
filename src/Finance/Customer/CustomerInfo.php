@@ -1,24 +1,20 @@
 <?php
 /**
- * Created by PhpStorm.
+ * 基本信息类
  * User: Administrator
  * Date: 2017/11/27
  * Time: 11:04
- * 基本信息类
  */
 namespace Finance\FinanceAbstract;
 
-use Finance\FinanceInterface\CustomerInformation;
+use Finance\FinanceAbstractModel\CustomerInformation;
 use Illuminate\Http\Request;
 
 // 此类应该包括客户信息表单上传、修改，基本信息文件管理等。
-class CustomerInfo implements CustomerInformation
+class CustomerInfo extends CustomerInformation
 {
 
-    protected $customerModel;    //客户身份信息模型
-    protected $carModel;         //客户车辆信息模型
-    protected $orderModel;       //客户贷款信息模型
-    protected $financingModel;   //客户订单融资信息模型
+
     /**
      * @param Request $request
      * @return mixed

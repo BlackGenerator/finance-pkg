@@ -1,13 +1,14 @@
 <?php
 /**
- * 还款详情
- * Date: 17-11-27
- * Time: 上午11:14
+ * 基础模型类
+ * User: test
+ * Date: 17-11-29
+ * Time: 上午10:02
  */
 
-namespace Finance\FinanceAbstract;
+namespace Finance\FinanceAbstractModel;
 
-abstract class RepaymentDetail
+abstract class Base
 {
     protected $model;
 
@@ -28,6 +29,16 @@ abstract class RepaymentDetail
     {
 
         return $this->model->findOrFail($key);
+    }
+
+    public function store()
+    {
+        return $this->model->store();
+    }
+
+    public function modify()
+    {
+        return $this->model->save();
     }
 
     /**

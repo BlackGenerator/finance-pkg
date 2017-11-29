@@ -8,7 +8,7 @@
 
 namespace Finance\Customer;
 
-use Finance\FinanceAbstract\RepaymentDetail;
+use Finance\FinanceAbstractModel\RepaymentDetail;
 
 class CustomerRepaymentDetail extends RepaymentDetail
 {

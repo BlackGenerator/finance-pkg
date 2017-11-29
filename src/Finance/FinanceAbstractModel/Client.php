@@ -1,0 +1,14 @@
+<?php
+/**
+ * 客户方
+ * User: test
+ * Date: 17-11-29
+ * Time: 上午10:07
+ */
+
+namespace Finance\FinanceAbstractModel;
+
+abstract class Client extends Base
+{
+
+}
