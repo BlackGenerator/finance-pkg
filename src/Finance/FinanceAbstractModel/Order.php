@@ -10,5 +10,15 @@ namespace Finance\FinanceAbstractModel;
 
 class Order extends Base
 {
+    protected $key;
+
+    protected $money;
+
+    protected $nper;
+
+    protected $plan;
+
+    protected $date;
+
 
 }
