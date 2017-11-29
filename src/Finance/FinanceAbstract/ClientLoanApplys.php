@@ -8,6 +8,7 @@
 
 namespace Finance\FinanceAbstract;
 
+//use Finance\FinanceAbstractModel\Base;
 use Finance\FinanceInterface\LoanApply;
 use Illuminate\Http\Request;
 
@@ -138,74 +139,5 @@ abstract class ClientLoanApply implements LoanApply
         }
         return null;
     }
-    /**
-     * @param object $model
-     * @return mixed
-     * 设置客户信息表
-     */
-    public function setClientModel(object $model) : void
-    {
-        $this->clientModel = $model;
-    }
-    /**
-     * @return mixed
-     * 获取客户信息表
-     */
-    public function getClientModel()
-    {
-        return $this->clientModel;
-    }
-    /**
-     * @param object $model
-     * @return mixed
-     * 设置贷款方方案表
-     */
-    public function setPlanModel(object $model) : void
-    {
-        $this->plan = $model;
-    }
-    /**
-     * @return mixed
-     * 获取贷款方方案表
-     */
-    public function getPlanModel()
-    {
-        return $this->plan;
-    }
-    /**
-     * @param object $model
-     * @return mixed
-     * 设置客户状态表
-     */
-    public function setClientStatusModel(object $model) : void
-    {
-        $this->clientStatus = $model;
-    }
-    /**
-     * @return mixed
-     * 获取客户状态表
-     */
-    public function getClientStatusModel()
-    {
-        return $this->clientStatus;
-    }
-    /**
-     * @param object $model
-     * @return mixed
-     * 设置客户贷款信息表
-     */
-    public function setClientRepaymentModel(object $model) : void
-    {
-        $this->clientRepayment = $model;
-    }
-    /**
-     * @return mixed
-     * 获取客户贷款信息表
-     */
-    public function getClientRepaymentModel()
-    {
-        return $this->clientRepayment;
-    }
-
 
 }
