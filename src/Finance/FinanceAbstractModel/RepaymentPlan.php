@@ -13,10 +13,13 @@ abstract class RepaymentPlan extends Base
 {
     /**
      * 获取所有已激活方案
+     * @param Server $server
+     * @param int $key
+     * @return mixed
      */
-    public function getActivatePlan()
+    public function getActivatePlan(Server $server, int $key)
     {
-
+        return $server->show($key);
     }
 
     /**

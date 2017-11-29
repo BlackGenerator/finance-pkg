@@ -5,13 +5,13 @@
  * Date: 2017/11/27
  * Time: 11:04
  */
-namespace Finance\FinanceAbstract;
+namespace Finance\Customer;
 
-use Finance\FinanceAbstractModel\CustomerInformation;
+use Finance\FinanceAbstractModel\ClientInformation;
 use Illuminate\Http\Request;
 
 // 此类应该包括客户信息表单上传、修改，基本信息文件管理等。
-class CustomerInfo extends CustomerInformation
+class CustomerInfo extends ClientInformation
 {
 
 

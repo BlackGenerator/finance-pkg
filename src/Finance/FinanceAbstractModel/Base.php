@@ -12,12 +12,9 @@ abstract class Base
 {
     protected $model;
 
-    /**
-     * @return object
-     */
-    public function getModel()
+    public function __construct($model)
     {
-        return $this->model;
+        $this->model = $model;
     }
 
     /**
@@ -31,22 +28,39 @@ abstract class Base
         return $this->model->findOrFail($key);
     }
 
+    /**
+     * 索引模型
+     * @return mixed
+     */
+    public function index()
+    {
+        return $this->model->page();
+    }
+
+    /**
+     * 存储记录
+     * @return mixed
+     */
     public function store()
     {
         return $this->model->store();
     }
 
+    /**
+     * 修改记录
+     * @return mixed
+     */
     public function modify()
     {
         return $this->model->save();
     }
 
     /**
-     * @param object $model
+     * 更新记录
+     * @return mixed
      */
-    public function setModel(object $model)
+    public function update()
     {
-        $this->model = $model;
+        return $this->model->update();
     }
-
 }
