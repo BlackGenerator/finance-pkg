@@ -9,13 +9,13 @@
 
 namespace Finance\FinanceAbstract;
 
-use Finance\FinanceInterface\RepaymentPlan;
+//use Finance\FinanceInterface\RepaymentPlan;
 
 /**
  * Class PlanUse
  * @package app\Finance
  */
-abstract class PlanUse implements RepaymentPlan
+abstract class PlanUse
 {
     // 最大可还款期数
     protected $Maxperiod = 36;
