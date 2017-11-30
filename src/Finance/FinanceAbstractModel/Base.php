@@ -12,11 +12,6 @@ abstract class Base
 {
     protected $model;
 
-    public function __construct($model)
-    {
-        $this->model = $model;
-    }
-
     /**
      * 根据 ID 获取单个数据
      * @param int $key
