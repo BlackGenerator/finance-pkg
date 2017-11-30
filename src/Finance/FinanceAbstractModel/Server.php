@@ -21,4 +21,9 @@ class Server extends Base
      */
     protected $name;
 
+    /**
+     * 方案
+     * @var array $plan
+     */
+    protected $plan;
 }
