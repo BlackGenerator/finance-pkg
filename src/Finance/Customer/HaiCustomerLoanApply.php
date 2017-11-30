@@ -6,8 +6,6 @@
  * Time: 15:42
  */
 
-
-
 namespace Finance\Customer;
 
 use Finance\FinanceAbstract\ClientLoanApply;
