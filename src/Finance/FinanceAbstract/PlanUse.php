@@ -7,7 +7,7 @@
  * Time: 17:21
  */
 
-namespace app\Finance;
+namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\RepaymentPlan;
 
