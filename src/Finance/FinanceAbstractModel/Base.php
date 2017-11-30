@@ -69,4 +69,20 @@ abstract class Base
     {
         return $this->model->findOrFail($key)->get($field);
     }
+
+    /**
+     * @return mixed
+     */
+    public function getModel()
+    {
+        return $this->model;
+    }
+
+    /**
+     * @param mixed $model
+     */
+    public function setModel($model)
+    {
+        $this->model = $model;
+    }
 }
