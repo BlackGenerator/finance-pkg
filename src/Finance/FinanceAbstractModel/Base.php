@@ -81,7 +81,7 @@ abstract class Base
     /**
      * @param mixed $model
      */
-    public function setModel($model)
+    public function setModel(object $model)
     {
         $this->model = $model;
     }
