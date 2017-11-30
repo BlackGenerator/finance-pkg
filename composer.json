@@ -4,6 +4,12 @@
     "license": "MIT",
     "minimum-stability": "dev",
     "require": {},
+    "repositories": [
+        {
+            "type": "vcs",
+            "url":  "git@gitee.com:dennyellen/Finance.git"
+        }
+    ],
     "autoload": {
         "psr-4": {"Finance\\": "src/"}
     }
