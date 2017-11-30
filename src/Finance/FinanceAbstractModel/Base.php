@@ -63,4 +63,15 @@ abstract class Base
     {
         return $this->model->update();
     }
+
+    /**
+     * 获取记录的某个或多个字段
+     * @param int $key
+     * @param array $field
+     * @return mixed
+     */
+    public function getFieldByKey(int $key, array $field = [])
+    {
+        return $this->model->findOrFail($key)->get($field);
+    }
 }
