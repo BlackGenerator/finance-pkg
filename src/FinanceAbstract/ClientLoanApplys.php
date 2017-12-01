@@ -15,10 +15,10 @@ use Illuminate\Http\Request;
 abstract class ClientLoanApply implements LoanApply
 {
 
-    protected $clientModel;     //客户信息表
-    protected $plan;            //贷款方方案表
-    protected $clientStatus;    //客户状态表
-    protected $clientRepayment; //客户贷款信息表
+    public $clientModel;     //客户信息表
+    public $plan;            //贷款方方案表
+    public $clientStatus;    //客户状态表
+    public $clientRepayment; //客户贷款信息表
 
     /**
      * 获取客户信息
