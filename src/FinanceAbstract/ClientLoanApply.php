@@ -10,7 +10,6 @@ namespace Finance\FinanceAbstract;
 
 //use Finance\FinanceAbstractModel\Base;
 use Finance\FinanceInterface\LoanApply;
-use Illuminate\Http\Request;
 
 abstract class ClientLoanApply implements LoanApply
 {
@@ -22,33 +21,31 @@ abstract class ClientLoanApply implements LoanApply
 
     /**
      * 获取客户信息
-     * @param Request $request
+     * @param array $input
      * @return mixed
      */
-    public function getClientInfo(Request $request)
+    public function getClientInfo(array $input)
     {
         // TODO: Implement getClientInfo() method.
         //默认按照id查询
-        $data = $request->all();
-        if ($data && $this->clientModel) {
-            return $this->clientModel->where('id', $data['id'])->get();
+        if ($input && $this->clientModel) {
+            return $this->clientModel->where('id', $input['id'])->get();
         }
         return null;
     }
 
     /**
      * 获取客户方贷款方案
-     * @param Request $request
+     * @param array $input
      * @return mixed
      */
-    public function getClientLoanPlan(Request $request)
+    public function getClientLoanPlan(array $input)
     {
         //获取客户贷款方案并对比,如果没问题然后新增
         // TODO: Implement getClientLoanPlan() method.
-        $data = $request->all();
-        if ($data) {
-            if ($this->equalPlan($data)) {
-                if ($insert_data =  $this->insertOrder($data)) {
+        if ($input) {
+            if ($this->equalPlan($input)) {
+                if ($insert_data =  $this->insertOrder($input)) {
                     return $this->getLoanResult($insert_data);
                 }
                 return null;
@@ -60,16 +57,16 @@ abstract class ClientLoanApply implements LoanApply
 
     /**
      * 获取服务方贷款方案
-     * @param Request $request
+     * @param array $input
      * @return mixed
      */
-    public function getServerLoanPlan(Request $request)
+    public function getServerLoanPlan(array $input)
     {
         //按照贷款场景和条件查询可用方案
         //贷款金额与车辆估价成正比
         // TODO: Implement getServerLoanPlan() method.
         if ($this->plan) {
-            if ($request->is_continue == 1) {
+            if ($input['is_continue'] == 1) {
                 return $this->plan->where('is_continue', 1)->where('status', 1)->get();
             } else {
                 return $this->plan->where('is_continue', 0)->where('status', 1)->get();
@@ -79,28 +76,28 @@ abstract class ClientLoanApply implements LoanApply
     }
 
     /**推送贷款申请
-     * @param array $param
+     * @param array $input
      * @return mixed
      */
-    public function pushLoanApply(array $param)
+    public function pushLoanApply(array $input)
     {
         // TODO: Implement pushLoanApply() method.
-        if ($this->clientStatus && $param['id']) {
-            return $this->clientStatus->where('id', $param['id'])->update('plan_sta', 1);
+        if ($this->clientStatus && $input['id']) {
+            return $this->clientStatus->where('id', $input['id'])->update('status', 1);
         }
         return null;
     }
 
     /**
      * 获取贷款结果
-     * @param object $insert
+     * @param array $input
      * @return mixed
      */
-    public function getLoanResult(object $insert)
+    public function getLoanResult(array $input)
     {
         // TODO: Implement getLoanResult() method.
-        if ($insert) {
-            return $insert;
+        if ($input) {
+            return $input;
         }
         return null;
     }

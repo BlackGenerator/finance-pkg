@@ -8,43 +8,41 @@
 
 namespace Finance\FinanceInterface;
 
-use Illuminate\Http\Request;
-
 interface LoanApply
 {
     /**
      * 获取客户信息
-     * @param Request $request
+     * @param array $input
      * @return mixed
      */
-    public function getClientInfo(Request $request);
+    public function getClientInfo(array $input);
 
     /**
      * 获取客户方贷款方案
-     * @param Request $request
+     * @param array $input
      * @return mixed
      */
-    public function getClientLoanPlan(Request $request);
+    public function getClientLoanPlan(array $input);
 
     /**
      * 获取服务方贷款方案
-     * @param Request $request
+     * @param array $input
      * @return mixed
      */
-    public function getServerLoanPlan(Request $request);
+    public function getServerLoanPlan(array $input);
 
     /**推送贷款申请
-     * @param array $param
+     * @param array $input
      * @return mixed
      */
-    public function pushLoanApply(array $param);
+    public function pushLoanApply(array $input);
 
     /**
      * 获取贷款结果
-     * @param object $insert
+     * @param array $input
      * @return mixed
      */
-    public function getLoanResult(object $insert);
+    public function getLoanResult(array $input);
 
     /**
      * @param array $input
