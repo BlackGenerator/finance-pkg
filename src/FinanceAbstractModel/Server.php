@@ -26,4 +26,52 @@ class Server extends Base
      * @var array $plan
      */
     protected $plan;
+
+    /**
+     * @return string
+     */
+    public function getKey(): string
+    {
+        return $this->key;
+    }
+
+    /**
+     * @param string $key
+     */
+    public function setKey(string $key)
+    {
+        $this->key = $key;
+    }
+
+    /**
+     * @return string
+     */
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
+    /**
+     * @param string $name
+     */
+    public function setName(string $name)
+    {
+        $this->name = $name;
+    }
+
+    /**
+     * @return array
+     */
+    public function getPlan(): array
+    {
+        return $this->plan;
+    }
+
+    /**
+     * @param array $plan
+     */
+    public function setPlan(array $plan)
+    {
+        $this->plan = $plan;
+    }
 }
