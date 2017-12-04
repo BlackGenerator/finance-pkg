@@ -3,7 +3,9 @@
     "type": "library",
     "license": "MIT",
     "minimum-stability": "dev",
-    "require": {},
+    "require": {
+        "php": ">=7.1"
+    },
     "repositories": [
         {
             "type": "vcs",
