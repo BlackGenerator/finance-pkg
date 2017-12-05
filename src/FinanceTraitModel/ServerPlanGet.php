@@ -11,79 +11,68 @@ trait ServerPlanGet
 {
     /**
      * 获取所有已激活方案
-     * @param array $input
      * @return mixed
      */
-    public function getActivatePlan(array $input)
+    public function getActivatePlan()
     {
-        $plan = $this->planModel->where('plan_status', '1')->get();
+        $plan = $this->planModel->where($this->activateFlags)->get();
         return $plan;
     }
 
     /**
      * 获取所有未激活方案
-     * @param array $input
      * @return mixed
      */
-    public function getNotActivatedPlan(array $input)
+    public function getNotActivatedPlan()
     {
-        $plan = $this->planModel->where('plan_status', '0')->get();
+        $plan = $this->planModel->where($this->notActivatedFlags);
         return $plan;
     }
     /**
      * 获取已激活非续贷方案
-     * @param array $input
      * @return mixed
      */
-    public function getActivateNotAgainPlan(array $input)
+    public function getActivateNotAgainPlan()
     {
-        $plan = $this->planModel->where('is_again', '0')->where('plan_status', '1')->get();
+        $plan = $this->planModel->where($this->notAgainFlags)->where($this->activateFlags);
         return $plan;
     }
 
     /**
      * 获取所有未激活非续贷方案
-     * @param array $input
      * @return mixed
      */
-    public function getNotActivateNotAgainPlan(array $input)
+    public function getNotActivateNotAgainPlan()
     {
-        $plan = $this->planModel->where('is_again', '0')->where('plan_status', '0')->get();
+        $plan = $this->planModel->where($this->notAgainFlags)->where($this->notActivatedFlags);
         return $plan;
     }
 
     /**
      * 获取已激活续贷方案
-     * @param array $input
      * @return mixed
      */
-    public function getActivateAgainPlan(array $input)
+    public function getActivateAgainPlan()
     {
-        $plan = $this->planModel->where('is_again', '1')->where('plan_status', '1')->get();
+        $plan = $this->planModel->where($this->againFlags)->where($this->activateFlags);
         return $plan;
     }
 
     /**
      * 获取未激活续贷方案
-     * @param array $input
      * @return mixed
      */
-    public function getNotActivateAgainPlan(array $input)
+    public function getNotActivateAgainPlan()
     {
-        $plan = $this->planModel->where('is_again', '1')->where('plan_status', '0')->get();
+        $plan = $this->planModel->where($this->againFlags)->where($this->notActivatedFlags);
         return $plan;
     }
     /**
      * 索引方案
-     * @param array $input
      * @return bool
      */
-    public function indexPlan(array $input)
+    public function indexPlan()
     {
-        if ($result = $this->planModel->where('id', $input['id'])->get()) {
-            return $result;
-        } else {
-            return false;
-        }
+        return !($result = $this->planModel->find($this->key)) ? false : $result;
     }
 }

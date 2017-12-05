@@ -38,6 +38,31 @@ abstract class PlanUse implements
     public $overdueRate= 0.8; // 逾期率（单位：%/天）
 
     public $planModel;  // plan 模型
+
+    // 主键
+    public $key = 'id';
+
+    // 激活标识
+    public $activateFlags = [
+        ['plan_status', '=', '1'],
+    ];
+    
+    // 未激活标识
+    public $notActivatedFlags = [
+        ['plan_status', '=', '0'],
+    ];
+
+    // 续贷标识
+    public $againFlags = [
+        ['is_again', '=', '1'],
+    ];
+
+    // 非续贷标识
+    public $notAgainFlags = [
+        ['is_again', '=', '0'],
+    ];
+    
+
 //    /**
 //     * 检查方案
 //     * @param Request $request
