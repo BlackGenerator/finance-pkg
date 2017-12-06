@@ -8,8 +8,16 @@
 
 namespace Finance\FinanceInterfaceModel;
 
-interface Plan extends Base
+interface Plan
 {
+    /**
+     * @return mixed
+     */
+    public function getPlanModel();
 
+    /**
+     * @return mixed
+     */
+    public function getPlanFlags();
 
 }

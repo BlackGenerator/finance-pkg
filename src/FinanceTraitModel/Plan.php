@@ -9,14 +9,14 @@
 namespace Finance\FinanceTraitModel;
 
 
-trait DateBase
+trait Plan
 {
-    public $model;  // 模型
+    public $planModel;  // 模型
 
 //    // 主键
 //    public $key = 'id';
 
-    public $flags = [];
+    public $planFlags = [];
 //    /**
 //     * @return mixed
 //     */
@@ -25,13 +25,13 @@ trait DateBase
 //        return $this->key;
 //    }
 
-    public function getModel()
+    public function getPlanModel()
     {
-        return $this->model;
+        return $this->planModel;
     }
 
-    public function getFlags()
+    public function getPlanFlags()
     {
-        return $this->flags;
+        return $this->planFlags;
     }
 }

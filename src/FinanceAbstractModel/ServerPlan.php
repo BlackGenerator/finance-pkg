@@ -12,9 +12,11 @@ use Finance\FinanceInterfaceModel\ActivatePlan;
 use Finance\FinanceInterfaceModel\AgainPlan;
 use Finance\FinanceTraitModel\ActivatePlan as ActivateTrait;
 use Finance\FinanceTraitModel\AgainPlan as AgainTrait;
+use Finance\FinanceTraitModel\Plan;
 
 class ServerPlan implements AgainPlan, ActivatePlan
 {
+    use Plan;
     use ActivateTrait;
     use AgainTrait;
 
@@ -32,7 +34,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getActivateNotAgainPlan()
     {
-        array_merge($this->flags, $this->activateFlags, $this->notAgainFlags);
+        array_merge($this->planFlags, $this->activateFlags, $this->notAgainFlags);
         return $this;
     }
 
@@ -42,7 +44,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getNotActivateNotAgainPlan()
     {
-        array_merge($this->flags, $this->notActivatedFlags, $this->notAgainFlags);
+        array_merge($this->planFlags, $this->notActivatedFlags, $this->notAgainFlags);
         return $this;
     }
 
@@ -52,7 +54,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getActivateAgainPlan()
     {
-        array_merge($this->flags, $this->activateFlags, $this->againFlags);
+        array_merge($this->planFlags, $this->activateFlags, $this->againFlags);
         return $this;
     }
 
@@ -62,7 +64,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getNotActivateAgainPlan()
     {
-        array_merge($this->flags, $this->notActivatedFlags, $this->againFlags);
+        array_merge($this->planFlags, $this->notActivatedFlags, $this->againFlags);
         return $this;
     }
 

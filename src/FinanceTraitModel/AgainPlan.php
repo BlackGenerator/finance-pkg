@@ -10,8 +10,6 @@ namespace Finance\FinanceTraitModel;
 
 trait AgainPlan
 {
-    use DateBase;
-
     // 续贷标识
     public $againFlags = [
         ['is_again', '=', '1'],
@@ -27,7 +25,7 @@ trait AgainPlan
      */
     public function getAgainFlags()
     {
-        array_merge($this->flags, $this->againFlags);
+        array_merge($this->planFlags, $this->againFlags);
         return $this;
     }
 
@@ -37,7 +35,7 @@ trait AgainPlan
      */
     public function getNotAgainFlags()
     {
-        array_merge($this->flags, $this->notAgainFlags);
+        array_merge($this->planFlags, $this->notAgainFlags);
         return $this;
     }
 

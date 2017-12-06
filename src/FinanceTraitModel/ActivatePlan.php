@@ -11,8 +11,6 @@ namespace Finance\FinanceTraitModel;
 
 trait ActivatePlan
 {
-    use DateBase;
-
     // 激活标识
     public $activateFlags = [
         ['plan_status', '=', '1'],
@@ -29,7 +27,7 @@ trait ActivatePlan
      */
     public function getActivatedFlags()
     {
-        array_merge($this->flags, $this->activateFlags);
+        array_merge($this->planFlags, $this->activateFlags);
         return $this;
     }
 
@@ -40,7 +38,7 @@ trait ActivatePlan
      */
     public function getNotActivatedFlags()
     {
-        array_merge($this->flags, $this->notActivatedFlags);
+        array_merge($this->planFlags, $this->notActivatedFlags);
         return $this;
     }
 
