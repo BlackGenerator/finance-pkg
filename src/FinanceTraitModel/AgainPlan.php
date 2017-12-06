@@ -27,7 +27,8 @@ trait AgainPlan
      */
     public function getAgainFlags()
     {
-        return $this->againFlags;
+        array_merge($this->flags, $this->againFlags);
+        return $this;
     }
 
     /**
@@ -36,7 +37,8 @@ trait AgainPlan
      */
     public function getNotAgainFlags()
     {
-        return $this->notAgainFlags;
+        array_merge($this->flags, $this->notAgainFlags);
+        return $this;
     }
 
 //    /**

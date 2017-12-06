@@ -11,6 +11,12 @@ namespace Finance\FinanceTraitModel;
 
 trait DateBase
 {
+    public $model;  // 模型
+
+    // 主键
+    public $key = 'id';
+
+    public $flags = [];
     /**
      * @return mixed
      */
@@ -22,5 +28,10 @@ trait DateBase
     public function getModel()
     {
         return $this->model;
+    }
+
+    public function getFlags()
+    {
+        return $this->flags;
     }
 }

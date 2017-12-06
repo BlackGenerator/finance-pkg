@@ -26,11 +26,6 @@ class ServerPlan implements AgainPlan, ActivatePlan
 
     public $overdueRate= 0.8; // 逾期率（单位：%/天）
 
-    public $model;  // plan 模型
-
-    // 主键
-    public $key = 'id';
-
     /**
      * 获取已激活非续贷方案
      * @return mixed

@@ -9,7 +9,7 @@
 namespace Finance\FinanceInterfaceModel;
 
 
-interface Base
+interface DateBase
 {
     /**
      * @return mixed
@@ -20,4 +20,9 @@ interface Base
      * @return mixed
      */
     public function getModel();
+
+    /**
+     * @return mixed
+     */
+    public function getFlags();
 }
