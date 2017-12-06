@@ -11,10 +11,10 @@ namespace Finance\FinanceInterfaceModel;
 
 interface DateBase
 {
-    /**
-     * @return mixed
-     */
-    public function getKey();
+//    /**
+//     * @return mixed
+//     */
+//    public function getKey();
 
     /**
      * @return mixed

@@ -13,17 +13,17 @@ trait DateBase
 {
     public $model;  // 模型
 
-    // 主键
-    public $key = 'id';
+//    // 主键
+//    public $key = 'id';
 
     public $flags = [];
-    /**
-     * @return mixed
-     */
-    public function getKey()
-    {
-        return $this->key;
-    }
+//    /**
+//     * @return mixed
+//     */
+//    public function getKey()
+//    {
+//        return $this->key;
+//    }
 
     public function getModel()
     {
