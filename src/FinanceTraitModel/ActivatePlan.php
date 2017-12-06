@@ -27,7 +27,7 @@ trait ActivatePlan
      */
     public function getActivatedFlags()
     {
-        array_merge($this->planFlags, $this->activateFlags);
+        $this->planFlags = array_merge($this->planFlags, $this->activateFlags);
         return $this;
     }
 
@@ -38,7 +38,7 @@ trait ActivatePlan
      */
     public function getNotActivatedFlags()
     {
-        array_merge($this->planFlags, $this->notActivatedFlags);
+        $this->planFlags = array_merge($this->planFlags, $this->notActivatedFlags);
         return $this;
     }
 

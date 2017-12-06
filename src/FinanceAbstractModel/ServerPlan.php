@@ -34,7 +34,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getActivateNotAgainPlan()
     {
-        array_merge($this->planFlags, $this->activateFlags, $this->notAgainFlags);
+        $this->planFlags = array_merge($this->planFlags, $this->activateFlags, $this->notAgainFlags);
         return $this;
     }
 
@@ -44,7 +44,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getNotActivateNotAgainPlan()
     {
-        array_merge($this->planFlags, $this->notActivatedFlags, $this->notAgainFlags);
+        $this->planFlags = array_merge($this->planFlags, $this->notActivatedFlags, $this->notAgainFlags);
         return $this;
     }
 
@@ -54,7 +54,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getActivateAgainPlan()
     {
-        array_merge($this->planFlags, $this->activateFlags, $this->againFlags);
+        $this->planFlags = array_merge($this->planFlags, $this->activateFlags, $this->againFlags);
         return $this;
     }
 
@@ -64,7 +64,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getNotActivateAgainPlan()
     {
-        array_merge($this->planFlags, $this->notActivatedFlags, $this->againFlags);
+        $this->planFlags = array_merge($this->planFlags, $this->notActivatedFlags, $this->againFlags);
         return $this;
     }
 
