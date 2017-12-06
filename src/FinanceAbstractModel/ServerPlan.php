@@ -7,10 +7,11 @@
  */
 
 namespace Finance\FinanceAbstractModel;
+
 use Finance\FinanceInterfaceModel\ActivatePlan;
 use Finance\FinanceInterfaceModel\AgainPlan;
-use Finance\FinanceTraitModel\ActivatePlan AS ActivateTrait;
-use Finance\FinanceTraitModel\AgainPlan AS AgainTrait;
+use Finance\FinanceTraitModel\ActivatePlan as ActivateTrait;
+use Finance\FinanceTraitModel\AgainPlan as AgainTrait;
 
 class ServerPlan implements AgainPlan, ActivatePlan
 {
@@ -25,32 +26,50 @@ class ServerPlan implements AgainPlan, ActivatePlan
 
     public $overdueRate= 0.8; // 逾期率（单位：%/天）
 
-    public $planModel;  // plan 模型
+    public $model;  // plan 模型
 
     // 主键
     public $key = 'id';
 
-    // 激活标识
-    public $activateFlags = [
-        ['plan_status', '=', '1'],
-    ];
+    /**
+     * 获取已激活非续贷方案
+     * @return mixed
+     */
+    public function getActivateNotAgainPlan()
+    {
+        $plan = $this->model->where($this->getActivatedFlags())->where($this->activateFlags);
+        return $plan;
+    }
 
-    // 未激活标识
-    public $notActivatedFlags = [
-        ['plan_status', '=', '0'],
-    ];
+    /**
+     * 获取所有未激活非续贷方案
+     * @return mixed
+     */
+    public function getNotActivateNotAgainPlan()
+    {
+        $plan = $this->model->where($this->notAgainFlags)->where($this->notActivatedFlags);
+        return $plan;
+    }
 
-    // 续贷标识
-    public $againFlags = [
-        ['is_again', '=', '1'],
-    ];
+    /**
+     * 获取已激活续贷方案
+     * @return mixed
+     */
+    public function getActivateAgainPlan()
+    {
+        $plan = $this->planModel->where($this->againFlags)->where($this->activateFlags);
+        return $plan;
+    }
 
-    // 非续贷标识
-    public $notAgainFlags = [
-        ['is_again', '=', '0'],
-    ];
-
-
+    /**
+     * 获取未激活续贷方案
+     * @return mixed
+     */
+    public function getNotActivateAgainPlan()
+    {
+        $plan = $this->planModel->where($this->againFlags)->where($this->notActivatedFlags);
+        return $plan;
+    }
 
 
 }

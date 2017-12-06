@@ -10,7 +10,17 @@ namespace Finance\FinanceTraitModel;
 
 trait AgainPlan
 {
-    use Base;
+    use DateBase;
+
+    // 续贷标识
+    public $againFlags = [
+        ['is_again', '=', '1'],
+    ];
+
+    // 非续贷标识
+    public $notAgainFlags = [
+        ['is_again', '=', '0'],
+    ];
     /**
      * 获取可续贷标志
      * @return mixed
@@ -29,40 +39,40 @@ trait AgainPlan
         return $this->notAgainFlags;
     }
 
-    /**
-     * 获取可续贷方案
-     * @return mixed
-     */
-    public function getAgainPlan()
-    {
-        return $this->index()->where($this->getAgainFlags());
-    }
-
-    /**
-     * 获取非续贷方案
-     * @return mixed
-     */
-    public function getNotAgainPlan()
-    {
-        return $this->index()->where($this->getNotAgainFlags());
-    }
-
-    /**
-     * 续贷方案
-     * @return mixed
-     */
-    public function AgainPlan()
-    {
-        // TODO: Implement AgainPlan() method.
-    }
-
-    /**
-     * 取消续贷方案
-     * @return mixed
-     */
-    public function NotAgainPlan()
-    {
-        // TODO: Implement NotAgainPlan() method.
-    }
+//    /**
+//     * 获取可续贷方案
+//     * @return mixed
+//     */
+//    public function getAgainPlan()
+//    {
+//        return $this->index()->where($this->getAgainFlags());
+//    }
+//
+//    /**
+//     * 获取非续贷方案
+//     * @return mixed
+//     */
+//    public function getNotAgainPlan()
+//    {
+//        return $this->index()->where($this->getNotAgainFlags());
+//    }
+//
+//    /**
+//     * 续贷方案
+//     * @return mixed
+//     */
+//    public function AgainPlan()
+//    {
+//        // TODO: Implement AgainPlan() method.
+//    }
+//
+//    /**
+//     * 取消续贷方案
+//     * @return mixed
+//     */
+//    public function NotAgainPlan()
+//    {
+//        // TODO: Implement NotAgainPlan() method.
+//    }
 
 }

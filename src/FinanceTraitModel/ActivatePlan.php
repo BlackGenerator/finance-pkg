@@ -11,7 +11,18 @@ namespace Finance\FinanceTraitModel;
 
 trait ActivatePlan
 {
-    use Base;
+    use DateBase;
+
+    // 激活标识
+    public $activateFlags = [
+        ['plan_status', '=', '1'],
+    ];
+
+    // 未激活标识
+    public $notActivatedFlags = [
+        ['plan_status', '=', '0'],
+    ];
+
     /**
      * 获取已激活标志
      * @return mixed
@@ -31,40 +42,40 @@ trait ActivatePlan
         return $this->notActivatedFlags;
     }
 
-    /**
-     * 获取已激活方案
-     * @return mixed
-     */
-    public function getActivatedPlan()
-    {
-        return $this->index()->where($this->getActivatedFlags());
-    }
-
-    /**
-     * 获取未激活方案
-     * @return mixed
-     */
-    public function getNotActivatedPlan()
-    {
-        return $this->index()->where($this->getNotActivatedFlags());
-    }
-
-    /**
-     * 激活方案
-     * @return mixed
-     */
-    public function ActivatePlan()
-    {
-        // TODO: Implement ActivatePlan() method.
-    }
-
-    /**
-     * 取消激活方案
-     * @return mixed
-     */
-    public function NotActivatePlan()
-    {
-        // TODO: Implement NotActivatePlan() method.
-    }
+//    /**
+//     * 获取已激活方案
+//     * @return mixed
+//     */
+//    public function getActivatedPlan()
+//    {
+//        return $this->index()->where($this->getActivatedFlags());
+//    }
+//
+//    /**
+//     * 获取未激活方案
+//     * @return mixed
+//     */
+//    public function getNotActivatedPlan()
+//    {
+//        return $this->index()->where($this->getNotActivatedFlags());
+//    }
+//
+//    /**
+//     * 激活方案
+//     * @return mixed
+//     */
+//    public function ActivatePlan()
+//    {
+//        // TODO: Implement ActivatePlan() method.
+//    }
+//
+//    /**
+//     * 取消激活方案
+//     * @return mixed
+//     */
+//    public function NotActivatePlan()
+//    {
+//        // TODO: Implement NotActivatePlan() method.
+//    }
 
 }

@@ -24,28 +24,28 @@ interface AgainPlan extends Plan
     public function getNotAgainFlags();
 
 
-    /**
-     * 获取可续贷方案
-     * @return mixed
-     */
-    public function getAgainPlan();
-
-    /**
-     * 获取非续贷方案
-     * @return mixed
-     */
-    public function getNotAgainPlan();
-
-    /**
-     * 续贷方案
-     * @return mixed
-     */
-    public function AgainPlan();
-
-    /**
-     * 取消续贷方案
-     * @return mixed
-     */
-    public function NotAgainPlan();
+//    /**
+//     * 获取可续贷方案
+//     * @return mixed
+//     */
+//    public function getAgainPlan();
+//
+//    /**
+//     * 获取非续贷方案
+//     * @return mixed
+//     */
+//    public function getNotAgainPlan();
+//
+//    /**
+//     * 续贷方案
+//     * @return mixed
+//     */
+//    public function AgainPlan();
+//
+//    /**
+//     * 取消续贷方案
+//     * @return mixed
+//     */
+//    public function NotAgainPlan();
 
 }
