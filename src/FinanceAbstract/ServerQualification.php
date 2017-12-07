@@ -26,5 +26,5 @@ abstract class ServerQualification implements
     use deleteQualificationTrait;
     use getQualificationTrait;
     use saveQualificationTrait;
-    public $Model;
+    public $model;
 }

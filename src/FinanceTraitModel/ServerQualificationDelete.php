@@ -16,7 +16,7 @@ trait ServerQualificationDelete
      */
     public function destroyQualification(int $key) : bool
     {
-        if ($this->Model->where('id', $key)->delete()) {
+        if ($this->model->where('id', $key)->delete()) {
             return true;
         } else {
             return false;
