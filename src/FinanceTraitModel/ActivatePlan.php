@@ -36,7 +36,7 @@ trait ActivatePlan
      * 获取未激活标志
      * @return mixed
      */
-    public function getNotActivatedFlags()
+    public function getNotActivateFlags()
     {
         $this->planFlags = array_merge($this->planFlags, $this->notActivateFlags);
         return $this;
