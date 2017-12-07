@@ -16,8 +16,8 @@ use Finance\FinanceInterface\QualificationCheck;
 abstract class Qualification implements QualificationCheck
 {
     use \Finance\FinanceTraitModel\Qualification;
-    protected $clientModel;
-    protected $serverModel;
+    public $clientModel;
+    public $serverModel;
 
     // /**
     //  * id索引查询

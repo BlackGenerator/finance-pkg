@@ -7,18 +7,18 @@
  */
 namespace Finance\FinanceInterfaceModel;
 
-interface ServerQuaficationGet
+interface ServerQualificationGet
 {
     /**
      * 获取服务方全部资质需求
      * @return mixed
      */
-    public function getQuafication(array $input);
+    public function getQualification();
 
     /**
      * 查询服务方资质需求
      * @param int $key
      * @return mixed
      */
-    public function searchQuafication(int $key);
+    public function searchQualification(int $key);
 }

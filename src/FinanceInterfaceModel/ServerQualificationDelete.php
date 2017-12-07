@@ -7,12 +7,12 @@
  */
 namespace Finance\FinanceInterfaceModel;
 
-interface ServerQuaficationDelete
+interface ServerQualificationDelete
 {
     /**
      * 删除服务方资质需求
      * @param int $key
      * @return bool
      */
-    public function destroyQuafication(int $key) : bool;
+    public function destroyQualification(int $key) : bool;
 }

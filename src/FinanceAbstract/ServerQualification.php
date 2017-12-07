@@ -6,9 +6,9 @@
  * Time: 14:51
  */
 namespace Finance\FinanceAbstract;
-use Finance\FinanceInterfaceModel\ServerQuaficationDelete;
-use Finance\FinanceInterfaceModel\ServerQuaficationGet;
-use Finance\FinanceInterfaceModel\ServerQuaficationSave;
+use Finance\FinanceInterfaceModel\ServerQualificationDelete;
+use Finance\FinanceInterfaceModel\ServerQualificationGet;
+use Finance\FinanceInterfaceModel\ServerQualificationSave;
 use Finance\FinanceTraitModel\ServerQualificationDelete as deleteQualificationTrait;
 use Finance\FinanceTraitModel\ServerQualificationGet as getQualificationTrait;
 use Finance\FinanceTraitModel\ServerQualificationSave as saveQualificationTrait;
@@ -19,9 +19,9 @@ use Finance\FinanceTraitModel\ServerQualificationSave as saveQualificationTrait;
  * @package Finance\FinanceAbstract
  */
 abstract class ServerQualification implements
-    ServerQuaficationGet,
-    ServerQuaficationDelete,
-    ServerQuaficationSave
+    ServerQualificationDelete,
+    ServerQualificationGet,
+    ServerQualificationSave
 {
     use deleteQualificationTrait;
     use getQualificationTrait;

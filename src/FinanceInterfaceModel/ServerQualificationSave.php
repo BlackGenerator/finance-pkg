@@ -7,11 +7,11 @@
  */
 namespace Finance\FinanceInterfaceModel;
 
-interface ServerQuaficationSave
+interface ServerQualificationSave
 {
     /**
      * @param array $input
      * @return bool
      */
-    public function saveQuafication(array $input) : bool;
+    public function saveQualification(array $input);
 }
