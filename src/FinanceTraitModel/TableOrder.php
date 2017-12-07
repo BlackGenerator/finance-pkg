@@ -1,0 +1,21 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Administrator
+ * Date: 2017/12/7
+ * Time: 15:51
+ */
+namespace Finance\FinanceTraitModel;
+
+trait TableOrder
+{
+    protected $status_field_id                  = 'id';       //贷款订单id
+    protected $status_field_user_id             = 'user_id';   //用户id
+    protected $status_field_order_amount        = 'order_amount';   //贷款金额
+    protected $status_field_order_type          = 'order_type ';   //贷款类型
+    protected $status_field_order_interest      = 'order_interest';   //贷款利息
+    protected $status_field_order_periods       = 'order_periods';   //贷款期数
+    protected $status_field_plan_id             = 'plan_id ';   //贷款方案id
+    protected $status_field_is_continue         = 'is_continue';   //是否续贷
+
+}
