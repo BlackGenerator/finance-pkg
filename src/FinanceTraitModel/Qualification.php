@@ -17,7 +17,7 @@ trait Qualification
     public function clientQualificationRequire(int $key)
     {
         $result = $this->clientModel->findOrFail($key);
-        if(!isEmpty($result)){
+        if($result->first()){
             return $result;
         }
         return false;
@@ -31,7 +31,7 @@ trait Qualification
     public function serverQualificationRequire(int $key)
     {
         $result = $this->serverModel->findOrFail($key);
-        if(!isEmpty($result)){
+        if($result->first()){
             return $result;
         }
         return false;
