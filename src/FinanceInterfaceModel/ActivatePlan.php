@@ -14,13 +14,13 @@ interface ActivatePlan extends Plan
      * 获取已激活标志
      * @return mixed
      */
-    public function getActivatedFlags();
+    public function getActivateFlags();
 
     /**
      * 获取未激活标志
      * @return mixed
      */
-    public function getNotActivatedFlags();
+    public function getNotActivateFlags();
 
 
 //    /**
