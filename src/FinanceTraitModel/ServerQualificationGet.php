@@ -15,7 +15,7 @@ trait ServerQualificationGet
      */
     public function getQualification()
     {
-        $result = $this->Model->paginate();
+        $result = $this->model->paginate();
         if ($result->first()) {
             return $result;
         } else {
@@ -30,7 +30,7 @@ trait ServerQualificationGet
      */
     public function searchQualification(int $key)
     {
-        $result = $this->Model->findOrFail($key);
+        $result = $this->model->findOrFail($key);
         if ($result->first()) {
             return $result;
         } else {

@@ -45,7 +45,7 @@ trait Qualification
      */
     public function checkQualification(int $key,string $status)
     {
-        $result = $this->clientModel->where('id',$key)->update('status',$status);
+        $result = $this->clientModel->where('id',$key)->update(['status'=>$status]);
         if($result){
             return true;
         }
@@ -77,7 +77,7 @@ trait Qualification
     public function checkResult(int $key)
     {
         $result = $this->clientModel->select('status')->findOrFail($key);
-        if(!$result->isEmpty()){
+        if($result->first()){
             if($result->status == '2'){
                 return '审核通过';
             }elseif ($result->status == '1'){
