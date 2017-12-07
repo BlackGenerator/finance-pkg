@@ -32,7 +32,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      * 获取已激活非续贷方案
      * @return mixed
      */
-    public function getActivateNotAgainPlan()
+    public function getActivateNotAgainFlags()
     {
         $this->planFlags = array_merge($this->planFlags, $this->getActivateFlags(), $this->getNotAgainFlags());
         return $this;
@@ -42,7 +42,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      * 获取所有未激活非续贷方案
      * @return mixed
      */
-    public function getNotActivateNotAgainPlan()
+    public function getNotActivateNotAgainFlags()
     {
         $this->planFlags = array_merge($this->planFlags, $this->getNotActivateFlags(), $this->getNotAgainFlags());
         return $this;
@@ -52,7 +52,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      * 获取已激活续贷方案
      * @return mixed
      */
-    public function getActivateAgainPlan()
+    public function getActivateAgainFlags()
     {
         $this->planFlags = array_merge($this->planFlags, $this->getActivateFlags(), $this->getAgainFlags());
         return $this;
@@ -62,7 +62,7 @@ class ServerPlan implements AgainPlan, ActivatePlan
      * 获取未激活续贷方案
      * @return mixed
      */
-    public function getNotActivateAgainPlan()
+    public function getNotActivateAgainFlags()
     {
         $this->planFlags = array_merge($this->planFlags, $this->getNotActivateFlags(), $this->getAgainFlags());
         return $this;
