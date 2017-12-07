@@ -17,7 +17,7 @@ trait ActivatePlan
     ];
 
     // 未激活标识
-    public $notActivatedFlags = [
+    public $notActivateFlags = [
         ['plan_status', '=', '0'],
     ];
 
@@ -25,7 +25,7 @@ trait ActivatePlan
      * 获取已激活标志
      * @return mixed
      */
-    public function getActivatedFlags()
+    public function getActivateFlags()
     {
         $this->planFlags = array_merge($this->planFlags, $this->activateFlags);
         return $this;
@@ -38,7 +38,7 @@ trait ActivatePlan
      */
     public function getNotActivatedFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->notActivatedFlags);
+        $this->planFlags = array_merge($this->planFlags, $this->notActivateFlags);
         return $this;
     }
 
