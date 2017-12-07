@@ -18,7 +18,7 @@ use Finance\FinanceTraitModel\ServerQualificationSave as saveQualificationTrait;
  * Class Qualification
  * @package Finance\FinanceAbstract
  */
-abstract class Qualification implements
+abstract class ServerQualification implements
     ServerQuaficationGet,
     ServerQuaficationDelete,
     ServerQuaficationSave

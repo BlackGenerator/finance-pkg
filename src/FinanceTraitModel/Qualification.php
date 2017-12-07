@@ -40,10 +40,10 @@ trait Qualification
     /**
      * 检查资质
      * @param int $key
-     * @param int $status
+     * @param string $status
      * @return mixed
      */
-    public function checkQualification(int $key,$status)
+    public function checkQualification(int $key,string $status)
     {
         $result = $this->clientModel->where('id',$key)->update('status',$status);
         if($result){

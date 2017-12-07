@@ -14,9 +14,9 @@ trait ServerQualificationSave
     /**
      * 存在则更新，否则创建，参数为关联数组
      * @param array $input
-     * @return mixed
+     * @return bool
      */
-    public function saveQualification(array $input) : bool
+    public function saveQualification(array $input)
     {
         if(!empty($input['id'])){
             $id = $input['id'];

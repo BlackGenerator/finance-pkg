@@ -30,11 +30,11 @@ interface QualificationCheck
 
     /**
      * 检查资质
-     * @param int $client_key
-     * @param int $server_key
+     * @param int $key
+     * @param string $status
      * @return mixed
      */
-    public function checkQualification(int $client_key,int $server_key);
+    public function checkQualification(int $key,string $status);
 
     /**
      * 获取检查结果
