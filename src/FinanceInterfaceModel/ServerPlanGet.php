@@ -10,44 +10,37 @@ namespace Finance\FinanceInterfaceModel;
 interface ServerPlanGet
 {
     /**
-     * @param array $input
      * @return mixed
      */
-    public function getActivatePlan(array $input);
+    public function getActivatePlan();
 
     /**
-     * @param array $input
      * @return mixed
      */
-    public function getNotActivatedPlan(array $input);
+    public function getNotActivatedPlan();
 
     /**
-     * @param array $input
      * @return mixed
      */
-    public function getActivateNotAgainPlan(array $input);
+    public function getActivateNotAgainPlan();
 
     /**
-     * @param array $input
      * @return mixed
      */
-    public function getNotActivateNotAgainPlan(array $input);
+    public function getNotActivateNotAgainPlan();
 
     /**
-     * @param array $input
      * @return mixed
      */
-    public function getActivateAgainPlan(array $input);
+    public function getActivateAgainPlan();
 
     /**
-     * @param array $input
      * @return mixed
      */
-    public function getNotActivateAgainPlan(array $input);
+    public function getNotActivateAgainPlan();
 
     /**
-     * @param array $input
      * @return mixed
      */
-    public function indexPlan(array $input);
+    public function indexPlan();
 }
