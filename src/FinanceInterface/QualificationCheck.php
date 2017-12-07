@@ -16,27 +16,32 @@ interface QualificationCheck
 
     /**
      * 获取客户方方资质要求
+     * @param int $key
      * @return mixed
      */
-    public function getClientQualificationRequire();
+    public function clientQualificationRequire(int $key);
 
     /**
      * 获取服务方资质要求
+     * @param int $key
      * @return mixed
      */
-    public function getServerQualificationRequire();
+    public function serverQualificationRequire(int $key);
 
     /**
      * 检查资质
+     * @param int $client_key
+     * @param int $server_key
      * @return mixed
      */
-    public function checkQualification();
+    public function checkQualification(int $client_key,int $server_key);
 
     /**
      * 获取检查结果
+     * @param int $key
      * @return mixed
      */
-    public function getCheckResult();
+    public function checkResult(int $key);
 
 
 

@@ -1,0 +1,40 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Administrator
+ * Date: 2017/12/4
+ * Time: 10:34
+ */
+namespace Finance\FinanceTraitModel;
+
+trait ServerQualificationGet
+{
+    /**
+     * 获取所有方案
+     * @return mixed
+     */
+    public function getQualification()
+    {
+        $result = $this->Model->get();
+        if ($result) {
+            return $result;
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * 查询方案
+     * @param int $key
+     * @return mixed
+     */
+    public function searchQualification(int $key)
+    {
+        $result = $this->Model->findOrFail($key);
+        if ($result) {
+            return $result;
+        } else {
+            return false;
+        }
+    }
+}
