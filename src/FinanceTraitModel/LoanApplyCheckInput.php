@@ -16,7 +16,15 @@ trait LoanApplyCheckInput
     public function getClientInfo()
     {
 
-        return $this->clientModel->find($this->input_user_id);
+        return $this->clientModel->find($this->input_data[$this->input_user_id]);
+    }
+    /**
+     * @return mixed
+     * 检查状态表是否存在当前客户信息
+     */
+    public function getClientStatus(){
+        return $this->clientStatus->where([[$this->status_field_product_id, '=', $this->input_data[$this->input_product_id]],
+            [$this->LoanApplyStatus, '=', '0']])->get();
     }
     /**
      * 检查提交数据是否合法

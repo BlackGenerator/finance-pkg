@@ -17,6 +17,10 @@ trait LoanApplyCheckPlan
     public function getClientLoanPlan()
     {
         if ($this->equalPlan()) {
+            //检查提交数据。检查是否存在客户，检查是否存在客户状态表信息，更新客户状态。
+            if($this->getClientInfo() && $this->getClientStatus()){
+                return false;
+            }
             if ($this->insertOrder() === true) {
                 return $this->getLoanResult();
             }
