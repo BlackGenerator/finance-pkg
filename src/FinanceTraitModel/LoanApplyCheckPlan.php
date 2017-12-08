@@ -17,8 +17,8 @@ trait LoanApplyCheckPlan
     public function getClientLoanPlan()
     {
         if ($this->equalPlan()) {
-            if ($insert_data =  $this->insertOrder()) {
-                return $this->getLoanResult($insert_data);
+            if ($this->insertOrder() === true) {
+                return $this->getLoanResult();
             }
             return false;
         }

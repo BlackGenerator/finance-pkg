@@ -36,10 +36,9 @@ trait LoanApplySave
     }
     /**
      * 获取贷款结果
-     * @param array $insert_result
      * @return mixed
      */
-    public function getLoanResult(array $insert_result)
+    public function getLoanResult()
     {
         return $this->input_data;
     }
