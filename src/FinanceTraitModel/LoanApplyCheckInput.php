@@ -33,7 +33,7 @@ trait LoanApplyCheckInput
     public function checkInput()
     {
         if($this->input_data && $this->input_data[$this->input_user_id] &&
-            $this->input_data[$this->input_plan_id]){
+            $this->input_data[$this->input_plan_id] && $this->input_data[$this->input_product_idt]){
             if($this->input_data[$this->input_order_amount] && $this->input_data[$this->input_order_interest] &&
                 $this->input_data[$this->input_order_periods] && $this->input_data[$this->input_order_type] &&
                 $this->input_data[$this->input_order_date]){

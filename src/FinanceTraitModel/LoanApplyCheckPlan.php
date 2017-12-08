@@ -18,10 +18,11 @@ trait LoanApplyCheckPlan
     {
         if ($this->equalPlan()) {
             //检查提交数据。检查是否存在客户，检查是否存在客户状态表信息，更新客户状态。
-            if(count($this->getClientInfo())<1 && count($this->getClientStatus())<1){
+            if(count($this->getClientInfo())<1 || count($this->getClientStatus())<1 ||
+            $this->checkInput() === false){
                 return false;
             }
-            if ($this->insertOrder() === true) {
+            if ($this->insertOrder() === true && $this->pushLoanApply() === true) {
                 return $this->getLoanResult();
             }
             return false;
