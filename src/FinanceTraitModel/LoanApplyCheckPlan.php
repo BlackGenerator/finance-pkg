@@ -31,7 +31,7 @@ trait LoanApplyCheckPlan
      */
     public function equalPlan()
     {
-        $result = $this->serverPlan->findOrFail($this->input_plan_id);
+        $result = $this->serverPlan->findOrFail($this->input_data[$this->input_plan_id]);
         if ($result[$this->plan_field_type] == $this->input_data[$this->input_order_type] &&
             $result[$this->plan_field_periods] == $this->input_data[$this->input_order_periods] &&
             $result[$this->plan_field_interest] == $this->input_data[$this->input_order_interest] &&
