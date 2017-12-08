@@ -13,3 +13,17 @@ use Finance\Customer\CustomerClient;
 $model = new CustomerClient();
 var_dump(json_encode($model->index()));
 var_dump("test");
+
+
+
+
+
+
+
+
+
+
+
+
+
+

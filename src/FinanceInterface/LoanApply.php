@@ -22,12 +22,6 @@ interface LoanApply
      */
     public function getClientLoanPlan();
 
-    /**
-     * 获取服务方贷款方案
-     * @return mixed
-     */
-    public function getServerLoanPlan();
-
     /**推送贷款申请
      * @return mixed
      */
