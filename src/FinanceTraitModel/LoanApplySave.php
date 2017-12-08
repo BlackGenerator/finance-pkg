@@ -24,7 +24,8 @@ trait LoanApplySave
     public function insertOrder()
     {
         $data = $this->input_data;
-        unset($data[$this->input_user_id]);
+        unset($data[$this->input_product_id]);
+        unset($data[$this->input_plan_id]);
         foreach($data as $k=>$v){
             $this->clientOrder->$k = $v;
         }
