@@ -11,7 +11,8 @@ interface ServerQualificationSave
 {
     /**
      * @param array $input
+     * @param int $key
      * @return bool
      */
-    public function saveQualification(array $input);
+    public function saveQualification(array $input,int $key=0);
 }

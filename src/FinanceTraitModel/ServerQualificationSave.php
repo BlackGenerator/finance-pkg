@@ -14,14 +14,13 @@ trait ServerQualificationSave
     /**
      * 存在则更新，否则创建，参数为关联数组
      * @param array $input
+     * @param int $key
      * @return bool
      */
-    public function saveQualification(array $input)
+    public function saveQualification(array $input,int $key=0)
     {
-        if(!empty($input['id'])){
-            $id = $input['id'];
-            unset($input['id']);
-            $result = $this->model->updateOrCreate(['id' => $id],$input);
+        if(!empty($input)){
+            $result = $this->model->updateOrCreate(['id' => $key],$input);
             if($result){
                 return true;
             }
