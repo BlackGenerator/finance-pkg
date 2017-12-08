@@ -32,7 +32,7 @@ trait LoanApplyCheckInput
      */
     public function checkInput()
     {
-        if($this->input_data && $this->input_data[$this->input_user_id] &&
+       /* if($this->input_data && $this->input_data[$this->input_user_id] &&
             $this->input_data[$this->input_plan_id] && $this->input_data[$this->input_product_idt]){
             if($this->input_data[$this->input_order_amount] && $this->input_data[$this->input_order_interest] &&
                 $this->input_data[$this->input_order_periods] && $this->input_data[$this->input_order_type] &&
@@ -40,8 +40,23 @@ trait LoanApplyCheckInput
                 return true;
             }
             return false;
+        }*/
+        $validator = \Validator::make($this->input_data, [
+            $this->input_user_id        => 'required|integer|max:50',
+            $this->input_product_id     => 'required|integer|min:1',
+            $this->input_plan_id        => 'required|integer|min:1',
+            $this->input_order_amount   => 'required|integer|min:5000',
+            $this->input_order_interest => 'required|integer|min:1',
+            $this->input_order_type     => 'required|string|min:12|max:20',
+            $this->input_order_periods  => 'required|integer|min:3|max:36',
+            $this->input_order_date     => 'required|date',
+            $this->input_is_continue    => 'required|integer',
+        ]);
+
+        if ($validator->fails()) {
+            return $this->errorBadRequest($validator);
         }
-        return false;
+        return true;
     }
 
 }
