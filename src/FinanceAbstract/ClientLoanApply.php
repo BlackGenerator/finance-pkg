@@ -1,50 +1,61 @@
 <?php
 /**
- * Created by PhpStorm.
+ * 客户借款申请
  * User: Administrator
- * Date: 2017/11/30
- * Time: 11:05
+ * Date: 2017/11/29
+ * Time: 10:23
  */
-namespace App\Http\Controllers\Api\V1;
 
-use Illuminate\Http\Request;
-use Finance\FinanceAbstract\ClientLoanApply;
-use App\Models\Plan;
-use App\Models\CustomerOrder;
-use App\Models\CustomerStatus;
-use App\Models\Customer;
+namespace Finance\FinanceAbstract;
 
-class HaiCustomerLoanApplyController extends BaseController
+//use Finance\FinanceAbstractModel\Base;
+use Finance\FinanceInterface\LoanApply;
+use Finance\FinanceTraitModel\LoanApplySave;
+use Finance\FinanceTraitModel\LoanApplyCheckPlan;
+use Finance\FinanceTraitModel\LoanApplyCheckInput;
+use Finance\FinanceTraitModel\TablePlan;
+use Finance\FinanceTraitModel\TableClient;
+use Finance\FinanceTraitModel\TableOrder;
+use Finance\FinanceTraitModel\TableClientStatus;
+
+abstract class ClientLoanApply implements LoanApply
 {
-    protected $apply;  // 调用实现用户贷款申请抽象类
-    public function __construct(Request $request)
-    {
-        // 设置父类model
-        $this->apply = new class extends ClientLoanApply{
-            public function __construct(Request $request)
-            {
-                parent::__construct($request->all());
-            }
-        };
-
-        $this->apply->clientModel     = new Customer();
-        $this->apply->serverPlan      = new Plan();
-        $this->apply->clientStatus    = new CustomerStatus();
-        $this->apply->clientOrder     = new CustomerOrder();
-    }
+    use LoanApplySave;
+    use LoanApplyCheckPlan;
+    use LoanApplyCheckInput;
+    use TablePlan;
+    use TableClient;
+    use TableOrder;
+    use TableClientStatus;
+    public $clientModel;     //借款方信息表(可以没有)
+    public $serverPlan;       //服务方方案表
+    public $clientStatus;    //借款方状态表
+    public $clientOrder;    //借款方贷款信息表
+    //上传数据字段
+    protected $input_data                  = [];              //上传数据
+    protected $input_user_id               = 'user_id';       //上传user_id字段
+    protected $input_product_id            = 'product_id';    //交易编号id
+    protected $input_plan_id               = 'plan_id';       //方案id
+    protected $input_order_amount          = 'order_amount';   //贷款金额
+    protected $input_order_interest        = 'order_interest '; //贷款利息
+    protected $input_order_type            = 'order_type ';     //贷款类型
+    protected $input_order_periods         = 'order_periods';   //贷款期数
+    protected $input_order_date            = 'order_date';      //贷款时间
+    protected $input_is_continue           = 'is_continue';    //是否续贷
     /**
-     * 添加贷款记录
-     * @param $request
-     * @return mixed
+     * ClientLoanApply constructor.
+     * @param array $input
+     * @return void
      */
-    public function insertCustomerOrder(Request $request)
+    public function __construct(array $input)
     {
-
-        if($this->apply->getClientLoanPlan($request->all()) === true){
-            return response('添加成功','200',['content-type:text/html']);
-        }
-        return $this->response->error('添加失败','403');
+        $this->input_data       = $input;
     }
+
+
+
+
+
 
 
 }
