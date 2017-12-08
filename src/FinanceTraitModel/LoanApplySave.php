@@ -36,10 +36,11 @@ trait LoanApplySave
     }
     /**
      * 获取贷款结果
+     * @param mixed
      * @return mixed
      */
     public function getLoanResult()
     {
-        return $this->input_data;
+        return true;//return $this->input_data;
     }
 }
