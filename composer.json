@@ -9,7 +9,7 @@
     "repositories": [
         {
             "type": "vcs",
-            "url":  "git@gitee.com:dennyellen/Finance.git"
+            "url":  "git@gitee.com:miaoche168/FinancePkg.git"
         }
     ],
     "autoload": {
