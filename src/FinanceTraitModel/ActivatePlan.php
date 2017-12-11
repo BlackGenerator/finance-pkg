@@ -41,6 +41,18 @@ trait ActivatePlan
         $this->planFlags = array_merge($this->planFlags, $this->notActivateFlags);
         return $this;
     }
+    /**
+     * 获取值
+     *
+     * @param array $array
+     * @return array
+     */
+    public function getValue(array $array){
+        foreach ($array as $value) {
+            array_splice($value, 1, -1);
+        }
+        return $array;
+    }
 
 //    /**
 //     * 获取已激活方案
