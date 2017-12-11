@@ -14,8 +14,9 @@ trait LoanApplySave
      */
     public function pushLoanApply()
     {
-        return $this->clientStatus->where([$this->status_field_product_id, '=', $this->input_data[$this->input_product_id]])
-            ->save($this->status_field_apply_sts, '=', 1);
+        return  $this->clientStatus->where([$this->status_field_product_id=>$this->input_data[$this->input_product_id]])
+            ->update([$this->status_field_apply_sts=>'1']);
+
     }
     /**
      * @return mixed
@@ -29,8 +30,8 @@ trait LoanApplySave
         foreach($data as $k=>$v){
             $this->clientOrder->$k = $v;
         }
-        if ($result = $this->clientOrder->save()) {
-            return $result;
+        if ($this->clientOrder->save() === true) {
+            return true;
         }
         return null;
     }

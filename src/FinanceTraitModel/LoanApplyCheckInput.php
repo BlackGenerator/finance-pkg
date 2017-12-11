@@ -24,7 +24,7 @@ trait LoanApplyCheckInput
      */
     public function getClientStatus(){
         return $this->clientStatus->where([[$this->status_field_product_id, '=', $this->input_data[$this->input_product_id]],
-            [$this->LoanApplyStatus, '=', '0']])->get();
+            [$this->status_field_apply_sts, '=', '0']])->get();
     }
     /**
      * 检查提交数据是否合法
@@ -32,15 +32,16 @@ trait LoanApplyCheckInput
      */
     public function checkInput()
     {
-       /* if($this->input_data && $this->input_data[$this->input_user_id] &&
-            $this->input_data[$this->input_plan_id] && $this->input_data[$this->input_product_idt]){
-            if($this->input_data[$this->input_order_amount] && $this->input_data[$this->input_order_interest] &&
-                $this->input_data[$this->input_order_periods] && $this->input_data[$this->input_order_type] &&
-                $this->input_data[$this->input_order_date]){
-                return true;
-            }
-            return false;
-        }*/
+        /*        if($this->input_data && $this->input_data[$this->input_user_id] &&
+                    $this->input_data[$this->input_plan_id] && $this->input_data[$this->input_product_id]){
+                    if($this->input_data[$this->input_order_amount] && $this->input_data[$this->input_order_interest] &&
+                        $this->input_data[$this->input_order_periods] && $this->input_data[$this->input_order_type] &&
+                        $this->input_data[$this->input_order_date]){
+                        return true;
+                    }
+                    return false;
+                }
+                return false;*/
         $validator = \Validator::make($this->input_data, [
             $this->input_user_id        => 'required|integer|max:50',
             $this->input_product_id     => 'required|integer|min:1',

@@ -42,8 +42,6 @@ abstract class ClientLoanApply implements LoanApply
     protected $input_order_periods         = 'order_periods';   //贷款期数
     protected $input_order_date            = 'order_date';      //贷款时间
     protected $input_is_continue           = 'is_continue';    //是否续贷
-    //贷款申请状态
-    protected $LoanApplyStatus             = 'apply_sts';
     /**
      * ClientLoanApply constructor.
      * @param array $input
