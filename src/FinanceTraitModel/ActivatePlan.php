@@ -51,7 +51,7 @@ trait ActivatePlan
         foreach ($array as $value) {
             array_splice($value, 1, -1);
         }
-        return $array;
+        return $value;
     }
 
 //    /**
