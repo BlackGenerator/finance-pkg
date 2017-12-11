@@ -14,7 +14,7 @@ use Finance\FinanceTraitModel\ActivatePlan as ActivateTrait;
 use Finance\FinanceTraitModel\AgainPlan as AgainTrait;
 use Finance\FinanceTraitModel\Plan;
 
-class ServerPlan implements AgainPlan, ActivatePlan
+abstract class ServerPlan implements AgainPlan, ActivatePlan
 {
     use Plan;
     use ActivateTrait;
