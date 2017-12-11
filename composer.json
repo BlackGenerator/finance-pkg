@@ -1,5 +1,5 @@
 {
-    "name": "miaoChe/finance",
+    "name": "miaoChe/FinancePkg",
     "type": "library",
     "license": "MIT",
     "minimum-stability": "dev",
