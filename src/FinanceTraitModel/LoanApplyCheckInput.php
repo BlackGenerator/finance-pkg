@@ -45,12 +45,12 @@ trait LoanApplyCheckInput
             $this->input_user_id        => 'required|integer|max:50',
             $this->input_product_id     => 'required|integer|min:1',
             $this->input_plan_id        => 'required|integer|min:1',
-            $this->input_order_amount   => 'required|integer|min:5000',
-            $this->input_order_interest => 'required|integer|min:1',
-            $this->input_order_type     => 'required|string|min:12|max:20',
+            $this->input_order_amount   => 'required|integer|min:1000',
+            $this->input_order_interest => 'required|string|min:1',
+            $this->input_order_type     => 'required|string|max:20',
             $this->input_order_periods  => 'required|integer|min:3|max:36',
             $this->input_order_date     => 'required|date',
-            $this->input_is_continue    => 'required|integer',
+            $this->input_is_continue    => 'required|string',
         ]);
 
         if ($validator->fails()) {
