@@ -37,8 +37,8 @@ abstract class ClientLoanApply implements LoanApply
     protected $input_product_id            = 'product_id';    //交易编号id
     protected $input_plan_id               = 'plan_id';       //方案id
     protected $input_order_amount          = 'order_amount';   //贷款金额
-    protected $input_order_interest        = 'order_interest '; //贷款利息
-    protected $input_order_type            = 'order_type ';     //贷款类型
+    protected $input_order_interest        = 'order_interest'; //贷款利息
+    protected $input_order_type            = 'order_type';     //贷款类型
     protected $input_order_periods         = 'order_periods';   //贷款期数
     protected $input_order_date            = 'order_date';      //贷款时间
     protected $input_is_continue           = 'is_continue';    //是否续贷
