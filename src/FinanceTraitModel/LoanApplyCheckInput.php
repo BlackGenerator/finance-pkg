@@ -55,7 +55,7 @@ trait LoanApplyCheckInput
         ]);
 
         if ($validator->fails()) {
-            return $this->errorBadRequest($validator);
+            return false;
         }
         return true;
     }
