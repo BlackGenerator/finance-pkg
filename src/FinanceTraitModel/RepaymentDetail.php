@@ -9,18 +9,23 @@
 namespace Finance\FinanceTraitModel;
 
 use Finance\Util\Repayment;
+use Illuminate\Support\Facades\DB;
 
 trait RepaymentDetail
 {
     /**
-     * @param Request $request
-     * @return mixed
-     * 对比当期应还金额分析表单数据
-     * 不符合返回，再次提交继续检查
-     * 确定之后交给方法处理还款
+     * @param array $data
+     * @return bool
+     * 计算金额
      */
     public function checkout(array $data){
         $result = $this->orderModel->findOrFail($data["$this->input_order_id"]);
+        if($result->$this->status_field_is_continue == '1'){
+            $continue_res = $this->continueMOdel->where(["$this->continue_field_id",$result->$this->status_field_id],["$this->continue_field_status",'0'])->get();
+            if($continue_res->first()){
+                $result = $continue_res->first();
+            }
+        }
         $financing = new Repayment();
         if($result->$this->status_field_order_type == '等本等息'){
             $arr = $financing->getEqualPrincipal($result->$this->status_field_order_amount,$result->$this->status_field_order_interest,$result->$this->status_field_order_periods);
@@ -29,7 +34,7 @@ trait RepaymentDetail
         }
         if($result->order_type == '等额本息') {
             $detail_result = $this->detailModel->where("$this->status_field_id", $data[$this->input_order_id])->max("$this->detail_field_current_nper");
-            $current_nper = $detail_result->first() ? $detail_result[0]->$this->detail_field_current_nper : 0;
+            $current_nper = $detail_result->first() ? $detail_result->first->$this->detail_field_current_nper : 0;
             $accounts = $this->account->where("$this->account_field_client_id", $data[$this->input_client_id])->get();
             $sum = 0;
             if ($accounts->first()) {
@@ -42,67 +47,40 @@ trait RepaymentDetail
         return $arr;
     }
 
-    /*检验每一期的金额是否正确
-     * return bool
+    /**
+     * @return mixed
+     * 对比当期应还金额分析表单数据
+     * 不符合返回，再次提交继续检查
+     * 确定之后交给方法处理还款
      */
     public function checkRepayment()
     {
-        $input = $this->input;
-        $res = $this->checkout($input);
+        $data = $this->input;
+        $res = $this->checkout($data);
         if(is_array($res)) {
-            if($input["$this->input_principal"] + $input["$this->input_interest"] == $res[$input[$this->input_current_nper]]['rental']){
+            if($data["$this->input_principal"] + $data["$this->input_interest"] == $res[$data[$this->input_current_nper]]['rental']){
                 return $res;
             }
         }else {
-            if($input["$this->input_principal"] + $input["$this->input_interest"] <= $res){
+            if($data["$this->input_principal"] + $data["$this->input_interest"] <= $res){
                 return $res;
             }
         }
         return false;
     }
 
-    /*向流水表添加一条记录
-     * param array $data
-     * return bool
+    /**
+     * @return bool
+     * 判断当前期数是否已还清
      */
-    public function createAccount(array $data)
+    public function nperStatus()
     {
-        $principal = isset($data[$this->input_principal]) ?: '0';
-        $interest  = isset($data[$this->input_interest]) ?: '0';
-        $overdue   = isset($data[$this->input_overdue]) ?: '0';
-        $renege    = isset($data[$this->input_renege]) ?: '0';
-        $rest      = isset($data[$this->input_rest]) ?: '0';
-        $account_arr = array(
-            "$this->account_field_principal" => $principal,               //本金
-            "$this->account_field_interest"  => $interest,                //利息
-            "$this->account_field_overdue"   => $overdue,                 //逾期费
-            "$this->account_field_renege"    => $renege,                  //违约
-            "$this->account_field_rest"       => $rest,                    //其他
-            "$this->account_field_total"      => $principal + $interest + $overdue + $renege + $rest,//总计
-            "$this->account_field_type"       => $data[$this->input_type],                    //类型
-            "$this->account_field_date"       => $data[$this->input_date],                    //时间
-            "$this->account_field_remark"     => $data[$this->input_remark],                 //备注
-            "$this->account_field_client"     => $data[$this->input_client_id],              //用户id
-            "$this->account_field_user_id"    => $this->user()->id,                            //操作人id
-        );
-        return $account_res = $this->accountModel->create($account_arr);
-    }
-
-    /*向详情添加一条记录
-     * param array $data
-     * return bool
-     */
-    public function createDetail(array $data)
-    {
-        $detail_arr = array(
-            "$this->detail_field_current_nper" => $data[$this->input_current_nper],   //当前还款期数
-            "$this->detail_field_status"        => $data['status'],                     //还款状态
-            "$this->detail_field_plan_id"       => $data[$this->input_plan_id],        //方案id
-            "$this->detail_field_order_id"      => $data[$this->input_order_id],       //订单id
-            "$this->detail_field_client_id"     => $data[$this->input_client_id],      //用户id
-            "$this->detail_field_user_id"       => $this->user()->id,                    //操作人id
-        );
-        return $detail_res =$this->detailModel->create($detail_arr);
+        $nper = $this->input[$this->input_current_nper];
+        $detail_res = $this->detailModel->where("$this->detail_field_order_id",$this->input[$this->input_order_id])->max("$this->detail_field_current_nper");
+        if($nper <= $detail_res->$this->detail_field_order_id){
+            return '当前期数已还清';
+        }
+        return false;
     }
 
     /**
@@ -170,13 +148,16 @@ trait RepaymentDetail
         $res = $this->checkRepayment();
         $zeroMoney = $res[0]['retal'];
         if($zeroMoney == $data[$this->input_interest]){
+            DB::beginTransaction();
             $data['status'] = 1;
             $detail_res = $this->createDetail($data);
             $data[$this->input_rest] = $data[$this->input_rest] + $data[$this->input_commissionFee] + $data[$this->input_scareFee] + $data[$this->input_ETCDeposit] + $data[$this->input_violationDeposit] + $data[$this->input_parkingFee];
             $account_res = $this->createAccount($data);
             if($account_res === true && $detail_res === true){
+                DB::commit();
                 return true;
             }
+            DB::rollback();
         }
         return false;
     }
@@ -188,28 +169,33 @@ trait RepaymentDetail
      */
     public function normal()
     {
-        $data = $this->input();
-        $check = $this->checkSettle();
-        if($check){
-            $res = $this->checkRepayment();
-            if($res){
-                $account_res = $this->createAccount($data);
-                //判断是不是最后一期
-                $order_result = $this->orderMdel->findOrFail($data[$this->input_order_id]);
-                if($order_result->$this->status_field_order_periods == $data[$this->input_current_nper]){
-                    $data['status'] = '3';                           //还款状态
-                }else{
-                    $data['status'] = '1';                           //还款状态
+        if(!$this->checkSettle()){
+            if(!$this->nperStatus()){
+                if($this->checkRepayment()){
+                    $data = $this->input();
+                    DB::beginTransaction();
+                    $account_res = $this->createAccount($data);
+                    //判断是不是最后一期
+                    $order_result = $this->orderMdel->findOrFail($data[$this->input_order_id]);
+                    if($order_result->$this->status_field_order_periods == $data[$this->input_current_nper]){
+                        $data['status'] = '3';                           //还款状态
+                    }else{
+                        $data['status'] = '1';                           //还款状态
+                    }
+                    $detail_res = $this->createDetail($data);
+                    if($account_res === true && $detail_res === true){
+                        DB::commit();
+                        return '还款成功';
+                    }
+                    DB::rollback();
+                    return '还款失败';
                 }
-                $detail_res = $this->createDetail($data);
-                if($account_res === true && $detail_res === true){
-                    return true;
-                }
+                return '金额不符';
             }
+            return '当前期数已结清';
         }
-        return false;
+        return '已结清';
     }
-
 
     /**
      * @param Request $request
@@ -221,26 +207,33 @@ trait RepaymentDetail
         $data = $this->input;
         $order_result = $this->orderModel->findOrFail($data['order_id']);
         if($data['overdue'] == $data['overdueDay'] * 0.008 * $order_result->$this->status_field_order_amount){
-            $check = $this->checkSettle();
-            if($check){
-                $res = $this->checkRepayment();
-                if($res){
-                    $account_res = $this->createAccount($data);
-                    $order_result = $this->orderMdel->findOrFail($data[$this->input_order_id]);
-                    //判断是不是最后一期
-                    if($order_result->$this->status_field_order_periods == $data[$this->input_current_nper]){
-                        $data['status'] = '3';                           //还款状态
-                    }else{
-                        $data['status'] = '1';                           //还款状态
+            if(!$this->checkSettle()) {
+                if (!$this->nperStatus()) {
+                    if ($this->checkRepayment()) {
+                        DB::beginTransaction();
+                        $account_res = $this->createAccount($data);
+                        $order_result = $this->orderMdel->findOrFail($data[$this->input_order_id]);
+                        //判断是不是最后一期
+                        if ($order_result->$this->status_field_order_periods == $data[$this->input_current_nper]) {
+                            $data['status'] = '3';                           //还款状态
+                        } else {
+                            $data['status'] = '1';                           //还款状态
+                        }
+                        $detail_res = $this->createDetail($data);
+                        if ($account_res === true && $detail_res === true) {
+                            DB::commit();
+                            return '还款成功';
+                        }
+                        DB::rollback();
+                        return '还款失败';
                     }
-                    $detail_res = $this->createDetail($data);
-                    if($account_res === true && $detail_res === true){
-                        return true;
-                    }
+                    return '还款金额不符';
                 }
+                return '当前期数已结清';
             }
+            return '已结清';
         }
-        return false;
+        return '逾期金额不符';
     }
 
     /**
@@ -261,31 +254,33 @@ trait RepaymentDetail
     public function forceSettle()
     {
         $data = $this->input;
-        $check = $this->checkSettle();
-        if($check){
+        if(!$this->checkSettle()){
             $res = $this->checkout($data);
-            if($res) {
-                //计算剩余的总金额
-                if(is_array($res)){
-                    $order_result = $this->orderModel->findOrFail($data[$this->input_order_id]);
-                    $sum = 0;
-                    for ($i = $data[$this->input_current_nper]; $i <= $order_result->$this->status_field_order_periods; $i++) {
-                        $sum += $res[$i]['rental'];
-                    }
-                }else{
-                    $sum = $res;
+            //计算剩余的总金额
+            if(is_array($res)){
+                $order_result = $this->orderModel->findOrFail($data[$this->input_order_id]);
+                $sum = 0;
+                for ($i = $data[$this->input_current_nper]; $i <= $order_result->$this->status_field_order_periods; $i++) {
+                    $sum += $res[$i]['rental'];
                 }
-                if ($sum == $data[$this->input_principal] + $data[$this->input_interest]) {
-                    $account_res = $this->createAccount($data);
-                    $data['status'] = 2;
-                    $detail_res = $this->createDetail($data);
-                    if ($account_res === true && $detail_res === true) {
-                        return true;
-                    }
-                }
+            }else{
+                $sum = $res;
             }
+            if ($sum == $data[$this->input_principal] + $data[$this->input_interest]) {
+                DB::beginTransaction();
+                $account_res = $this->createAccount($data);
+                $data['status'] = 2;
+                $detail_res = $this->createDetail($data);
+                if ($account_res === true && $detail_res === true) {
+                    DB::commit();
+                    return '还款成功';
+                }
+                DB::rollback();
+                return '还款失败';
+            }
+            return '一次结清金额不符';
         }
-        return false;
+        return '已结清';
     }
 
     /**
@@ -297,7 +292,7 @@ trait RepaymentDetail
     {
         $data = $this->input;
         $check = $this->checkSettle();
-        if ($check) {
+        if (!$check) {
             $order_result = $this->orderModel->findOrFail($data[$this->input_order_id]);
             if ($order_result->$this->status_field_order_periods == $data[$this->input_current_nper]) {
                 $res = $this->checkout();
@@ -323,27 +318,50 @@ trait RepaymentDetail
      */
     public function continue()
     {
-        $data = $this->input;
         $check = $this->checkSettle();
-        if ($check) {
-          //验证当前用户的还款达没达到贷款金额的60%
-            $res = $this->checkout($data);
-            if(is_array($res)){
-                $money = 0;
-                $accounts = $this->accountModel->where($this->account_field_client_id , $data[$this->input_client_id])->get();
-                foreach($accounts as $account){
-                    if($account->$this->account_field_type == '收入'){
-                        $money += $account->$this->account_field_principal;
+        if (!$check) {
+            $data = $this->input;
+            $order_result = $this->orderModel->findOrFail($data[$this->input_order_id]);
+            if($order_result->$this->status_field_order_type == '先息后本'){
+                $count = $this->continiuModel->where("$this->continue_field_order_id",$data[$this->input_order_id])->count("$this->continue_field_id");
+                if($count < 3){
+                    if ($order_result->$this->status_field_order_periods == $data[$this->input_current_nper]) {
+                        if($data[$this->input_principal] >= $order_result->$this->status_field_order_amount * 0.3){
+                            DB::beginTransaction();
+                            $account_res = $this->createAccount($data);
+                            $data['status'] = '4';
+                            $detail_res = $this->createDetail($data);
+                            if($account_res === true && $detail_res === true) {
+                                $order_result->$this->status_field_is_continue = '1';
+                                $order_res = $order_result->save();
+                                $continue_arr = array(
+                                    'continiu_nper'     => $data["$this->input_continiuNper"],
+                                    'continue_Date'     => $data["$this->input_continiuDate"],
+                                    'continue_order_id' => $data["$this->input_order_id"],
+                                    'continue_amount'   => $order_result->$this->status_field_order_amount,
+                                    'continue_interest' => $order_result->$this->status_field_order_interest,
+                                    'continue_statu'     => '0',
+                                    'continue_client_id'=> $data["$this->input_client_id"],
+                                    'continue_user_id'  => $this->user()->id,
+                                );
+                                $continue_res = $this->createContiniu($continue_arr);
+                                if($order_res === true && $continue_res === true){
+                                    DB::commit();
+                                    return '续贷成功';
+                                }
+                                DB::rollback();
+                                return '续贷失败';
+                            }
+                            return '还款失败';
+                        }
+                        return '需要续贷的话，还款金额必须大于贷款金额的30%';
                     }
+                    return '续贷次数不能超过三次';
                 }
-            }else{
-                $money = $res;
+                return '不是最后一期，不能续贷';
             }
-            $order_res = $this->orderModel->findOrFail($data[$this->input_order_id]);
-            if($money >= ($order_res->$this->status_field_order_amount) * 0.6){
-
-            }
+            return '不是先息后本，不能续贷';
         }
+        return '当前已结清';
     }
-
 }

@@ -9,6 +9,7 @@ namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\Repayment;
 use Finance\FinanceTraitModel\RepaymentDetail;
+use Finance\FinanceTraitModel\TableContinue;
 use Finance\FinanceTraitModel\TableOrder;
 use Illuminate\Http\Request;
 use Finance\FinanceTraitModel\TableRepaymentAccount;
@@ -23,11 +24,13 @@ abstract class Repayments implements Repayment
     use TableRepaymentDetail;
     use TableRepaymentAccount;
     use TableOrder;
+    use TableContinue;
     use RepaymentDetail;
 
     public $orderModel;
     public $detailModel;
     public $accountModel;
+    public $continiuModel;
 
     protected $input = [];                                      //上传数据
     protected $input_order_id          = 'order_id';         //订单id
@@ -36,7 +39,7 @@ abstract class Repayments implements Repayment
     protected $input_principal         = 'principal';        //本金
     protected $input_interest           = 'interest';         //利息
     protected $input_overdue            = 'overdue';           //逾期费
-    protected $input_overdueDay         = 'overdueDay';       //逾期天数
+    protected $input_overdueDay        = 'overdueDay';       //逾期天数
     protected $input_renege             = 'renege';            //违约费
     protected $input_rest               = 'rest';               //其他
     protected $input_date               = 'date';               //日期
@@ -47,6 +50,8 @@ abstract class Repayments implements Repayment
     protected $input_ETCDeposit         = 'ETCDeposit';        //ETC押金
     protected $input_violationDeposit  = 'violationDeposit'; //违章押金
     protected $input_parkingFee         = 'parkingFee';        //停车费
+    protected $input_continueNper       = 'continueNper';     //续贷期数
+    protected $input_continueDate       = 'continueDate';     //续贷时间
 
     /*
      * @param array $input
