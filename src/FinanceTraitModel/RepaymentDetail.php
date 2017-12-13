@@ -323,7 +323,7 @@ trait RepaymentDetail
             $data = $this->input;
             $order_result = $this->orderModel->findOrFail($data[$this->input_order_id]);
             if($order_result->$this->status_field_order_type == '先息后本'){
-                $count = $this->continiuModel->where("$this->continue_field_order_id",$data[$this->input_order_id])->count("$this->continue_field_id");
+                $count = $this->continueModel->where("$this->continue_field_order_id",$data[$this->input_order_id])->count("$this->continue_field_id");
                 if($count < 3){
                     if ($order_result->$this->status_field_order_periods == $data[$this->input_current_nper]) {
                         if($data[$this->input_principal] >= $order_result->$this->status_field_order_amount * 0.3){
@@ -335,8 +335,8 @@ trait RepaymentDetail
                                 $order_result->$this->status_field_is_continue = '1';
                                 $order_res = $order_result->save();
                                 $continue_arr = array(
-                                    'continiu_nper'     => $data["$this->input_continiuNper"],
-                                    'continue_Date'     => $data["$this->input_continiuDate"],
+                                    'continue_nper'     => $data["$this->input_continueNper"],
+                                    'continue_Date'     => $data["$this->input_continueDate"],
                                     'continue_order_id' => $data["$this->input_order_id"],
                                     'continue_amount'   => $order_result->$this->status_field_order_amount,
                                     'continue_interest' => $order_result->$this->status_field_order_interest,
@@ -344,7 +344,7 @@ trait RepaymentDetail
                                     'continue_client_id'=> $data["$this->input_client_id"],
                                     'continue_user_id'  => $this->user()->id,
                                 );
-                                $continue_res = $this->createContiniu($continue_arr);
+                                $continue_res = $this->createcontinue($continue_arr);
                                 if($order_res === true && $continue_res === true){
                                     DB::commit();
                                     return '续贷成功';

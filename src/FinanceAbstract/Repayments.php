@@ -30,7 +30,7 @@ abstract class Repayments implements Repayment
     public $orderModel;
     public $detailModel;
     public $accountModel;
-    public $continiuModel;
+    public $continueModel;
 
     protected $input = [];                                      //上传数据
     protected $input_order_id          = 'order_id';         //订单id
