@@ -14,7 +14,7 @@ class Repayment
                 $array[$i]['should_interest'] = $nper_interest;                               //应还利息
                 $array[$i]['should_money'] = 0;                                               //应还本金
                 $array[$i]['actual_interest'] = $nper_interest;                               //实际还息
-                $array[$i]['surplus_principal'] = 0;                                          //剩余本金
+                $array[$i]['surplus_principal'] = $money;                                     //剩余本金
                 $array[$i]['rental'] = $nper_interest;                                          //应还总额
             } elseif ($i == 1) {
                 $array[$i]['should_interest'] = $nper_interest;                                //应还利息

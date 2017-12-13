@@ -8,164 +8,51 @@
 namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\Repayment;
+use Finance\FinanceTraitModel\RepaymentDetail;
+use Finance\FinanceTraitModel\TableOrder;
 use Illuminate\Http\Request;
+use Finance\FinanceTraitModel\TableRepaymentAccount;
+use Finance\FinanceTraitModel\TableRepaymentDetail;
 
-class Repayments implements Repayment
+    /**
+     * Class RepaymentDetail
+     * @package Finance\FinanceAbstractModel
+     */
+abstract class Repayments implements Repayment
 {
-    protected $CustomerList;
-    protected $CustomerRepayment;
-    /**
-     * @param Request $request
-     * @return mixed
-     * 对比当期应还金额分析表单数据
-     * 不符合返回，再次提交继续检查
-     * 确定之后交给方法处理还款
-     */
-    public function checkRepayment(Request $request)
-    {
-        // TODO: Implement checkRepayment() method.
-        $input = $request->all();
-        //如果是再次提交
-        if ($input['force_sta'] === "true") {
-            return '';
-        }
-        //不是再次提交
+    use TableRepaymentDetail;
+    use TableRepaymentAccount;
+    use TableOrder;
+    use RepaymentDetail;
 
-        return null;
-    }
-    /**
-     * @param array $submit
-     * @return mixed
-     * 检查输入字符
-     */
-    public function checkSubmitString(array $submit)
-    {
-        return null;
-    }
-    /**
-     * @param array $submit
-     * @return mixed
-     * 查表对比当期应还金额
-     */
-    protected function equalShould(array $submit)
-    {
-        return null;
-    }
+    public $orderModel;
+    public $detailModel;
+    public $accountModel;
 
-    /**
-     * @param Request $request
-     * @return mixed
-     * 判断是否结清
-     * 可以id或者直接调用返回信息
-     */
-    public function checkSettle(Request $request)
-    {
-        // TODO: Implement checkSettle() method.
-    }
+    protected $input = [];                                      //上传数据
+    protected $input_order_id          = 'order_id';         //订单id
+    protected $input_client_id         = 'client_id';        //用户id
+    protected $input_plan_id           = 'plan_id';           //方案id
+    protected $input_principal         = 'principal';        //本金
+    protected $input_interest           = 'interest';         //利息
+    protected $input_overdue            = 'overdue';           //逾期费
+    protected $input_overdueDay         = 'overdueDay';       //逾期天数
+    protected $input_renege             = 'renege';            //违约费
+    protected $input_rest               = 'rest';               //其他
+    protected $input_date               = 'date';               //日期
+    protected $input_remark             = 'remark';             //备注
+    protected $input_current_nper      = 'current_nper';      //当前期数
+    protected $input_commissionFee     = 'commissionFee';     //手续费
+    protected $input_scareFee           = 'scareFee';          //下户费
+    protected $input_ETCDeposit         = 'ETCDeposit';        //ETC押金
+    protected $input_violationDeposit  = 'violationDeposit'; //违章押金
+    protected $input_parkingFee         = 'parkingFee';        //停车费
 
-    /**
-     * @param Request $request
-     * @return mixed
-     * 获取操作人信息
+    /*
+     * @param array $input
      */
-    public function getExecPeopleInfo(Request $request)
+    public function __construct(array $input)
     {
-        // TODO: Implement getExecPeopleInfo() method.
-    }
-
-    /**
-     * @param Request $request
-     * @return mixed
-     * 正常还款
-     */
-    public function normal(Request $request)
-    {
-        // TODO: Implement normal() method.
-    }
-
-    /**
-     * @param Request $request
-     * @return mixed
-     * 逾期还款
-     */
-    public function overdue(Request $request)
-    {
-        // TODO: Implement overdue() method.
-    }
-
-    /**
-     * @param Request $request
-     * @return mixed
-     * 当前期数违约
-     */
-    public function currentAdvance(Request $request)
-    {
-        // TODO: Implement currentAdvance() method.
-    }
-
-    /**
-     * @param Request $request
-     * @return mixed
-     * 一次结清、强制结清
-     */
-    public function forceSettle(Request $request)
-    {
-        // TODO: Implement forceSettle() method.
-    }
-
-    /**
-     * @param Request $request
-     * @return mixed
-     * 结清再贷
-     */
-    public function settleAgain(Request $request)
-    {
-        // TODO: Implement settleAgain() method.
-    }
-
-    /**
-     * @param Request $request
-     * @return mixed
-     * 续贷
-     */
-    public function continue(Request $request)
-    {
-        // TODO: Implement continue() method.
-    }
-    /**
-     * @param object $model
-     * @return mixed
-     * 设置客户流水表
-     */
-    public function setCustomerList(object $model) : void
-    {
-        $this->CustomerList = $model;
-    }
-    /**
-     * @param object $model
-     * @return mixed
-     * 获取客户流水表
-     */
-    public function getCustomerList()
-    {
-        return $this->CustomerList;
-    }
-    /**
-     * @param object $model
-     * @return mixed
-     * 设置客户流水表
-     */
-    public function setCustomerRepayment(object $model) : void
-    {
-        $this->CustomerRepayment = $model;
-    }
-    /**
-     * @param object $model
-     * @return mixed
-     * 获取客户流水表
-     */
-    public function getCustomerRepayment()
-    {
-        return $this->CustomerRepayment;
+        $this->input = $input;
     }
 }
