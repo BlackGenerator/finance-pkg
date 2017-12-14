@@ -10,13 +10,13 @@ namespace Finance\FinanceAbstract;
 
 //use Finance\FinanceAbstractModel\Base;
 use Finance\FinanceInterface\LoanApply;
-use Finance\FinanceTraitModel\LoanApplySave;
-use Finance\FinanceTraitModel\LoanApplyCheckPlan;
-use Finance\FinanceTraitModel\LoanApplyCheckInput;
-use Finance\FinanceTraitModel\TablePlan;
-use Finance\FinanceTraitModel\TableClient;
-use Finance\FinanceTraitModel\TableOrder;
-use Finance\FinanceTraitModel\TableClientStatus;
+use Finance\FinanceTrait\LoanApplySave;
+use Finance\FinanceTrait\LoanApplyCheckPlan;
+use Finance\FinanceTrait\LoanApplyCheckInput;
+use Finance\FinanceTraitModel\Table\TablePlan;
+use Finance\FinanceTraitModel\Table\TableClient;
+use Finance\FinanceTraitModel\Table\TableOrder;
+use Finance\FinanceTraitModel\Table\TableClientStatus;
 
 abstract class ClientLoanApply implements LoanApply
 {

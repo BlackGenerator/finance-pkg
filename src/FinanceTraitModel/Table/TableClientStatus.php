@@ -6,7 +6,7 @@
  * Date: 2017/12/7
  * Time: 15:52
  */
-namespace Finance\FinanceTraitModel;
+namespace Finance\FinanceTraitModel\Table;
 
 trait TableClientStatus
 {

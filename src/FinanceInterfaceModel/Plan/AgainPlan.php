@@ -6,7 +6,9 @@
  * Time: 下午5:40
  */
 
-namespace Finance\FinanceInterfaceModel;
+namespace Finance\FinanceInterfaceModel\Plan;
+
+use Finance\FinanceInterfaceModel\Plan;
 
 interface AgainPlan extends Plan
 {

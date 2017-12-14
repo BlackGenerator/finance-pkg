@@ -8,10 +8,10 @@
 
 namespace Finance\FinanceAbstractModel;
 
-use Finance\FinanceInterfaceModel\ActivatePlan;
-use Finance\FinanceInterfaceModel\AgainPlan;
-use Finance\FinanceTraitModel\ActivatePlan as ActivateTrait;
-use Finance\FinanceTraitModel\AgainPlan as AgainTrait;
+use Finance\FinanceInterfaceModel\Plan\ActivatePlan;
+use Finance\FinanceInterfaceModel\Plan\AgainPlan;
+use Finance\FinanceTraitModel\Plan\ActivatePlan as ActivateTrait;
+use Finance\FinanceTraitModel\Plan\AgainPlan as AgainTrait;
 use Finance\FinanceTraitModel\Plan;
 
 abstract class ServerPlan implements AgainPlan, ActivatePlan

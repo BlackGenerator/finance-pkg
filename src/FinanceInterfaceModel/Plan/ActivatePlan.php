@@ -6,7 +6,9 @@
  * Time: 下午5:38
  */
 
-namespace Finance\FinanceInterfaceModel;
+namespace Finance\FinanceInterfaceModel\Plan;
+
+use Finance\FinanceInterfaceModel\Plan;
 
 interface ActivatePlan extends Plan
 {

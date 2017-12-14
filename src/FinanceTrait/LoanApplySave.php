@@ -5,7 +5,7 @@
  * Date: 2017/12/5
  * Time: 16:47
  */
-namespace Finance\FinanceTraitModel;
+namespace Finance\FinanceTrait;
 
 trait LoanApplySave
 {

@@ -7,8 +7,8 @@
 
 namespace Finance\FinanceAbstractModel;
 use Finance\FinanceInterface\Repayment;
-use Finance\FinanceTraitModel\TableRepaymentAccount;
-use Finance\FinanceTraitModel\TableRepaymentDetail;
+use Finance\FinanceTraitModel\Table\TableRepaymentAccount;
+use Finance\FinanceTraitModel\Table\TableRepaymentDetail;
 
 /**
  * Class RepaymentDetail

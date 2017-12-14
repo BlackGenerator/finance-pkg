@@ -7,7 +7,7 @@
  */
 namespace Finance\FinanceInterfaceModel;
 
-interface ServerQualificationGet
+interface ServerQualification
 {
     /**
      * 获取服务方全部资质需求
@@ -21,4 +21,18 @@ interface ServerQualificationGet
      * @return mixed
      */
     public function searchQualification(int $key);
+
+    /**
+     * 删除服务方资质需求
+     * @param int $key
+     * @return bool
+     */
+    public function destroyQualification(int $key) : bool;
+
+    /**
+     * @param array $input
+     * @param int $key
+     * @return bool
+     */
+    public function saveQualification(array $input,int $key=0);
 }

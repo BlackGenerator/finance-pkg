@@ -15,11 +15,11 @@ use Finance\FinanceTraitModel\TableFinancingDetail;
 use Finance\FinanceTraitModel\TableFinancingRepayment;
 //trait
 use Finance\FinanceTraitModel\FinancingRepayment as TraitFinancingRepayment;
-use Finance\FinanceTraitModel\FinancingRepaymentCharge;
-use Finance\FinanceTraitModel\FinancingRepaymentContinue;
-USE Finance\FinanceTraitModel\FinancingRepaymentCheck;
-use Finance\FinanceTraitModel\FinancingRepaymentForce;
-use Finance\FinanceTraitModel\FinancingRepaymentAgain;
+use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentCharge;
+use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentContinue;
+use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentCheck;
+use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentForce;
+use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentAgain;
 
 /**
  * 融资申请->回款(生成融资详情数据)->第零期融资收费->融资还款

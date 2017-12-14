@@ -6,7 +6,7 @@
  * Time: 下午11:43
  */
 
-namespace Finance\FinanceTraitModel;
+namespace Finance\FinanceTraitModel\Plan;
 
 
 trait ActivatePlan

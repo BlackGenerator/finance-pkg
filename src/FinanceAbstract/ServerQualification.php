@@ -7,9 +7,9 @@
  */
 namespace Finance\FinanceAbstract;
 use Finance\FinanceInterfaceModel\ServerQualificationDelete;
-use Finance\FinanceInterfaceModel\ServerQualificationGet;
+use Finance\FinanceInterfaceModel\ServerQualification;
 use Finance\FinanceInterfaceModel\ServerQualificationSave;
-use Finance\FinanceTraitModel\ServerQualificationDelete as deleteQualificationTrait;
+use Finance\FinanceTraitModel\ServerQualification as deleteQualificationTrait;
 use Finance\FinanceTraitModel\ServerQualificationGet as getQualificationTrait;
 use Finance\FinanceTraitModel\ServerQualificationSave as saveQualificationTrait;
 
@@ -20,7 +20,7 @@ use Finance\FinanceTraitModel\ServerQualificationSave as saveQualificationTrait;
  */
 abstract class ServerQualification implements
     ServerQualificationDelete,
-    ServerQualificationGet,
+    ServerQualification,
     ServerQualificationSave
 {
     use deleteQualificationTrait;
