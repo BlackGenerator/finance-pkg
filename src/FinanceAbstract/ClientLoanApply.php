@@ -31,6 +31,7 @@ abstract class ClientLoanApply implements LoanApply
     public $serverPlan;       //服务方方案表
     public $clientStatus;    //借款方状态表
     public $clientOrder;    //借款方贷款信息表
+    public $repaymentAccount; //贷款详情表
     //上传数据字段
     protected $input_data                  = [];              //上传数据
     protected $input_user_id               = 'user_id';       //上传user_id字段

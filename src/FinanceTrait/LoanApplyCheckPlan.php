@@ -18,7 +18,7 @@ trait LoanApplyCheckPlan
     {
         if ($this->equalPlan()) {
 
-            if ($this->insertOrder() && $this->pushLoanApply() && $this->insertAccount()) {
+            if ($this->insertOrder() && $this->pushLoanApply() ) {
                 return $this->getLoanResult();
             }
             return false;
@@ -28,7 +28,7 @@ trait LoanApplyCheckPlan
 
     /**
      * @return mixed
-     * 对比上传方案是否正确
+     * 对比上传方案是否正确s
      */
     public function equalPlan()
     {
@@ -40,24 +40,4 @@ trait LoanApplyCheckPlan
         return false;
     }
 
-    /**
-     * 生成一条贷款详情表记录
-     * @param void
-     * @return bool
-     */
-    public function insertAccount()
-    {
-        /*$data = $this->input_data;
-        unset($data[$this->input_product_id]);
-        unset($data[$this->input_plan_id]);
-        unset($data[$this->input_is_continue]);
-        foreach($data as $k=>$v){
-            $this->clientOrder->$k = $v;
-        }
-        if ($this->clientOrder->save() === true) {
-            return true;
-        }
-        return false;*/
-        return true;
-    }
 }
