@@ -33,7 +33,7 @@ trait LoanApplySave
         if ($this->clientOrder->save() === true) {
             return true;
         }
-        return null;
+        return false;
     }
     /**
      * 获取贷款结果
