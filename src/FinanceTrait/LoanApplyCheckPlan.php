@@ -47,7 +47,7 @@ trait LoanApplyCheckPlan
      */
     public function insertAccount()
     {
-        $data = $this->input_data;
+        /*$data = $this->input_data;
         unset($data[$this->input_product_id]);
         unset($data[$this->input_plan_id]);
         unset($data[$this->input_is_continue]);
@@ -57,6 +57,7 @@ trait LoanApplyCheckPlan
         if ($this->clientOrder->save() === true) {
             return true;
         }
-        return false;
+        return false;*/
+        return true;
     }
 }
