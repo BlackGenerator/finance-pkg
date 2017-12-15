@@ -1,11 +1,12 @@
 <?php
 /**
+ * 客户当前账户详情表
  * Created by PhpStorm.
  * User: Administrator
  * Date: 2017/12/7
  * Time: 15:52
  */
-namespace Finance\FinanceTraitModel\Table;
+namespace Finance\FinanceTableMappings;
 
 trait TableRepaymentAccount
 {

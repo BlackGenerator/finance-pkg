@@ -1,11 +1,12 @@
 <?php
 /**
+ * 海创客户贷款方案表
  * Created by PhpStorm.
  * User: Administrator
  * Date: 2017/12/7
  * Time: 15:52
  */
-namespace Finance\FinanceTraitModel\Table;
+namespace Finance\FinanceTableMappings;
 
 trait TablePlan
 {

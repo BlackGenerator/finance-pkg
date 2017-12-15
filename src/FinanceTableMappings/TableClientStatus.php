@@ -1,12 +1,13 @@
 <?php
 /**
+ * 客户当前流程状态控制表
  * 类字段映射文件
  * Created by PhpStorm.
  * User: Administrator
  * Date: 2017/12/7
  * Time: 15:52
  */
-namespace Finance\FinanceTraitModel\Table;
+namespace Finance\FinanceTableMappings;
 
 trait TableClientStatus
 {

@@ -6,7 +6,7 @@
  * Date: 2017/12/13
  * Time: 17:25
  */
-namespace  Finance\FinanceTraitModel\Table;
+namespace  Finance\FinanceTableMappings;
 /**
  * 融资信息是根据客户贷款信息得出 ，客户贷款信息乘以贷款比例得到客户贷款金额，类型、利息、期数、时间保持一致。
  * Trait TableFinancingDetail

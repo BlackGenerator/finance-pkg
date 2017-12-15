@@ -1,11 +1,12 @@
 <?php
 /**
+ * 客户贷款订单表
  * Created by PhpStorm.
  * User: Administrator
  * Date: 2017/12/7
  * Time: 15:51
  */
-namespace Finance\FinanceTraitModel\Table;
+namespace Finance\FinanceTableMappings;
 
 trait TableOrder
 {

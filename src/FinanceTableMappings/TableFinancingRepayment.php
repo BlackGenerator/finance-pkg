@@ -6,7 +6,7 @@
  * Date: 2017/12/13
  * Time: 17:25
  */
-namespace Finance\FinanceTraitModel\Table;
+namespace Finance\FinanceTableMappings;
 
 trait TableFinancingRepayment
 {
