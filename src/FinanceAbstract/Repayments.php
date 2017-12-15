@@ -9,11 +9,10 @@ namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\Repayment;
 use Finance\FinanceTraitModel\RepaymentDetail;
-use Finance\FinanceTraitModel\Table\TableContinue;
-use Finance\FinanceTraitModel\Table\TableOrder;
-use Illuminate\Http\Request;
-use Finance\FinanceTraitModel\Table\TableRepaymentAccount;
-use Finance\FinanceTraitModel\Table\TableRepaymentDetail;
+//use Finance\FinanceTraitModel\Table\TableContinue;
+use Finance\FinanceTableMappings\TableOrder;
+use Finance\FinanceTableMappings\TableRepaymentAccount;
+use Finance\FinanceTableMappings\TableRepaymentDetail;
 
     /**
      * Class RepaymentDetail
@@ -24,7 +23,7 @@ abstract class Repayments implements Repayment
     use TableRepaymentDetail;
     use TableRepaymentAccount;
     use TableOrder;
-    use TableContinue;
+   // use TableContinue;
     use RepaymentDetail;
 
     public $orderModel;
