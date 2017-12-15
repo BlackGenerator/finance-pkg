@@ -13,10 +13,10 @@ use Finance\FinanceInterface\LoanApply;
 use Finance\FinanceTrait\LoanApplySave;
 use Finance\FinanceTrait\LoanApplyCheckPlan;
 use Finance\FinanceTrait\LoanApplyCheckInput;
-use Finance\FinanceTraitModel\Table\TablePlan;
-use Finance\FinanceTraitModel\Table\TableClient;
-use Finance\FinanceTraitModel\Table\TableOrder;
-use Finance\FinanceTraitModel\Table\TableClientStatus;
+use Finance\FinanceTableMappings\TablePlan;
+use Finance\FinanceTableMappings\TableClient;
+use Finance\FinanceTableMappings\TableOrder;
+use Finance\FinanceTableMappings\TableClientStatus;
 
 abstract class ClientLoanApply implements LoanApply
 {

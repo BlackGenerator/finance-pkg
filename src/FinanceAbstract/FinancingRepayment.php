@@ -10,9 +10,9 @@ namespace Finance\FinanceAbstract;
 //接口
 use Finance\FinanceInterface\FinancingRepayment as InterfaceFinancingRepayment;
 //表字段映射文件
-use Finance\FinanceTraitModel\TableFinancingApply;
-use Finance\FinanceTraitModel\TableFinancingDetail;
-use Finance\FinanceTraitModel\TableFinancingRepayment;
+use Finance\FinanceTableMappings\TableFinancingApply;
+use Finance\FinanceTableMappings\TableFinancingDetail;
+use Finance\FinanceTableMappings\TableFinancingRepayment;
 //trait
 use Finance\FinanceTraitModel\FinancingRepayment as TraitFinancingRepayment;
 use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentCharge;
