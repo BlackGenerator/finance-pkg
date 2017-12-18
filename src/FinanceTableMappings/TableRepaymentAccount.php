@@ -62,7 +62,7 @@ trait TableRepaymentAccount
         $this->account_mod->$this->account_residual_overdue = $this->account_mod->$this->account_orvedue - $data[$this->input_overdue]; //剩余逾期费
         $this->account_mod->$this->account_status = '1';                                                                                     //当期还款状态
         $this->account_mod->$this->account_current_nper = $this->account_mod->$this->account_current_nper + 1;                            //当前期数
-        $this->account_mod->$this->account_next_time = $this->date->getNextAddMonth(strtotime($this->account_mod->$this->account_next_time),$data[$this->input_current_nper]+1);          //下期还款时间
+        $this->account_mod->$this->account_next_time = $this->date->getNextAddMonth($this->account_mod->$this->account_next_time,$data[$this->input_current_nper]+1);          //下期还款时间
         $this->account_mod->$this->account_create_user  = $this->user()->id;                      //操作人
         $this->account_mod->$this->create_date   = $data[$this->input_date];                      //操作时间
         return $this->account_mod->save();
