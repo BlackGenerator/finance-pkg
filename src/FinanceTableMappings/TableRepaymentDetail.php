@@ -36,7 +36,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
         $detailModel[$this->detail_create_date] = time();
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -55,7 +55,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
         $detailModel[$this->detail_create_date] = time();
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -73,7 +73,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -91,7 +91,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -109,7 +109,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -127,7 +127,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -145,7 +145,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -163,7 +163,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -181,7 +181,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 
     /**
@@ -199,6 +199,6 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = '';
-        return $this->detailModel->save();
+        return $detailModel->save();
     }
 }

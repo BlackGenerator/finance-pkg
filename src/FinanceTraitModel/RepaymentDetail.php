@@ -73,7 +73,7 @@ trait RepaymentDetail
             $interest  = $res[0]['should_interest'] - $data[$this->input_interest];     //剩余总利息
         }else{
             //等额本息计算
-            $result = $this->averageCapitalPlusInterest($this->order_mod->$this->status_field_order_amount,$this->order_mod->$this->status_field_order_interest,0,$this->order_mod->$this->status_field_order_principal_one);     //剩余总利息
+            $result = $this->averageCapitalPlusInterest($this->order_mod[$this->order_field_order_amount],$this->order_mod[$this->order_field_order_interest],0,$this->order_mod[$this->order_field_order_principal_one]);     //剩余总利息
             $interest = $result['interest'] - $data[$this->input_interest];
         }
         $this->accountModel[$this->account_order_id] = $data[$this->input_order_id];                       //订单id
