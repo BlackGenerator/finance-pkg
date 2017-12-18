@@ -31,7 +31,7 @@ trait TableRepaymentDetail
         $detailModel->$this->detail_type = '收入';
         $detailModel->$this->detail_money = $data[$this->input_principal];
         $detailModel->$this->detail_comment = '还款本金';
-        $detailModel->$this->detail_reason]  = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $detailModel->$this->detail_reason  = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel->$this->detail_client_id = $data[$this->input_client_id];
         $detailModel->$this->detail_date = $data[$this->input_date];
         $detailModel->$this->detail_user_id = '';
