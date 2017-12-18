@@ -12,7 +12,7 @@ trait TableRepaymentDetail
 {
     protected $detail_id                 = 'id';         //方案id
     protected $detail_type               = 'type';      //类型
-    protected $detail_money              = 'principal'; //本金
+    protected $detail_money              = 'money';     //金额
     protected $detail_comment            = 'comment';    //说明
     protected $detail_reason             = 'reason';     //备注
     protected $detail_date               = 'date';        //用户还款时间
