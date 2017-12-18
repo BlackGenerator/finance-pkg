@@ -13,13 +13,13 @@ use Illuminate\Http\Request;
 interface Repayment
 {
     /**
-     * @param Request $request
+     * @param array $data
      * @return mixed
      * 对比当期应还金额分析表单数据
      * 不符合返回，再次提交继续检查
      * 确定之后交给方法处理还款
      */
-    public function checkRepayment();
+    public function checkout(array $data);
 
     /**
      * @param Request $request
