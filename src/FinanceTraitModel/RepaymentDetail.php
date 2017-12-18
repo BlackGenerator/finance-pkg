@@ -121,7 +121,7 @@ trait RepaymentDetail
                 $account_res[0] = $this->detailPrincipal();
             }
             //判断是不是最后一期
-            if ($this->order_modult[$this->order_field_order_periods] == $this->account_mod[$this->account_current_nper] +1) {
+            if ($this->order_mod[$this->order_field_order_periods] == $this->account_mod[$this->account_current_nper] +1) {
                 $detail_res = $this->lastNper($this->account_mod->first());
             } else {
                 $interest = $this->surplusTotal($res,$this->order_modult,$data);
