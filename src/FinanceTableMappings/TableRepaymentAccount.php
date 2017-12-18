@@ -14,7 +14,7 @@ trait TableRepaymentAccount
     protected $account_order_id                       = 'order_id';             //订单id
     protected $account_residual_principal            = 'surplus_principal';   //剩余总本金
     protected $account_residual_interest             = 'surplus_interest';   //剩余总利息
-    protected $account_residual_contract             = 'surplus_contract ';  //剩余违约金
+    protected $account_residual_contract             = 'surplus_contract';  //剩余违约金
     protected $account_residual_overdue              = 'surplus_overdue';    //剩余逾期费
     protected $account_continue_num                   = 'continue_num';       //续贷次数
     protected $account_continue_periods_num          = 'continue_periods_num';    //续贷期数之和
