@@ -15,7 +15,7 @@ trait TableRepaymentDetail
     protected $detail_money              = 'money';     //金额
     protected $detail_comment            = 'comment';    //说明
     protected $detail_reason             = 'money_reason';     //备注
-    protected $detail_date               = 'date';        //用户还款时间
+    protected $detail_date               = 'money_date';        //用户还款时间
     protected $detail_client_id          = 'client_id'; //用户id
     protected $detail_user_id            = 'create_user';   //操作人id
     protected $detail_create_date        = 'create_date';   //操作时间
