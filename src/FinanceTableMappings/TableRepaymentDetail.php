@@ -24,7 +24,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条还款本金记录
      */
-    public function principal()
+    public function detailPrincipal()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -45,7 +45,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条还款利息记录
      */
-    public function interest()
+    public function detailInterest()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -66,7 +66,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条手续费记录
      */
-    public function commissionFee()
+    public function detailCommissionFee()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -86,7 +86,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条下户费记录
      */
-    public function scareFee()
+    public function detailScareFee()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -106,7 +106,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条ETC押金记录
      */
-    public function ETCDeposit()
+    public function detailETCDeposit()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -126,7 +126,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条违章押金记录
      */
-    public function violationDeposit()
+    public function detailViolationDeposit()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -146,7 +146,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条停车费记录
      */
-    public function parkingFee()
+    public function detailParkingFee()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -166,7 +166,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条其他费用记录
      */
-    public function rest()
+    public function detailRest()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -186,7 +186,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条逾期费用记录
      */
-    public function overdue()
+    public function detailOverdue()
     {
         $data = $this->input;
         $detail_arr = array(
@@ -206,7 +206,7 @@ trait TableRepaymentDetail
      * return bool
      * 向流水表添加一条违约费用记录
      */
-    public function renege()
+    public function detailRenege()
     {
         $data = $this->input;
         $detail_arr = array(

@@ -56,7 +56,7 @@ trait RepaymentCalculation
     /**
      * @param array $res
      * @param array $data
-     * return mixed
+     * @return mixed
      * 当期未还清利息、本金计算
      */
     public function surplusTotal(array $res ,array $data)

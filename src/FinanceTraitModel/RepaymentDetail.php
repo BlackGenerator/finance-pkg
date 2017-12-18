@@ -85,20 +85,20 @@ trait RepaymentDetail
             "$this->detail_residual_overdue" => 0,                                         //剩余逾期费
             "$this->detail_status" => '1',                                                  //当期还款状态
             "$this->detail_current_nper" => '0',                                           //当前期数
-            "$this->detail_current_time" => $$this->date->getNextAddMonth(strtotime($this->order_mod->$this->date),1),          //下期还款时间
+            "$this->detail_current_time" => $this->date->getNextAddMonth(strtotime($this->order_mod->$this->date),1),          //下期还款时间
             "$this->account_mod->$this->account_create_user"  => $this->user()->id,                      //操作人
             "$this->account_mod->$this->create_date"   => $data[$this->input_date],                      //操作时间
         );
         DB::beginTransaction();
         $detail_res = $this->detail_mod->create($detail_arr);
-        $account_res[0] = $this->principal();
-        $account_res[1] = $this->interest();
-        $account_res[2] = $this->commissionFee();
-        $account_res[3] = $this->scareFee();
-        $account_res[4] = $this->ETCDeposit();
-        $account_res[5] = $this->violationDeposit();
-        $account_res[6] = $this->parkingFee();
-        $account_res[7] = $this->rest();
+        $account_res[0] = $this->detailPrincipal();
+        $account_res[1] = $this->detailInterest();
+        $account_res[2] = $this->detailCommissionFee();
+        $account_res[3] = $this->detailScareFee();
+        $account_res[4] = $this->detailETCDeposit();
+        $account_res[5] = $this->detailViolationDeposit();
+        $account_res[6] = $this->detailParkingFee();
+        $account_res[7] = $this->detailRest();
         if($account_res[0] === true && $account_res[1] === true && $account_res[2] === true &&
             $account_res[3] === true && $account_res[4] === true && $account_res[5] === true && $account_res[6]
             === true && $account_res[7] === true && $detail_res === true){
@@ -124,7 +124,7 @@ trait RepaymentDetail
         if ($this->detail_mod->first()) {
             DB::beginTransaction();
             if($this->order_modult->$this->order_type !== '先息后本'){
-                $account_res[0] = $this->principal();
+                $account_res[0] = $this->detailPrincipal();
             }
             //判断是不是最后一期
             if ($this->order_modult->$this->status_field_order_periods == $data[$this->input_current_nper]) {
@@ -132,7 +132,7 @@ trait RepaymentDetail
                 $detail_res = $this->lastNper($this->detail_mod->first());
             } else {
                 $interest = $this->amount($res,$this->order_modult,$data);
-                $account_res[1] = $this->interest();
+                $account_res[1] = $this->detailInterest();
                 $detail_res = $this->repayment($this->detail_mod->first(),$interest);
             }
             $account_res[0] = isset($account_res[0]) ? $account_res[0] : true;
@@ -161,16 +161,16 @@ trait RepaymentDetail
         $this->detail_mod = $this->detail_mod->where("$this->detail_order_id", $data[$this->input_order_id])->get();
             if ($this->detail_mod->first()) {    //详情表是否有数据
                 DB::beginTransaction();
-                $account_res[0] = $this->overdue();
+                $account_res[0] = $this->detailOverdue();
                 if ($this->order_modult->$this->order_type !== '先息后本') {
-                    $account_res[1] = $this->principal();
+                    $account_res[1] = $this->detailPrincipal();
                 }
                 //判断是不是最后一期
                 if ($this->order_modult->$this->status_field_order_periods == $data[$this->input_current_nper]) {
                     $detail_arr = $this->lastNper($res, $this->detail_mod->first());
                 } else {
                     $interest = $this->amount($res, $this->order_modult, $data);
-                    $account_res[2] = $this->interest();
+                    $account_res[2] = $this->detailInterest();
                     $detail_arr = $this->repayment($this->detail_mod->first(), $interest);
                 }
                 $detail_res = $this->detail_mod->first()->save($detail_arr);
@@ -208,12 +208,12 @@ trait RepaymentDetail
         $this->detail_mod = $this->detail_mod->where("$this->detail_order_id", $data[$this->input_order_id])->get();
         if ($this->detail_mod->first()) {
             DB::beginTransaction();
-            $account_res[0] = $this->principal();
-            $account_res[1] = $this->interest();
+            $account_res[0] = $this->detailPrincipal();
+            $account_res[1] = $this->detailInterest();
             if($data[$this->input_renege] > 0){
-                $account_res[2] = $this->overdue();
+                $account_res[2] = $this->detailOverdue();
             }
-            $account_res[3] = $this->renege();
+            $account_res[3] = $this->detailRenege();
             $account_res[2] = isset($account_res[2]) ? $account_res[2] : true;
             $detail_arr = $this->lastNper($res, $this->detail_mod->first());
             $detail_res = $this->$this->detail_mod->first()->save();
@@ -238,9 +238,9 @@ trait RepaymentDetail
         $res = $this->checkout();
         if ($this->detail_mod->first()) {
             if ($data[$this->input_overdue] > 0) {
-                $account_res[0] = $this->overdue();
+                $account_res[0] = $this->detailOverdue();
             }
-            $account_res[1] = $this->principal();
+            $account_res[1] = $this->detailPrincipal();
             $account_res[0] = isset($account_res[0]) ? $account_res[0] : true;
             if ($this->order_modult->$this->status_field_order_periods == $data[$this->input_current_nper]) {
                 $datail_res = $this->lastNper($res, $this->detail_mod->first());
@@ -272,10 +272,10 @@ trait RepaymentDetail
                 if ($this->order_modult->$this->status_field_order_periods == $data[$this->input_current_nper]) {
                     DB::beginTransaction();
                     if ($data[$this->input_overdue] > 0) {
-                        $account_res[0] = $this->overdue();
+                        $account_res[0] = $this->detailOverdue();
                     }
                     if($data[$this->input_principal] > 0){
-                        $account_res[1] = $this->principal();
+                        $account_res[1] = $this->detailPrincipal();
                     }
                     //更新订单表数据
                     $this->detail_mod->$this->detail_order_id = $data[$this->input_order_id];
