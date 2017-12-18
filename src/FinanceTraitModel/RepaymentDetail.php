@@ -97,8 +97,7 @@ trait RepaymentDetail
         $account_res[5] = $this->detailViolationDeposit();
         $account_res[6] = $this->detailParkingFee();
         $account_res[7] = $this->detailRest();
-        if($account_res[0] === true && $account_res[1] === true && $account_res[2] === true &&
-            $account_res[3] === true && $account_res[4] === true && $account_res[5] === true && $account_res[6]
+        if($account_res[1] === true && $account_res[2] === true &&$account_res[3] === true && $account_res[4] === true && $account_res[5] === true && $account_res[6]
             === true && $account_res[7] === true && $detail_res === true){
             DB::commit();
             return '还款成功';
