@@ -33,6 +33,8 @@ abstract class Repayments implements Repayment
     public $orderModel;
     public $detailModel;
     public $accountModel;
+    public $order_mod;                                         //保存order模型
+    public $detail_mod;                                         //保存详情模型
 
     protected $input = [];                                      //上传数据
     protected $input_order_id          = 'order_id';         //订单id
@@ -56,8 +58,6 @@ abstract class Repayments implements Repayment
     protected $input_continueNper       = 'continueNper';     //续贷期数
     protected $input_continueDate       = 'continueDate';     //续贷时间
     protected $date;                                              //保存时间计算类
-    protected $order_mod;                                         //保存order模型
-    protected $detail_mod;                                         //保存详情模型
 
     /*
      * @param array $input
@@ -66,6 +66,5 @@ abstract class Repayments implements Repayment
     {
         $this->input = $input;
         $this->date = new Date();
-
     }
 }
