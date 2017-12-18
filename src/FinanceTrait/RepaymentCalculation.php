@@ -39,7 +39,7 @@ trait RepaymentCalculation
                 $this->order_mod[$this->order_field_principal_five],
                 $this->order_mod[$this->order_field_principal_six],
             );
-            $arr_result = $this->averageCapitalPlusInterest($amount,$data[$this->input_current_nper],$this->order_mod[$this->order_interest],$info);
+            $arr_result = $this->averageCapitalPlusInterest($amount,$data[$this->input_current_nper],$this->order_mod[$this->order_field_order_interest],$info);
             //计算用户应还剩余总金额
             $arr = $arr_result['principal'] + $arr_result['interest'];
         }
