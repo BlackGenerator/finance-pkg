@@ -23,7 +23,7 @@ use Illuminate\Http\Request;
  */
 abstract class Repayments implements Repayment
 {
-    use TableRepaymentDetail;
+    use RepaymentDetail;
     use RepaymentCheck;
     use RepaymentCalculation;
     use TableRepaymentAccount;
