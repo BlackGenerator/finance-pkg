@@ -88,16 +88,16 @@ trait RepaymentDetail
         $this->accountModel[$this->account_create_user]  = '';                      //操作人
         $this->accountModel[$this->account_create_date]   = time();                      //操作时间
         DB::beginTransaction();
-        $detail_res = $this->accountModel->save();
-        $account_res[1] = $this->detailInterest();
-        $account_res[2] = $this->detailCommissionFee();
-        $account_res[3] = $this->detailScareFee();
-        $account_res[4] = $this->detailETCDeposit();
-        $account_res[5] = $this->detailViolationDeposit();
-        $account_res[6] = $this->detailParkingFee();
-        $account_res[7] = $this->detailRest();
-        if($account_res[1] === true && $account_res[2] === true &&$account_res[3] === true && $account_res[4] === true && $account_res[5] === true && $account_res[6]
-            === true && $account_res[7] === true && $detail_res === true){
+        $daccount_res = $this->accountModel->save();
+        $detail_res[1] = $this->detailInterest();
+        $detail_res[2] = $this->detailCommissionFee();
+        $detail_res[3] = $this->detailScareFee();
+        $detail_res[4] = $this->detailETCDeposit();
+        $detail_res[5] = $this->detailViolationDeposit();
+        $detail_res[6] = $this->detailParkingFee();
+        $detail_res[7] = $this->detailRest();
+        if($detail_res[1] === true && $detail_res[2] === true &&$detail_res[3] === true && $detail_res[4] === true && $detail_res[5] === true && $detail_res[6]
+            === true && $detail_res[7] === true && $daccount_res === true){
             DB::commit();
             return '还款成功';
         }
@@ -117,19 +117,19 @@ trait RepaymentDetail
         $res = $this->checkout($data);
             DB::beginTransaction();
             if($this->order_mod[$this->order_field_order_type] !== '先息后本'){
-                $account_res[0] = $this->detailPrincipal();
+                $detail_res[0] = $this->detailPrincipal();
             }
             //判断是不是最后一期
             if ($this->order_mod[$this->order_field_order_periods] == $this->account_mod[$this->account_current_nper] +1) {
-                $detail_res = $this->lastNper($this->account_mod);
+                $account_res = $this->lastNper($this->account_mod);
             } else {
                 $interest = $this->surplusTotal($res,$data);
-                $account_res[1] = $this->detailInterest();
-                $detail_res = $this->repayment($interest);
+                $detail_res[1] = $this->detailInterest();
+                $account_res = $this->repayment($interest);
             }
-            $account_res[0] = isset($account_res[0]) ? $account_res[0] : true;
-            $account_res[1] = isset($account_res[1]) ? $account_res[1] : true;
-            if ($account_res[0] === true && $account_res[1] === true && $detail_res === true) {
+            $detail_res[0] = isset($detail_res[0]) ? $detail_res[0] : true;
+            $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
+            if ($detail_res[0] === true && $detail_res[1] === true && $account_res === true) {
                 DB::commit();
                 return '还款成功';
             }
@@ -146,35 +146,30 @@ trait RepaymentDetail
     public function overdue()
     {
         $data = $this->input;
-        $this->order_modult = $this->orderModel->findOrFail($data['order_id']);
         $res = $this->checkout();
-        $this->detail_mod = $this->detail_mod->where("$this->detail_order_id", $data[$this->input_order_id])->get();
-            if ($this->detail_mod->first()) {    //详情表是否有数据
                 DB::beginTransaction();
-                $account_res[0] = $this->detailOverdue();
-                if ($this->order_modult->$this->order_type !== '先息后本') {
-                    $account_res[1] = $this->detailPrincipal();
+                $detail_res[0] = $this->detailOverdue();
+                if ($this->order_mod[$this->order_field_order_type] !== '先息后本') {
+                    $detail_res[1] = $this->detailPrincipal();
                 }
                 //判断是不是最后一期
-                if ($this->order_modult->$this->status_field_order_periods == $data[$this->input_current_nper]) {
-                    $detail_arr = $this->lastNper($res, $this->detail_mod->first());
+                if ($this->order_mod[$this->status_field_order_periods] == $data[$this->input_current_nper]) {
+                    $account_res = $this->lastNper($this->account_mod);
                 } else {
-                    $interest = $this->amount($res, $this->order_modult, $data);
-                    $account_res[2] = $this->detailInterest();
-                    $detail_arr = $this->repayment($this->detail_mod->first(), $interest);
+                    $interest = $this->surplusTotal($res,$data);
+                    $detail_res[2] = $this->detailInterest();
+                    $account_res = $this->repayment($interest);
                 }
-                $detail_res = $this->detail_mod->first()->save($detail_arr);
-                $account_res[1] = isset($account_res[1]) ? $account_res[1] : true;
-                $account_res[2] = isset($account_res[2]) ? $account_res[2] : true;
-                if ($account_res[0] === true && $account_res[1] === true && $account_res[2] ===
-                    true && $detail_res === true) {
+                $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
+                $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
+                if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] ===
+                    true && $account_res === true) {
                     DB::commit();
                     return '还款成功';
                 }
                 DB::rollback();
                 return '还款失败';
         }
-    }
 
     /**
      * @param Request $request
