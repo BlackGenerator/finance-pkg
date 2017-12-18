@@ -7,6 +7,8 @@
  */
 namespace Finance\FinanceTrait;
 
+use Finance\Util\Repayment;
+
 trait RepaymentCalculation
 {
 
