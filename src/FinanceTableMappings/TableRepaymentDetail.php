@@ -27,18 +27,15 @@ trait TableRepaymentDetail
     public function detailPrincipal()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_principal],
-            "$this->detail_comment" => '还款本金',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-            "$this->detail_create_date" => time(),
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_principal];
+        $this->accountModel[$this->detail_comment] = '还款本金';
+        $this->accountModel[$this->detail_reason]  = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        $this->accountModel[$this->detail_create_date] = time();
+        return $this->accountModel->save();
     }
 
     /**
@@ -48,18 +45,15 @@ trait TableRepaymentDetail
     public function detailInterest()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_interest],
-            "$this->detail_comment" => '还款利息',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-            "$this->detail_create_date" => time(),
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_interest];
+        $this->accountModel[$this->detail_comment] = '还款利息';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        $this->accountModel[$this->detail_create_date] = time();
+        return $this->accountModel->save();
     }
 
     /**
@@ -69,17 +63,14 @@ trait TableRepaymentDetail
     public function detailCommissionFee()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_commissionFee],
-            "$this->detail_comment" => '手续费',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_commissionFee];
+        $this->accountModel[$this->detail_comment] = '手续费';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        return $this->accountModel->save();
     }
 
     /**
@@ -89,17 +80,14 @@ trait TableRepaymentDetail
     public function detailScareFee()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_scareFee],
-            "$this->detail_comment" => '下户费',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_scareFee];
+        $this->accountModel[$this->detail_comment] = '下户费';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        return $this->accountModel->save();
     }
 
     /**
@@ -109,17 +97,14 @@ trait TableRepaymentDetail
     public function detailETCDeposit()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_ETCDeposit],
-            "$this->detail_comment" => 'ETC押金',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_ETCDeposit];
+        $this->accountModel[$this->detail_comment] = 'ETC押金';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        return $this->accountModel->save();
     }
 
     /**
@@ -129,17 +114,14 @@ trait TableRepaymentDetail
     public function detailViolationDeposit()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_violationDeposit],
-            "$this->detail_comment" => '违章押金',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_violationDeposit];
+        $this->accountModel[$this->detail_comment] = '违章押金';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        return $this->accountModel->save();
     }
 
     /**
@@ -149,17 +131,14 @@ trait TableRepaymentDetail
     public function detailParkingFee()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_parkingFee],
-            "$this->detail_comment" => '停车费',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_parkingFee];
+        $this->accountModel[$this->detail_comment] = '停车费';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        return $this->accountModel->save();
     }
 
     /**
@@ -169,17 +148,14 @@ trait TableRepaymentDetail
     public function detailRest()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_rest],
-            "$this->detail_comment" => '其他费用',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_rest];
+        $this->accountModel[$this->detail_comment] = '其他费用';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        return $this->accountModel->save();
     }
 
     /**
@@ -189,17 +165,14 @@ trait TableRepaymentDetail
     public function detailOverdue()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_overdue],
-            "$this->detail_comment" => '逾期费用',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_overdue];
+        $this->accountModel[$this->detail_comment] = '逾期费用';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        return $this->accountModel->save();
     }
 
     /**
@@ -209,16 +182,13 @@ trait TableRepaymentDetail
     public function detailRenege()
     {
         $data = $this->input;
-        $detail_arr = array(
-            "$this->detail_type" => '收入',
-            "$this->detail_money" => $data[$this->input_renege],
-            "$this->detail_comment" => '违约费用',
-            "$this->detail_reason"  => isset($data[$this->input_reason]) ? $data[$this->input_reason] : '',
-            "$this->detail_client_id" => $data[$this->input_client_id],
-            "$this->detail_date" => $data[$this->input_date],
-            "$this->detail_user_id" => '',
-        );
-        $account = $this->accountModel;
-        return $account->create($detail_arr);
+        $this->accountModel[$this->detail_type] = '收入';
+        $this->accountModel[$this->detail_money] = $data[$this->input_renege];
+        $this->accountModel[$this->detail_comment] = '违约费用';
+        $this->accountModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
+        $this->accountModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $this->accountModel[$this->detail_date] = $data[$this->input_date];
+        $this->accountModel[$this->detail_user_id] = '';
+        return $this->accountModel->save();
     }
 }
