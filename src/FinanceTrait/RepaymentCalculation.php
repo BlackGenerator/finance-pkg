@@ -25,11 +25,9 @@ trait RepaymentCalculation
         $financing = new Repayment($date);
         if($this->order_mod[$this->order_field_order_type] == '等本等息'){
             $arr = $financing->getEqualPrincipal($this->order_mod[$this->order_field_order_amount],$this->order_mod[$this->order_field_order_interest],$this->order_mod[$this->order_field_order_periods],$this->order_mod[$this->order_field_order_date]);
-        }elseif($this->order_mod->order_type == '先息后本'){
+        }elseif($this->order_mod[$this->order_field_order_type] == '先息后本'){
             $arr = $financing->getBeforeInterest($this->order_mod[$this->order_field_order_amount],$this->order_mod[$this->order_field_order_interest],$this->order_mod[$this->order_field_order_periods],$this->order_mod[$this->order_field_order_date]);
-        }
-        //等额本息根据用户所还的本金计算用户剩余应还的金额
-        if($this->order_mod->order_type == '等额本息') {
+        }elseif($this->order_mod[$this->order_field_order_type] == '等额本息') {             //等额本息根据用户所还的本金计算用户剩余应还的金额
             $amount = $this->order_mod[$this->order_field_order_amount];
             $info = array(
                 $this->order_mod[$this->order_field_principal_one],
