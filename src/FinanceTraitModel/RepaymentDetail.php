@@ -67,6 +67,7 @@ trait RepaymentDetail
      */
     public function startCharging(){
         $data = $this->input;
+        $data[$this->input_current_nper] = 0;
         $res = $this->checkout($data);
         if(is_array($res)){
             //等本等息、先息后本
