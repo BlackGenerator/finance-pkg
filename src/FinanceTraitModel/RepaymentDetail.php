@@ -87,7 +87,7 @@ trait RepaymentDetail
         $this->accountModel[$this->account_next_time] = $this->date->getNextAddMonth($this->order_mod[$this->order_field_order_date],1);          //下期还款时间
         $this->accountModel[$this->account_create_user]  = '';                      //操作人
         $this->accountModel[$this->account_create_date]   = time();                      //操作时间
-        DB::beginTransaction();
+        //DB::beginTransaction();
         $detail_res = $this->accountModel->save();
         //
         $account_res[1] = $this->detailInterest();
@@ -99,10 +99,10 @@ trait RepaymentDetail
         $account_res[7] = $this->detailRest();
         if($account_res[1] === true && $account_res[2] === true &&$account_res[3] === true && $account_res[4] === true && $account_res[5] === true && $account_res[6]
             === true && $account_res[7] === true && $detail_res === true){
-            DB::commit();
+            //DB::commit();
             return '还款成功';
         }
-        DB::rollback();
+        //DB::rollback();
         return '还款失败';
     }
 
