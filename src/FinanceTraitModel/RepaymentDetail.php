@@ -86,8 +86,8 @@ trait RepaymentDetail
             "$this->account_status" => '1',                                                  //当期还款状态
             "$this->account_current_nper" => '0',                                           //当前期数
             "$this->account_next_time" => $this->date->getNextAddMonth(strtotime($this->order_mod[$this->order_field_order_date]),1),          //下期还款时间
-            "$this->account_create_user"  => $this->user()->id,                      //操作人
-            "$this->create_date"   => time(),                      //操作时间
+            "$this->account_create_user"  => '',                      //操作人
+            "$this->account_create_date"   => time(),                      //操作时间
         );
         DB::beginTransaction();
         $detail_res = $this->accountModel->create($account_arr);
