@@ -190,25 +190,21 @@ trait RepaymentDetail
     {
         $data = $this->input;
         $res = $this->checkout($data);
-        $this->detail_mod = $this->detail_mod->where("$this->detail_order_id", $data[$this->input_order_id])->get();
-        if ($this->detail_mod->first()) {
-            DB::beginTransaction();
-            $detail_res[0] = $this->detailPrincipal();
-            $detail_res[1] = $this->detailInterest();
-            if($data[$this->input_renege] > 0) {
-                $detail_res[2] = $this->detailOverdue();
-            }
-            $detail_res[3] = $this->detailRenege();
-            $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
-            $account_res = $this->lastNper($res, $this->detail_mod->first());
-            if ($account_res[0] === true && $account_res[1] === true && $account_res[2] === true &&
-                $account_res[3] === true && $detail_res === true) {
-                DB::commit();
-                return '还款成功';
-            }
-            DB::rollback();
-            return '还款失败';
+        DB::beginTransaction();
+        $detail_res[0] = $this->detailPrincipal();
+        $detail_res[1] = $this->detailInterest();
+        if($data[$this->input_renege] > 0) {
+            $detail_res[2] = $this->detailOverdue();
         }
+        $detail_res[3] = $this->detailRenege();
+        $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
+        $account_res = $this->lastNper($res, $this->detail_mod->first());
+        if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $detail_res === true) {
+            DB::commit();
+            return '还款成功';
+        }
+        DB::rollback();
+        return '还款失败';
     }
 
     /**
