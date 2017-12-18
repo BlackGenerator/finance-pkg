@@ -7,6 +7,7 @@
  */
 namespace Finance\FinanceTrait;
 
+use Finance\Util\Date;
 use Finance\Util\Repayment;
 
 trait RepaymentCalculation
@@ -20,7 +21,8 @@ trait RepaymentCalculation
     public function checkout(array $data){
         //判断当前用户是否续贷，续贷就取出续贷表未结清的数据，否则就使用订单表的数据
         //根据用户贷款的信息，到金额计算取出用户应该还款的详细信息
-        $financing = new Repayment();
+        $date = new Date();
+        $financing = new Repayment($date);
         if($this->order_mod->$this->status_field_order_type == '等本等息'){
             $arr = $financing->getEqualPrincipal($this->order_mod->$this->status_field_order_amount,$this->order_mod->$this->status_field_order_interest,$this->order_mod->$this->status_field_order_periods,$this->order_mod->$this->status_field_order_date);
         }elseif($this->order_mod->order_type == '先息后本'){
