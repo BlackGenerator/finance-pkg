@@ -58,7 +58,7 @@ trait TableRepaymentDetail
             "$this->detail_user_id" => '',
             "$this->detail_create_date" => time(),
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 
