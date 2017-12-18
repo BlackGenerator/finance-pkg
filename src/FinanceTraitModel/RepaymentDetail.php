@@ -75,7 +75,7 @@ trait RepaymentDetail
         }else{
             //等额本息计算
             $result = $this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] /100;     //剩余总利息
-            $interest = $result['interest'] - $data[$this->input_interest];
+            $interest = $result - $data[$this->input_interest];
         }
         $this->accountModel[$this->account_order_id] = $data[$this->input_order_id];                       //订单id
         $this->accountModel[$this->account_residual_principal] = 0;                                         //剩余总本金
