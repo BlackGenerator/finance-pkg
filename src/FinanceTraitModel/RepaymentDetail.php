@@ -114,7 +114,7 @@ trait RepaymentDetail
     public function normal()
     {
         $data = $this->input;
-        $res = $this->checkout();
+        $res = $this->checkout($data);
         if ($this->detail_mod->first($data)) {
             DB::beginTransaction();
             if($this->order_mod[$this->order_field_order_type] !== '先息后本'){
