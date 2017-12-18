@@ -3,16 +3,43 @@ namespace Finance\Util;
 
 class Date
 {
-    public function is_leapyear($year) {
+    /**
+     *  日期-获取当月最后一天
+     *  @return int
+     */
+    public function get_lastDay($year, $month) {
+        if($month==2) {
+            $lastDay = $this->is_leapYear($year) ? 29 : 28;
+        } elseif($month==4 || $month==6 || $month==9 || $month==11) {
+            $lastDay = 30;
+        } else {
+            $lastDay = 31;
+        }
+        return $lastDay;
+    }
+
+    /**
+     * 日期-是否是闰年
+     * @param $year
+     * @return false|string
+     */
+    public function is_leapYear($year) {
         return date('L', $year);
     }
-    public function getNextAddMonth($date,$number){//获取当前时间加一个月天数
+
+    /**
+     * 获取当前时间加一个月天数
+     * @param $date
+     * @param $number
+     * @return string
+     */
+    public function getNextAddMonth($date,$number){
         //$date = '2017-1-31';
         //$number = 1;
-        $year = date("Y",$date);
-        $month = date("m",$date);
-        $day = date("d",$date);
-        $max = date("t",$date);
+        $year = date("Y",strtotime($date));
+        $month = date("m",strtotime($date));
+        $day = date("d",strtotime($date));
+        $max = date("t",strtotime($date));
         $add = $month+$number;
         if($add > 12){
             $add = $add - 12;
@@ -22,11 +49,32 @@ class Date
                 $year = $year + 1;
             }
         }
-        $lastday = $this->get_lastday($year,$add);
-        $newdate = "$year"."-$add-"."$day";
-        if($day > $lastday){
-            $newdate = "$year"."-$add-"."$lastday";
+        $lastDay = $this->get_lastDay($year,$add);
+        $newDate = "$year"."-$add-"."$day";
+        if($day > $lastDay){
+            $newDate = "$year"."-$add-"."$lastDay";
         }
-        return $newdate;
+        return $newDate;
+    }
+
+    /**
+     * @param $date
+     * @return false|string
+     */
+    public function getNextSubDay($date){//获取当前时间减一天的时间
+        $newDate = date('Y-m-d',strtotime("$date -1 day"));
+        return $newDate;
+    }
+
+    /**
+     * 合并上面两个计算当月最后一天的方法
+     * @param $date
+     * @param $number
+     * @return false|string
+     */
+    public function getShouldDate($date,$number){
+        $shouldDate = $this->getNextAddMonth($date,$number);
+        $shouldDate = $this->getNextSubDay($shouldDate);
+        return $shouldDate;
     }
 }
