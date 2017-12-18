@@ -115,7 +115,7 @@ trait RepaymentDetail
     {
         $data = $this->input;
         $res = $this->checkout($data);
-        if ($this->account_mod_mod->first()) {
+        if ($this->account_mod_->first()) {
             DB::beginTransaction();
             if($this->order_mod[$this->order_field_order_type] !== '先息后本'){
                 $account_res[0] = $this->detailPrincipal();
