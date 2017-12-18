@@ -32,7 +32,7 @@ trait RepaymentCheck
      */
     public function checkSettle()
     {
-            if($this->account_mod->first()[$this->account_status] == '2'){
+            if($this->account_mod[$this->account_status] == '2'){
                 return '当前用户已结清';
             }
     }

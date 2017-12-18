@@ -115,14 +115,13 @@ trait RepaymentDetail
     {
         $data = $this->input;
         $res = $this->checkout($data);
-        if ($this->account_mod->first()) {
             DB::beginTransaction();
             if($this->order_mod[$this->order_field_order_type] !== '先息后本'){
                 $account_res[0] = $this->detailPrincipal();
             }
             //判断是不是最后一期
-            if ($this->order_mod[$this->order_field_order_periods] == $this->account_mod->first()[$this->account_current_nper] +1) {
-                $detail_res = $this->lastNper($this->account_mod->first());
+            if ($this->order_mod[$this->order_field_order_periods] == $this->account_mod[$this->account_current_nper] +1) {
+                $detail_res = $this->lastNper($this->account_mod);
             } else {
                 $interest = $this->surplusTotal($res,$data);
                 $account_res[1] = $this->detailInterest();
@@ -137,7 +136,6 @@ trait RepaymentDetail
             DB::rollback();
             return '还款失败';
         }
-    }
 
 
     /**

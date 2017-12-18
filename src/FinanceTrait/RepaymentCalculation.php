@@ -67,8 +67,8 @@ trait RepaymentCalculation
     {
         if(is_array($res)){
             //等本等息、先息后本
-            $arr['interest']  = $res[$data[$this->current_nper]]['should_interest'] - $data[$this->input_interest];     //剩余总利息
-            $arr['principal']  = $res[$data[$this->current_nper]]['should_money'] - $data[$this->input_principal];     //剩余总本金
+            $arr['interest']  = $res[$this->account_mod[$this->account_current_nper] +1]['should_interest'] - $data[$this->input_interest];     //剩余总利息
+            $arr['principal']  = $res[$this->account_mod[$this->account_current_nper] +1]['should_money'] - $data[$this->input_principal];     //剩余总本金
         }else{
             //等额本息计算
             $result = $this->averageCapitalPlusInterest($this->order_mod->$this->amount,$this->order_mod->interest,$data[$this->input_current_nper],$this->order_mod->$this->DEBX);     //剩余总利息
