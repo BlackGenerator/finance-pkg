@@ -48,6 +48,7 @@ trait RepaymentCalculation
     public function averageCapitalPlusInterest($amount,$nper,$interest,$info)
     {
         $arr['interest'] = 0;
+        $money = 0;
         foreach($info as $key=>$value){
             //$arr['interest'] += $amount * $interest /100;
             if($nper == ($key+1)){
