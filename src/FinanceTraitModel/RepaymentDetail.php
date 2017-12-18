@@ -199,7 +199,7 @@ trait RepaymentDetail
         $detail_res[3] = $this->detailRenege();
         $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
         $account_res = $this->lastNper($this->account_mod);
-        if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $detail_res === true) {
+        if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $account_res === true) {
             DB::commit();
             return '还款成功';
         }
