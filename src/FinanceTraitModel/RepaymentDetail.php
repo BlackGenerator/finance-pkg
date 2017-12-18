@@ -89,6 +89,7 @@ trait RepaymentDetail
         $this->accountModel[$this->account_create_date]   = time();                      //操作时间
         DB::beginTransaction();
         $detail_res = $this->accountModel->save();
+        //
         $account_res[1] = $this->detailInterest();
         $account_res[2] = $this->detailCommissionFee();
         $account_res[3] = $this->detailScareFee();
