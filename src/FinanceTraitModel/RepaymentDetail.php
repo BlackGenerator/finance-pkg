@@ -124,9 +124,9 @@ trait RepaymentDetail
             if ($this->order_mod[$this->order_field_order_periods] == $this->account_mod[$this->account_current_nper] +1) {
                 $detail_res = $this->lastNper($this->account_mod->first());
             } else {
-                $interest = $this->surplusTotal($res,$this->order_modult,$data);
+                $interest = $this->surplusTotal($res,$data);
                 $account_res[1] = $this->detailInterest();
-                $detail_res = $this->repayment($this->detail_mod->first(),$interest);
+                $detail_res = $this->repayment($interest);
             }
             $account_res[0] = isset($account_res[0]) ? $account_res[0] : true;
             $account_res[1] = isset($account_res[1]) ? $account_res[1] : true;
