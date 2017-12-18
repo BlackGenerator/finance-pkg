@@ -23,7 +23,7 @@ trait RepaymentCalculation
         //根据用户贷款的信息，到金额计算取出用户应该还款的详细信息
         $date = new Date();
         $financing = new Repayment($date);
-        if($this->order_mod->$this->status_field_order_type == '等本等息'){
+        if($this->order_mod[$this->order_field_oderr_type] == '等本等息'){
             $arr = $financing->getEqualPrincipal($this->order_mod->$this->status_field_order_amount,$this->order_mod->$this->status_field_order_interest,$this->order_mod->$this->status_field_order_periods,$this->order_mod->$this->status_field_order_date);
         }elseif($this->order_mod->order_type == '先息后本'){
             $arr = $financing->getBeforeInterest($this->order_mod->$this->status_field_order_amount,$this->order_mod->$this->status_field_order_interest,$this->order_mod->$this->status_field_order_periods,$this->order_mod->$this->status_field_order_date);
