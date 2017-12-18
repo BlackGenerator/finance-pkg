@@ -76,21 +76,19 @@ trait RepaymentDetail
             $result = $this->averageCapitalPlusInterest($this->order_mod->$this->status_field_order_amount,$this->order_mod->$this->status_field_order_interest,0,$this->order_mod->$this->status_field_order_principal_one);     //剩余总利息
             $interest = $result['interest'] - $data[$this->input_interest];
         }
-        $account_arr = array(
-            "$this->account_order_id" => $data[$this->input_order_id],                       //订单id
-            "$this->account_residual_principal" => 0,                                         //剩余总本金
-            "$this->account_residual_interest" => $interest,                                  //剩余总利息
+        $this->accountModel[$this->account_order_id] = $data[$this->input_order_id];                       //订单id
+        $this->accountModel[$this->account_residual_principal] = 0;                                         //剩余总本金
+        $this->accountModel[$this->account_residual_interest] = $interest;                                  //剩余总利息
 //            "$this->detail_residual_total" => $this->order_mod->$this->order_amount + $interest,//剩余总金额
-            "$this->account_residual_contract" => 0,                                        //剩余违约金
-            "$this->account_residual_overdue" => 0,                                         //剩余逾期费
-            "$this->account_status" => '1',                                                  //当期还款状态
-            "$this->account_current_nper" => '0',                                           //当前期数
-            "$this->account_next_time" => $this->date->getNextAddMonth(strtotime($this->order_mod[$this->order_field_order_date]),1),          //下期还款时间
-            "$this->account_create_user"  => '',                      //操作人
-            "$this->account_create_date"   => time(),                      //操作时间
-        );
+        $this->accountModel[$this->account_residual_contract] = 0;                                        //剩余违约金
+        $this->accountModel[$this->account_residual_overdue] = 0;                                         //剩余逾期费
+        $this->accountModel[$this->account_status] = '1';                                                  //当期还款状态
+        $this->accountModel[$this->account_current_nper] = '0';                                           //当前期数
+        $this->accountModel[$this->account_next_time] = $this->date->getNextAddMonth(strtotime($this->order_mod[$this->order_field_order_date]),1);          //下期还款时间
+        $this->accountModel[$this->account_create_user]  = '';                      //操作人
+        $this->accountModel[$this->account_create_date]   = time();                      //操作时间
         DB::beginTransaction();
-        $detail_res = $this->accountModel->create($account_arr);
+        $detail_res = $this->accountModel->save();
         $account_res[0] = $this->detailPrincipal();
         $account_res[1] = $this->detailInterest();
         $account_res[2] = $this->detailCommissionFee();
