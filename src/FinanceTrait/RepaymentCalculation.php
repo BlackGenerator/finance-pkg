@@ -1,0 +1,79 @@
+<?php
+/**
+ * 保存并返回借款方贷款信息
+ * User: Administrator
+ * Date: 2017/12/5
+ * Time: 16:47
+ */
+namespace Finance\FinanceTrait;
+
+trait RepaymentCalculation
+{
+
+    /**
+     * @param array $data
+     * @return bool
+     * 计算金额
+     */
+    public function checkout(array $data){
+        //判断当前用户是否续贷，续贷就取出续贷表未结清的数据，否则就使用订单表的数据
+        //根据用户贷款的信息，到金额计算取出用户应该还款的详细信息
+        $financing = new Repayment();
+        if($this->order_mod->$this->status_field_order_type == '等本等息'){
+            $arr = $financing->getEqualPrincipal($this->order_mod->$this->status_field_order_amount,$this->order_mod->$this->status_field_order_interest,$this->order_mod->$this->status_field_order_periods,$this->order_mod->$this->status_field_order_date);
+        }elseif($this->order_mod->order_type == '先息后本'){
+            $arr = $financing->getBeforeInterest($this->order_mod->$this->status_field_order_amount,$this->order_mod->$this->status_field_order_interest,$this->order_mod->$this->status_field_order_periods,$this->order_mod->$this->status_field_order_date);
+        }
+        //等额本息根据用户所还的本金计算用户剩余应还的金额
+        if($this->order_mod->order_type == '等额本息') {
+            $amount = $this->order_mod->$this->status_field_order_amount;
+            $arr_result = $this->averageCapitalPlusInterest($amount,$data[$this->input_current_nper],$this->order_mod->$this->order_interest,$this->order_mod->$this->arr);
+            //计算用户应还剩余总金额
+            $arr = $arr_result['principal'] + $arr_result['interest'];
+        }
+        return $arr;
+    }
+
+    //等额本息金额计算
+    public function averageCapitalPlusInterest($amount,$nper,$interest,$info)
+    {
+        $arr['interest'] = 0;
+        foreach($info as $key=>$value){
+            $arr['interest'] += $amount * $interest /100;
+            if($nper == ($key+1)){
+                $money = $value;
+                $amounts = $amount;
+                $amount = $amounts -$value;
+            }else{
+                $amount -= $value;
+            }
+        }
+        $arr['principal'] = $money;
+        $arr['interest'] = $amounts * $interest /100;
+        return $arr;
+    }
+
+    /**
+     * @param array $res
+     * @param array $data
+     * return mixed
+     * 当期未还清利息、本金计算
+     */
+    public function surplusTotal(array $res ,array $data)
+    {
+        if(is_array($res)){
+            //等本等息、先息后本
+            $arr['interest']  = $res[$data[$this->current_nper]]['should_interest'] - $data[$this->input_interest];     //剩余总利息
+            $arr['principal']  = $res[$data[$this->current_nper]]['should_money'] - $data[$this->input_principal];     //剩余总本金
+        }else{
+            //等额本息计算
+            $result = $this->averageCapitalPlusInterest($this->order_mod->$this->amount,$this->order_mod->interest,$data[$this->input_current_nper],$this->order_mod->$this->DEBX);     //剩余总利息
+            $arr['interest'] = $result['interest'] - $data[$this->input_interest];
+
+            $result = $this->averageCapitalPlusInterest($this->order_mod->$this->order_amount,$this->order_mod->$this->order_interest,$data[$this->input_current_nper],$this->order_mod->$this->DEBX); //剩余总本金
+            $arr['principal'] = $result['principal'] - $data[$this->input_principal];
+        }
+        return $arr;
+    }
+
+}

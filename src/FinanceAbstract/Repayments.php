@@ -8,28 +8,32 @@
 namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\Repayment;
+use Finance\FinanceTrait\RepaymentCalculation;
+use Finance\FinanceTrait\RepaymentCheck;
 use Finance\FinanceTraitModel\RepaymentDetail;
-//use Finance\FinanceTraitModel\Table\TableContinue;
-use Finance\FinanceTableMappings\TableOrder;
-use Finance\FinanceTableMappings\TableRepaymentAccount;
-use Finance\FinanceTableMappings\TableRepaymentDetail;
+use Finance\FinanceTraitModel\Table\TableOrder;
+use Finance\Util\Date;
+use Illuminate\Http\Request;
+use Finance\FinanceTraitModel\Table\TableRepaymentAccount;
+use Finance\FinanceTraitModel\Table\TableRepaymentDetail;
 
-    /**
-     * Class RepaymentDetail
-     * @package Finance\FinanceAbstractModel
-     */
+/**
+ * Class RepaymentDetail
+ * @package Finance\FinanceAbstractModel
+ */
 abstract class Repayments implements Repayment
 {
     use TableRepaymentDetail;
+    use RepaymentCheck;
+    use RepaymentCalculation;
     use TableRepaymentAccount;
     use TableOrder;
-   // use TableContinue;
+    use TableContinue;
     use RepaymentDetail;
 
     public $orderModel;
     public $detailModel;
     public $accountModel;
-    public $continueModel;
 
     protected $input = [];                                      //上传数据
     protected $input_order_id          = 'order_id';         //订单id
@@ -42,7 +46,8 @@ abstract class Repayments implements Repayment
     protected $input_renege             = 'renege';            //违约费
     protected $input_rest               = 'rest';               //其他
     protected $input_date               = 'date';               //日期
-    protected $input_remark             = 'remark';             //备注
+    protected $input_comment            = 'comment';           //说明
+    protected $input_reason             = 'reason';             //备注
     protected $input_current_nper      = 'current_nper';      //当前期数
     protected $input_commissionFee     = 'commissionFee';     //手续费
     protected $input_scareFee           = 'scareFee';          //下户费
@@ -51,6 +56,9 @@ abstract class Repayments implements Repayment
     protected $input_parkingFee         = 'parkingFee';        //停车费
     protected $input_continueNper       = 'continueNper';     //续贷期数
     protected $input_continueDate       = 'continueDate';     //续贷时间
+    protected $date;                                              //保存时间计算类
+    protected $order_mod;                                         //保存order模型
+    protected $detail_mod;                                         //保存详情模型
 
     /*
      * @param array $input
@@ -58,5 +66,8 @@ abstract class Repayments implements Repayment
     public function __construct(array $input)
     {
         $this->input = $input;
+        $this->date = new Date();
+        $this->order_mod = $this->orderModel->findOrfail($input['order_id']);
+        $this->detail_mod = $this->detailModel->where('order_id',$input['order_id'])->first();
     }
 }
