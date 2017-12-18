@@ -16,7 +16,8 @@ trait TableOrder
     protected $order_field_order_type          = 'order_type';   //贷款类型
     protected $order_field_order_interest      = 'order_interest';   //贷款利息
     protected $order_field_order_periods       = 'order_periods';   //贷款期数
-    protected $order_field_plan_id             = 'plan_id';   //贷款方案id
+    protected $order_field_order_date       = 'order_periods';   //贷款期数
+    protected $order_field_plan_id             = 'order_date';   //贷款时间
     protected $order_field_is_continue         = 'is_continue';   //是否续贷
 
 }
