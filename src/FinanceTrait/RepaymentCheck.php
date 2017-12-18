@@ -32,11 +32,8 @@ trait RepaymentCheck
      */
     public function checkSettle()
     {
-        $detail = $this->detailModel->where("$this->detail_field_order_id",$this->input[$this->input_order_id])->get();
-        if($detail->first()){
-            if($detail->first()->status == '2' || $detail->first()->status == '4'){
+            if($this->account_mod->first()->status == '2'){
                 return '当前用户已结清';
             }
-        }
     }
 }
