@@ -78,7 +78,7 @@ trait TableRepaymentDetail
             "$this->detail_date" => $data[$this->input_date],
             "$this->detail_user_id" => '',
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 
@@ -98,7 +98,7 @@ trait TableRepaymentDetail
             "$this->detail_date" => $data[$this->input_date],
             "$this->detail_user_id" => '',
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 
@@ -118,7 +118,7 @@ trait TableRepaymentDetail
             "$this->detail_date" => $data[$this->input_date],
             "$this->detail_user_id" => '',
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 
@@ -138,7 +138,7 @@ trait TableRepaymentDetail
             "$this->detail_date" => $data[$this->input_date],
             "$this->detail_user_id" => '',
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 
@@ -158,7 +158,7 @@ trait TableRepaymentDetail
             "$this->detail_date" => $data[$this->input_date],
             "$this->detail_user_id" => '',
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 
@@ -178,7 +178,7 @@ trait TableRepaymentDetail
             "$this->detail_date" => $data[$this->input_date],
             "$this->detail_user_id" => '',
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 
@@ -198,7 +198,7 @@ trait TableRepaymentDetail
             "$this->detail_date" => $data[$this->input_date],
             "$this->detail_user_id" => '',
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 
@@ -218,7 +218,7 @@ trait TableRepaymentDetail
             "$this->detail_date" => $data[$this->input_date],
             "$this->detail_user_id" => '',
         );
-        $account = new account;
+        $account = $this->accountModel;
         return $account->create($detail_arr);
     }
 }
