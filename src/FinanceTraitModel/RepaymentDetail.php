@@ -103,9 +103,10 @@ trait RepaymentDetail
             $account_res[3] === true && $account_res[4] === true && $account_res[5] === true && $account_res[6]
             === true && $account_res[7] === true && $detail_res === true){
             DB::commit();
-            return true;
+            return '还款成功';
         }
         DB::rollback();
+        return '还款失败';
     }
 
 
