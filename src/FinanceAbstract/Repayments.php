@@ -67,6 +67,6 @@ abstract class Repayments implements Repayment
         $this->input = $input;
         $this->date = new Date();
         $this->order_mod = $this->orderModel->findOrFail($input['order_id']);
-        $this->detail_mod = $this->detailModel->where('order_id',$input['order_id'])->first();
+        //$this->detail_mod = $this->detailModel->where('order_id',$input['order_id'])->first();
     }
 }
