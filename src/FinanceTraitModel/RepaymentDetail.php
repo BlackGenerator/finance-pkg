@@ -147,29 +147,29 @@ trait RepaymentDetail
     public function overdue()
     {
         $data = $this->input;
-        $res = $this->checkout();
-                DB::beginTransaction();
-                $detail_res[0] = $this->detailOverdue();
-                if ($this->order_mod[$this->order_field_order_type] !== '先息后本') {
-                    $detail_res[1] = $this->detailPrincipal();
-                }
-                //判断是不是最后一期
-                if ($this->order_mod[$this->status_field_order_periods] == $data[$this->input_current_nper]) {
-                    $account_res = $this->lastNper($this->account_mod);
-                } else {
-                    $interest = $this->surplusTotal($res,$data);
-                    $detail_res[2] = $this->detailInterest();
-                    $account_res = $this->repayment($interest);
-                }
-                $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
-                $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
-                if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] ===
-                    true && $account_res === true) {
-                    DB::commit();
-                    return '还款成功';
-                }
-                DB::rollback();
-                return '还款失败';
+        $res = $this->checkout($data);
+        DB::beginTransaction();
+        $detail_res[0] = $this->detailOverdue();
+        if ($this->order_mod[$this->order_field_order_type] !== '先息后本') {
+            $detail_res[1] = $this->detailPrincipal();
+        }
+        //判断是不是最后一期
+        if ($this->order_mod[$this->status_field_order_periods] == $data[$this->input_current_nper]) {
+            $account_res = $this->lastNper($this->account_mod);
+        } else {
+            $interest = $this->surplusTotal($res,$data);
+            $detail_res[2] = $this->detailInterest();
+            $account_res = $this->repayment($interest);
+        }
+        $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
+        $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
+        if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] ===
+            true && $account_res === true) {
+            DB::commit();
+            return '还款成功';
+        }
+        DB::rollback();
+        return '还款失败';
         }
 
     /**
