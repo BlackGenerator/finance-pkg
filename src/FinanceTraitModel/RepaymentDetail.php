@@ -113,7 +113,7 @@ trait RepaymentDetail
      */
     public function normal()
     {
-        $data = $this->input();
+        $data = $this->input;
         $res = $this->checkout();
         if ($this->detail_mod->first($data)) {
             DB::beginTransaction();
