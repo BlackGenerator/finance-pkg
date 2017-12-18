@@ -32,12 +32,12 @@ trait RepaymentCalculation
         if($this->order_mod->order_type == '等额本息') {
             $amount = $this->order_mod[$this->order_field_order_amount];
             $info = array(
-                $this->order_mod[$this->principal_one],
-                $this->order_mod[$this->principal_two],
-                $this->order_mod[$this->principal_three],
-                $this->order_mod[$this->principal_four],
-                $this->order_mod[$this->principal_five],
-                $this->order_mod[$this->principal_six],
+                $this->order_mod[$this->order_field_principal_one],
+                $this->order_mod[$this->order_field_principal_two],
+                $this->order_mod[$this->order_field_principal_three],
+                $this->order_mod[$this->order_field_principal_four],
+                $this->order_mod[$this->order_field_principal_five],
+                $this->order_mod[$this->order_field_principal_six],
             );
             $arr_result = $this->averageCapitalPlusInterest($amount,$data[$this->input_current_nper],$this->order_mod[$this->order_interest],$info);
             //计算用户应还剩余总金额
