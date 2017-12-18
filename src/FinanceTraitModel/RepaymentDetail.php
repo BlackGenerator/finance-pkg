@@ -74,7 +74,7 @@ trait RepaymentDetail
             $interest  = $res[0]['should_interest'] - $data[$this->input_interest];     //剩余总利息
         }else{
             //等额本息计算
-            $result = $this->averageCapitalPlusInterest($this->order_mod[$this->order_field_order_amount],$this->order_mod[$this->order_field_order_interest],0,$this->order_mod[$this->order_field_order_principal_one]);     //剩余总利息
+            $result = $this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] /100;     //剩余总利息
             $interest = $result['interest'] - $data[$this->input_interest];
         }
         $this->accountModel[$this->account_order_id] = $data[$this->input_order_id];                       //订单id
@@ -193,15 +193,14 @@ trait RepaymentDetail
         $this->detail_mod = $this->detail_mod->where("$this->detail_order_id", $data[$this->input_order_id])->get();
         if ($this->detail_mod->first()) {
             DB::beginTransaction();
-            $account_res[0] = $this->detailPrincipal();
-            $account_res[1] = $this->detailInterest();
-            if($data[$this->input_renege] > 0){
-                $account_res[2] = $this->detailOverdue();
+            $detail_res[0] = $this->detailPrincipal();
+            $detail_res[1] = $this->detailInterest();
+            if($data[$this->input_renege] > 0) {
+                $detail_res[2] = $this->detailOverdue();
             }
-            $account_res[3] = $this->detailRenege();
-            $account_res[2] = isset($account_res[2]) ? $account_res[2] : true;
-            $detail_arr = $this->lastNper($res, $this->detail_mod->first());
-            $detail_res = $this->$this->detail_mod->first()->save();
+            $detail_res[3] = $this->detailRenege();
+            $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
+            $account_res = $this->lastNper($res, $this->detail_mod->first());
             if ($account_res[0] === true && $account_res[1] === true && $account_res[2] === true &&
                 $account_res[3] === true && $detail_res === true) {
                 DB::commit();

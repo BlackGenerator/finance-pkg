@@ -61,7 +61,11 @@ trait RepaymentCalculation
             }
         }
         $arr['principal'] = $money;
-        $arr['interest'] = $amounts * $interest /100;
+        if($nper == $this->order_mod[$this->order_field_order_periods]){
+            $arr['interest'] = 0;
+        }else{
+            $arr['interest'] = $amounts * $interest /100;
+        }
         return $arr;
     }
 
