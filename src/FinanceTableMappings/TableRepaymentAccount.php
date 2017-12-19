@@ -29,7 +29,7 @@ trait TableRepaymentAccount
      * @return bool
      * 最后一期还款
      */
-    public function lastNper($detailModel)
+    public function lastNper()
     {
         $data = $this->input;
         $this->account_mod[$this->account_order_id] = $data[$this->input_order_id];                    //订单id

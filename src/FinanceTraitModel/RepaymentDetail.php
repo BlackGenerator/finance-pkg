@@ -13,53 +13,6 @@ use Illuminate\Support\Facades\DB;
 
 trait RepaymentDetail
 {
-
-//    public function surplusInterest($res)
-//    {
-//        $amount = 0;
-//        foreach($res as $arr){
-//            $amount += $arr['should_interest'];
-//        }
-//    }
-
-    /**
-     * @return mixed
-     * 对比当期应还金额分析表单数据
-     * 不符合返回，再次提交继续检查
-     * 确定之后交给方法处理还款
-     */
-//    public function checkRepayment()
-//    {
-//        $data = $this->input;
-//        $res = $this->checkout($data);
-//        //根据checkout方法，用户如果是等额本息返回值就是一个值，否则就是数组
-//        if(is_array($res)) {
-//            //用户当前所金额是否与计算出的当期应还总金额相等
-//            if($data["$this->input_principal"] + $data["$this->input_interest"] == $res[$data[$this->input_current_nper]]['rental']){
-//                return $res;
-//            }
-//        }else {
-//            //等额本息，用户还款不能大于用户剩余应还金额
-//            if($data["$this->input_principal"] + $data["$this->input_interest"] <= $res){
-//                return $res;
-//            }
-//        }
-//        return false;
-//    }
-
-
-
-    /**
-     * @param Request $request
-     * @return mixed
-     * 获取操作人信息
-     */
-    public function getExecPeopleInfo()
-    {
-//        $result = $this->customerModel->findOrFail($id);
-//        return $result;
-    }
-
     /**
      * @param Request $request
      * @return mixed
@@ -70,26 +23,29 @@ trait RepaymentDetail
         $data[$this->input_current_nper] = 0;
         if($this->order_mod[$this->order_field_order_type] !== '等额本息'){
             //等本等息、先息后本
+            //未结清利息 == 应还利息 - 实还利息
             $res = $this->checkout($data);
-            $interest  = $res[0]['should_interest'] - $data[$this->input_interest];     //剩余总利息
+            $interest  = $res[0]['should_interest'] - $data[$this->input_interest];                                                          //未结清利息
         }else{
             //等额本息计算
-            $result = $this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] /100;     //剩余总利息
-            $interest = $result - $data[$this->input_interest];
+            //未结清利息 == 应还利息 - 实还利息
+            $result = $this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] /100;     //应还利息
+            $interest = $result - $data[$this->input_interest];                                                                                 //未结清利息
         }
+        //向详情表生成一条记录
         $this->accountModel[$this->account_order_id] = $data[$this->input_order_id];                       //订单id
         $this->accountModel[$this->account_residual_principal] = 0;                                         //剩余总本金
         $this->accountModel[$this->account_residual_interest] = $interest;                                  //剩余总利息
-//            "$this->detail_residual_total" => $this->order_mod->$this->order_amount + $interest,//剩余总金额
-        $this->accountModel[$this->account_residual_contract] = 0;                                        //剩余违约金
-        $this->accountModel[$this->account_residual_overdue] = 0;                                         //剩余逾期费
-        $this->accountModel[$this->account_status] = '1';                                                  //当期还款状态
-        $this->accountModel[$this->account_current_nper] = '0';                                           //当前期数
-        $this->accountModel[$this->account_next_time] = $this->date->getNextAddMonth($this->order_mod[$this->order_field_order_date],1);          //下期还款时间
-        $this->accountModel[$this->account_create_user]  = '';                      //操作人
-        $this->accountModel[$this->account_create_date]   = time();                      //操作时间
+        $this->accountModel[$this->account_residual_contract] = 0;                                          //剩余违约金
+        $this->accountModel[$this->account_residual_overdue] = 0;                                           //剩余逾期费
+        $this->accountModel[$this->account_status] = '1';                                                    //当期还款状态
+        $this->accountModel[$this->account_current_nper] = '0';                                             //当前期数
+        $this->accountModel[$this->account_next_time] = $this->date->getNextAddMonth($this->order_mod[$this->order_field_order_date],1); //下期还款时间
+        $this->accountModel[$this->account_create_user]  = '';                                              //操作人
+        $this->accountModel[$this->account_create_date]   = time();                                         //操作时间
         DB::beginTransaction();
         $daccount_res = $this->accountModel->save();
+        //向流水表添加各种费用记录
         $detail_res[1] = $this->detailInterest();
         $detail_res[2] = $this->detailCommissionFee();
         $detail_res[3] = $this->detailScareFee();
@@ -116,27 +72,36 @@ trait RepaymentDetail
     {
         $data = $this->input;
         $res = $this->checkout($data);
-            DB::beginTransaction();
-            if($this->order_mod[$this->order_field_order_type] !== '先息后本'){
-                $detail_res[0] = $this->detailPrincipal();
-            }
-            //判断是不是最后一期
-            if ($this->order_mod[$this->order_field_order_periods] == $this->account_mod[$this->account_current_nper] +1) {
-                $account_res = $this->lastNper($this->account_mod);
-            } else {
-                $interest = $this->surplusTotal($res,$data);
-                $detail_res[1] = $this->detailInterest();
-                $account_res = $this->repayment($interest);
-            }
-            $detail_res[0] = isset($detail_res[0]) ? $detail_res[0] : true;
-            $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
-            if ($detail_res[0] === true && $detail_res[1] === true && $account_res === true) {
-                DB::commit();
-                return '还款成功';
-            }
-            DB::rollback();
-            return '还款失败';
+        DB::beginTransaction();
+        if($this->order_mod[$this->order_field_order_type] !== '先息后本'){
+            $detail_res[0] = $this->detailPrincipal();
         }
+        //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
+        if($this->account_mod[$this->account_continue_num] != '0') {
+            //根据续贷的次数num和订单order_id找出符合条件的续贷订单
+            $continue_res = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+            $periods = $continue_res[$this->continue_field_continue_periods];
+        }else{
+            //订单order表的期数
+            $periods = $this->order_mod[$this->status_field_order_periods];
+        }
+        //判断你是否是最后一期
+        if ( $periods == $this->account_mod[$this->account_current_nper] +1) {
+                $account_res = $this->lastNper();                            //最后一期，更新详情表记录
+        } else {
+            $interest = $this->surplusTotal($res,$data);                    //计算未结清利息
+            $detail_res[1] = $this->detailInterest();                        //不是最后一期，向流水表生成一条利息费用记录
+            $account_res = $this->repayment($interest);                      //不是第一期和最后一期，更新详情表记录
+        }
+        $detail_res[0] = isset($detail_res[0]) ? $detail_res[0] : true;
+        $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
+        if ($detail_res[0] === true && $detail_res[1] === true && $account_res === true) {
+            DB::commit();
+            return '还款成功';
+        }
+        DB::rollback();
+        return '还款失败';
+    }
 
 
     /**
@@ -153,13 +118,22 @@ trait RepaymentDetail
         if ($this->order_mod[$this->order_field_order_type] !== '先息后本') {
             $detail_res[1] = $this->detailPrincipal();
         }
-        //判断是不是最后一期
-        if ($this->order_mod[$this->order_field_order_periods] == $this->account_mod[$this->account_current_nper]) {
-            $account_res = $this->lastNper($this->account_mod);
+        //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
+        if($this->account_mod[$this->account_continue_num] != '0') {
+            //根据续贷的次数num和订单order_id找出符合条件的续贷订单
+            $continue_res = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+            $periods = $continue_res[$this->continue_field_continue_periods];
+        }else{
+            //订单order表的期数
+            $periods = $this->order_mod[$this->status_field_order_periods];
+        }
+        //判断你是否是最后一期
+        if ( $periods == $this->account_mod[$this->account_current_nper] +1) {
+            $account_res = $this->lastNper();                                   //最后一期，更新详情表记录
         } else {
-            $interest = $this->surplusTotal($res,$data);
-            $detail_res[2] = $this->detailInterest();
-            $account_res = $this->repayment($interest);
+            $interest = $this->surplusTotal($res,$data);                        //计算未结清利息
+            $detail_res[2] = $this->detailInterest();                            //不是最后一期，向流水表生成一条利息费用记录
+            $account_res = $this->repayment($interest);                          //不是第一期和最后一期，更新详情表记录
         }
         $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
         $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
@@ -189,17 +163,17 @@ trait RepaymentDetail
     public function forceSettle()
     {
         $data = $this->input;
-        $res = $this->checkout($data);
         DB::beginTransaction();
-        $detail_res[0] = $this->detailPrincipal();
-        $detail_res[1] = $this->detailInterest();
-        if($data[$this->input_renege] > 0) {
+        $detail_res[0] = $this->detailPrincipal();               //向流水表生成一条还款本金费用记录
+        $detail_res[1] = $this->detailInterest();                //向流水表生成一条利息费用记录
+        //判断是否存在逾期,存在则向流水表生成一条续期费用记录
+        if (isset($data[$this->input_overdue]) && $data[$this->input_overdue] > 0) {
             $detail_res[2] = $this->detailOverdue();
         }
         $detail_res[3] = $this->detailRenege();
         $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
-        $account_res = $this->lastNper($this->account_mod);
-        if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $account_res === true) {
+        $account_res = $this->lastNper();
+        if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $detail_res[4] === true && $account_res === true) {
             DB::commit();
             return '还款成功';
         }
@@ -215,25 +189,29 @@ trait RepaymentDetail
     public function settleAgain()
     {
         $data = $this->input;
-        $res = $this->checkout();
-        if ($this->account_mod->first()) {
-            if ($data[$this->input_overdue] > 0) {
-                $account_res[0] = $this->detailOverdue();
-            }
-            $account_res[1] = $this->detailPrincipal();
-            $account_res[0] = isset($account_res[0]) ? $account_res[0] : true;
-            if ($this->order_modult->$this->status_field_order_periods == $data[$this->input_current_nper]) {
-                $datail_res = $this->lastNper($res, $this->account_mod->first());
-            }else{
-                $interest = $this->amount($res,$this->order_mod,$data);
-                $account_res[1] = $this->interest();
-                $datail_res = $this->repayment($this->account_mod->first(),$interest);
-                if ($account_res[0] === true && $account_res[0] === true && $datail_res === true) {
-                    DB::commit();
-                    return '已结清，重新生成订单';
-                }
-            }
+        //判断是否存在逾期,存在则向流水表生成一条逾期费用记录
+        if (isset($data[$this->input_overdue]) && $data[$this->input_overdue] > 0) {
+            $detail_res[0] = $this->detailOverdue();
         }
+        //判断是否存在还款本金费用,存在则向流水表生成一条还款本金费用记录
+        if (isset($data[$this->input_principal]) && $data[$this->input_principal] > 0) {
+            $detail_res[1] = $this->detailPrincipal();
+        }
+        //判断是否存在利息费用,存在则向流水表生成一条利息费用记录
+        if (isset($data[$this->input_interest]) && $data[$this->input_interest] > 0) {
+            $detail_res[2] = $this->detailInterest();
+        }
+        //判断是否存在违约,存在则向流水表生成一条违约费用记录
+        if (isset($data[$this->input_renege]) && $data[$this->input_renege] > 0) {
+            $detail_res[3] = $this->detailRenege();
+        }
+        $account_res = $this->lastNper();
+        if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $detail_res[4] === true && $account_res === true) {
+            DB::commit();
+            return '还款成功';
+        }
+        DB::rollback();
+        return '还款失败';
     }
 
     /**
@@ -247,38 +225,64 @@ trait RepaymentDetail
         if($this->order_modult->$this->status_field_order_type == '先息后本'){
             $count = $this->account_mod[$this->detail_continue_num];
             if($count < 3){
-                if ($this->order_mod[$this->status_field_order_periods] == $data[$this->input_current_nper]) {
+                //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
+                if($this->account_mod[$this->account_continue_num] != '0') {
+                    //根据续贷的次数num和订单order_id找出符合条件的续贷订单
+                    $continue_res = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+                    $periods = $continue_res[$this->continue_field_continue_periods];
+                }else{
+                    //订单order表的期数
+                    $periods = $this->order_mod[$this->status_field_order_periods];
+                }
+                //判断你是否是最后一期
+                if ( $periods == $this->account_mod[$this->account_current_nper] +1) {
                     DB::beginTransaction();
-                    if ($data[$this->input_overdue] > 0) {
+                    //判断是否存在逾期费用
+                    if (isset($data[$this->input_overdue]) && $data[$this->input_overdue] > 0) {
                         $detail_res[0] = $this->detailOverdue();
                     }
-                    if($data[$this->input_principal] > 0){
+                    //判断是否存在本金费用
+                    if (isset($data[$this->input_principal]) && $data[$this->input_principal] > 0) {
                         $detail_res[1] = $this->detailPrincipal();
                     }
+                    //利息费用
+                    $detail_res[2] = $this->detailInterest();
+                    //计算本期未结清的利息--当期应还的利息减实际还息
+                    $interest = $this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] /100 - $data[$this->input_interest];
                     //更新订单表数据
-                    $this->account_mod[$this->detail_order_id] = $data[$this->input_order_id];                    //订单id
-                    $this->account_mod[$this->account_residual_principal] = $this->account_mod[$this->account_residual_principal] - $data[$this->input_amount];    //剩余总本金
-                    $this->account_mod[$this->account_residual_interest] = $this->account_mod[$this->account_residual_interest] - $data[$this->input_interest];    //剩余总利息
-                    $this->account_mod[$this->account_residual_contract] = $this->account_mod[$this->account_residual_contract] - $data[$this->input_renege]; //剩余违约金
-                    $this->account_mod[$this->account_residual_overdue] = $this->account_mod[$this->account_residual_overdue] - $data[$this->input_overdue]; //剩余逾期费
-                    $this->account_mod[$this->account_status] = '1';                    //当期还款状态
-                    $this->account_mod[$this->account_current_nper] = '0';             //当前期数
-                    $this->account_mod[$this->account_next_time] = $this->date->getNextAddMonth($this->account_mod[$this->account_next_time],1);  //下期还款时间
-                    $this->account_mod[$this->account_continue_num] = $this->account_mod[$this->continue_num] + 1;        //续贷次数
+                    $this->account_mod[$this->detail_order_id] = $data[$this->input_order_id];                                                                            //订单id
+                    //$this->account_mod[$this->account_residual_principal] = $this->account_mod[$this->account_residual_principal] + $data[$this->input_amount];              //剩余总本金
+                    $this->account_mod[$this->account_residual_interest] = $this->account_mod[$this->account_residual_interest] + $interest;    //剩余总利息
+                    $this->account_mod[$this->account_residual_contract] = $this->account_mod[$this->account_residual_contract];                                     //剩余违约金
+                    $this->account_mod[$this->account_residual_overdue] = $this->account_mod[$this->account_residual_overdue] + $data[$this->input_overdue];        //剩余逾期费
+                    $this->account_mod[$this->account_status] = '1';                                                                                                        //当期还款状态
+                    $this->account_mod[$this->account_current_nper] = '0';                                                                                                 //当前期数
+                    $this->account_mod[$this->account_next_time] = $this->date->getNextAddMonth($this->account_mod[$this->account_next_time],1);                       //下期还款时间
+                    $this->account_mod[$this->account_continue_num] = $this->account_mod[$this->continue_num] + 1;                                                       //续贷次数
                     $this->account_mod[$this->account_continue_periods_num] = $this->account_mod[$this->continue_periods_num] + $data[$this->input_continueNper];   //续贷期数总和
-                    $detail_res = $this->account_mod->save();
+                    $account_res = $this->account_mod->save();
+                    //向续贷表添加一条记录
+                    $this->continueModel[$this->continue_field_order_id] = $this->dara[$this->input_order_id];                                                //订单id
+                    $this->continueModel[$this->continue_field_num]       = $this->account_mod[$this->continue_num] + 1;                                      //续贷次数
+                    $this->continueModel[$this->continue_field_continue_amount] = $this->order_mod[$this->order_field_order_amount] - $data[$this->input_amount];   //续贷的金额
+                    $this->continueModel[$this->continue_field_continue_interest] = $this->order_mod[$this->order_field_order_interest];                   //续贷利息
+                    $this->continueModel[$this->continue_field_continue_interest] = $this->data[$this->input_continueNper];                                  //续贷期数
+                    $this->continueModel[$this->continue_field_order_id] = $this->account_mod[$this->account_next_time];                                     //续贷时间
+                    $this->continueModel[$this->continue_field_create_user] = '';                                                                                //操作人id
+                    $this->continueModel[$this->continue_field_create_date] = time();                                                                             //操作时间
+                    $continue_res = $this->continueModel->save();
                     $detail_res[0]= isset($detail_res[0]) ? $detail_res[0] :true;
                     $detail_res[1]= isset($detail_res[1]) ? $detail_res[1] :true;
-                        if ($detail_res[0] === true && $detail_res[1] === true && $detail_res === true) {
-                            DB::commit();
-                            return '续贷成功';
-                        }
-                        DB::rollback();
-                        return '续贷失败';
+                    if ($detail_res[0] === true && $detail_res[1] === true && $account_res === true && $continue_res === true) {
+                        DB::commit();
+                        return '续贷成功';
                     }
-                    return '续贷次数不能超过三次';
+                    DB::rollback();
+                    return '续贷失败';
+                }
+                return '不是最后一期，不能续贷';
             }
-            return '不是最后一期，不能续贷';
+            return '续贷次数不能超过三次';
         }
         return '不是先息后本，不能续贷';
     }

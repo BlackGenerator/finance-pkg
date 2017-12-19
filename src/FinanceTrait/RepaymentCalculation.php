@@ -26,7 +26,20 @@ trait RepaymentCalculation
         if($this->order_mod[$this->order_field_order_type] == '等本等息'){
             $arr = $financing->getEqualPrincipal($this->order_mod[$this->order_field_order_amount],$this->order_mod[$this->order_field_order_interest],$this->order_mod[$this->order_field_order_periods],$this->order_mod[$this->order_field_order_date]);
         }elseif($this->order_mod[$this->order_field_order_type] == '先息后本'){
-            $arr = $financing->getBeforeInterest($this->order_mod[$this->order_field_order_amount],$this->order_mod[$this->order_field_order_interest],$this->order_mod[$this->order_field_order_periods],$this->order_mod[$this->order_field_order_date]);
+            $amount = $this->order_mod[$this->order_field_order_amount];                  //订单金额
+            $interest = $this->order_mod[$this->order_field_order_interest];              //订单利息
+            $periods = $this->order_mod[$this->order_field_order_periods];                 //订单期数
+            $date = $this->order_mod[$this->order_field_order_date];                       //订单时间
+            //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
+            if($this->account_mod[$this->account_continue_num] != '0'){
+                //根据续贷的次数num和订单order_id找出符合条件的续贷订单
+                $continue_res = $this->continueModel->where("$this->continue_field_order_id",$data[$this->input_order_id])->where("$this->continue_field_num",$this->account_mod[$this->account_continue_num])->first();
+                $amount = $continue_res[$this->continue_field_continue_amount];             //续贷金额
+                $interest = $continue_res[$this->continue_field_continue_interest];         //续贷利息
+                $periods = $continue_res[$this->continue_field_continue_periods];            //续贷期数
+                $date =  $continue_res[$this->continue_field_continue_date];                 //续贷时间
+            }
+            $arr = $financing->getBeforeInterest($amount,$interest,$periods,$date);
         }elseif($this->order_mod[$this->order_field_order_type] == '等额本息') {             //等额本息根据用户所还的本金计算用户剩余应还的金额
             $amount = $this->order_mod[$this->order_field_order_amount];
             $info = array(
@@ -44,8 +57,15 @@ trait RepaymentCalculation
         return $arr;
     }
 
-    //等额本息金额计算
-    public function averageCapitalPlusInterest($amount,$nper,$interest,$info)
+    /**
+     * @param int $amount
+     * @param int $nper
+     * @param int $interest
+     * @param array $info
+     * @return mixed
+     * 等额本息金额计算
+     */
+    public function averageCapitalPlusInterest(int $amount,int $nper,int $interest,array $info)
     {
         $arr['interest'] = 0;
         $money = 0;
