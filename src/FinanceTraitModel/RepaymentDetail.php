@@ -249,7 +249,7 @@ trait RepaymentDetail
                     //计算本期未结清的利息--当期应还的利息减实际还息
                     $interest = sprintf('%.2f',$this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] / 100) - $data[$this->input_interest];
                     //更新订单表数据
-                    $this->account_mod[$this->detail_order_id] = $data[$this->input_order_id];                                                                            //订单id
+                    $this->account_mod[$this->account_order_id] = $data[$this->input_order_id];                                                                            //订单id
                     //$this->account_mod[$this->account_residual_principal] = $this->account_mod[$this->account_residual_principal] + $data[$this->input_amount];              //剩余总本金
                     $this->account_mod[$this->account_residual_interest] = $this->account_mod[$this->account_residual_interest] + $interest;    //剩余总利息
                     $this->account_mod[$this->account_residual_contract] = $this->account_mod[$this->account_residual_contract];                                     //剩余违约金
