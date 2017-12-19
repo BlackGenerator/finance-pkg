@@ -73,6 +73,13 @@ trait RepaymentDetail
         if($data[$this->input_rest] > 0){
             $detail_res[7] = $this->detailRest();
         }
+        $detail_res[0] = isset($detail_res[0]) ? $detail_res[0] : true;
+        $detail_res[1] = isset($detail_res[1]) ? $detail_res[0] : true;
+        $detail_res[2] = isset($detail_res[2]) ? $detail_res[0] : true;
+        $detail_res[3] = isset($detail_res[3]) ? $detail_res[0] : true;
+        $detail_res[4] = isset($detail_res[4]) ? $detail_res[0] : true;
+        $detail_res[5] = isset($detail_res[5]) ? $detail_res[0] : true;
+        $detail_res[6] = isset($detail_res[6]) ? $detail_res[0] : true;
         if($detail_res[1] === true && $detail_res[2] === true &&$detail_res[3] === true && $detail_res[4] === true && $detail_res[5] === true && $detail_res[6]
             === true && $detail_res[7] === true && $daccount_res === true){
             DB::commit();
@@ -227,7 +234,10 @@ trait RepaymentDetail
         if (isset($data[$this->input_renege]) && $data[$this->input_renege] > 0) {
             $detail_res[3] = $this->detailRenege();
         }
-        if($detail_res[0])
+        $detail_res[0] = isset($detail_res[0]) ? $detail_res[0] : true;
+        $detail_res[1] = isset($detail_res[1]) ? $detail_res[0] : true;
+        $detail_res[2] = isset($detail_res[2]) ? $detail_res[0] : true;
+        $detail_res[3] = isset($detail_res[3]) ? $detail_res[0] : true;
         $account_res = $this->lastNper();
         if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $account_res === true) {
             DB::commit();
