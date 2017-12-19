@@ -90,11 +90,11 @@ trait RepaymentCalculation
 
     /**
      * @param $res
-     * @param $data
+     * @param array $data
      * @return mixed
      * 当期未还清利息、本金计算
      */
-    public function surplusTotal($res ,$data)
+    public function surplusTotal($res ,array $data)
     {
         if(is_array($res)){
             //等本等息、先息后本
@@ -103,12 +103,13 @@ trait RepaymentCalculation
         }else{
             //等额本息计算
             $info = array(
-                $this->order_mod[$this->principal_one],
-                $this->order_mod[$this->principal_two],
-                $this->order_mod[$this->principal_three],
-                $this->order_mod[$this->principal_four],
-                $this->order_mod[$this->principal_five],
-                $this->order_mod[$this->principal_six],
+                $this->order_mod[$this->order_field_principal_one],
+                $this->order_mod[$this->order_field_principal_one],
+                $this->order_mod[$this->order_field_principal_two],
+                $this->order_mod[$this->order_field_principal_three],
+                $this->order_mod[$this->order_field_principal_four],
+                $this->order_mod[$this->order_field_principal_five],
+                $this->order_mod[$this->order_field_principal_six],
             );
             $result = $this->averageCapitalPlusInterest($this->order_mod[$this->order_field_order_amount],$this->account_mod[$this->account_current_nper] + 1,$this->order_mod[$this->order_field_order_interest],$info);     //剩余总利息
             $arr['interest'] = $result['interest'] - $data[$this->input_interest];
