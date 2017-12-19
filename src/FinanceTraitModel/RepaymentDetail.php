@@ -30,7 +30,7 @@ trait RepaymentDetail
             //等额本息计算
             //未结清利息 == 应还利息 - 实还利息
             $result = $this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] /100;     //应还利息
-            $interest = $result - $data[$this->input_interest];                                                                                 //未结清利息
+            $interest = sprintf('%.2f', $result) - $data[$this->input_interest];                                                       //未结清利息
         }
         //向详情表生成一条记录
         $this->accountModel[$this->account_order_id] = $data[$this->input_order_id];                       //订单id
@@ -248,7 +248,7 @@ trait RepaymentDetail
                     //利息费用
                     $detail_res[2] = $this->detailInterest();
                     //计算本期未结清的利息--当期应还的利息减实际还息
-                    $interest = $this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] /100 - $data[$this->input_interest];
+                    $interest = sprintf('%.2f',$this->order_mod[$this->order_field_order_amount] * $this->order_mod[$this->order_field_order_interest] / 100) - $data[$this->input_interest];
                     //更新订单表数据
                     $this->account_mod[$this->detail_order_id] = $data[$this->input_order_id];                                                                            //订单id
                     //$this->account_mod[$this->account_residual_principal] = $this->account_mod[$this->account_residual_principal] + $data[$this->input_amount];              //剩余总本金
