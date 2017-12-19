@@ -258,8 +258,8 @@ trait RepaymentDetail
                     $this->account_mod[$this->account_status] = '1';                                                                                                        //当期还款状态
                     $this->account_mod[$this->account_current_nper] = '0';                                                                                                 //当前期数
                     $this->account_mod[$this->account_next_time] = $this->date->getNextAddMonth($this->account_mod[$this->account_next_time],1);                       //下期还款时间
-                    $this->account_mod[$this->account_continue_num] = $this->account_mod[$this->continue_num] + 1;                                                       //续贷次数
-                    $this->account_mod[$this->account_continue_periods_num] = $this->account_mod[$this->continue_periods_num] + $data[$this->input_continueNper];   //续贷期数总和
+                    $this->account_mod[$this->account_continue_num] = $this->account_mod[$this->account_continue_num] + 1;                                                       //续贷次数
+                    $this->account_mod[$this->account_continue_periods_num] = $this->account_mod[$this->account_continue_periods_num] + $data[$this->input_continueNper];   //续贷期数总和
                     $account_res = $this->account_mod->save();
                     //向续贷表添加一条记录
                     $this->continueModel[$this->continue_field_order_id] = $this->dara[$this->input_order_id];                                                //订单id
