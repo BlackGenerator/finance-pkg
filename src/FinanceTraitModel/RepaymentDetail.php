@@ -263,7 +263,7 @@ trait RepaymentDetail
                     $account_res = $this->account_mod->save();
                     //向续贷表添加一条记录
                     $this->continueModel[$this->continue_field_order_id] = $data[$this->input_order_id];                                                //订单id
-                    $this->continueModel[$this->continue_field_continue_amount] = $this->order_mod[$this->order_field_order_amount] - (isset($data[$this->principal]) ? $data[$this->principal]: 0);   //续贷的金额
+                    $this->continueModel[$this->continue_field_continue_amount] = $this->order_mod[$this->order_field_order_amount] - (isset($data[$this->input_principal]) ? $data[$this->input_Kprincipal]: 0);   //续贷的金额
                     $this->continueModel[$this->continue_field_continue_interest] = $this->order_mod[$this->order_field_order_interest];                   //续贷利息
                     $this->continueModel[$this->continue_field_continue_interest] = $data[$this->input_continueNper];                                         //续贷期数
                     $this->continueModel[$this->continue_field_order_id] = $this->account_mod[$this->account_next_time];                                     //续贷时间
