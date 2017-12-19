@@ -34,7 +34,7 @@ interface Repayment
      * @return mixed
      * 获取操作人信息
      */
-    public function getExecPeopleInfo();
+//    public function getExecPeopleInfo();
 
     /**
      * @param Request $request
