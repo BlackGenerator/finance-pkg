@@ -33,7 +33,8 @@ trait RepaymentCalculation
             //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
             if($this->account_mod && $this->account_mod[$this->account_continue_num] != '0'){
                 //根据续贷的次数num和订单order_id找出符合条件的续贷订单
-                $continue_res = $this->continueModel->where("$this->continue_field_order_id",$data[$this->input_order_id])->where("$this->continue_field_num",$this->account_mod[$this->account_continue_num])->first();
+                $continue_id = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+                $continue_res = $this->continueModel->findOrFail($continue_id);
                 $amount = $continue_res[$this->continue_field_continue_amount];             //续贷金额
                 $interest = $continue_res[$this->continue_field_continue_interest];         //续贷利息
                 $periods = $continue_res[$this->continue_field_continue_periods];            //续贷期数
