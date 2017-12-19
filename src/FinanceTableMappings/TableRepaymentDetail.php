@@ -11,7 +11,8 @@ use App\Models\RepaymentDetail;
 trait TableRepaymentDetail
 {
     protected $detail_id                 = 'id';         //方案id
-    protected $detail_type               = 'type';      //类型
+    protected $detail_type               = 'type';      //还款类型
+    protected $detail_current_periods    = 'current_periods';  //当前期数
     protected $detail_money              = 'money';     //金额
     protected $detail_comment            = 'comment';    //说明
     protected $detail_reason             = 'money_reason';     //备注
