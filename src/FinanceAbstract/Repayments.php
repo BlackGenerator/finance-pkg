@@ -11,6 +11,7 @@ use Finance\FinanceInterface\Repayment;
 use Finance\FinanceTableMappings\TableOrder;
 use Finance\FinanceTableMappings\TableRepaymentAccount;
 use Finance\FinanceTableMappings\TableRepaymentContinue;
+use Finance\FinanceTableMappings\TableRepaymentContinueOrder;
 use Finance\FinanceTableMappings\TableRepaymentDetail;
 use Finance\FinanceTrait\RepaymentCalculation;
 use Finance\FinanceTrait\RepaymentCheck;
@@ -30,12 +31,12 @@ abstract class Repayments implements Repayment
     use TableRepaymentAccount;
     use TableOrder;
     use TableRepaymentDetail;
-    use TableRepaymentContinue;
+    use TableRepaymentContinueOrder;
 
     public $orderModel;          //订单
     public $detailModel;        //流水
     public $accountModel;       //详情
-    public $continueModel;      //续贷
+    public $continueOrderModel;      //续贷
     public $order_mod;           //保存order模型
     public $account_mod;         //保存account模型
 
