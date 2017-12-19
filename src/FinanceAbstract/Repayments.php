@@ -10,6 +10,7 @@ namespace Finance\FinanceAbstract;
 use Finance\FinanceInterface\Repayment;
 use Finance\FinanceTableMappings\TableOrder;
 use Finance\FinanceTableMappings\TableRepaymentAccount;
+use Finance\FinanceTableMappings\TableRepaymentContinue;
 use Finance\FinanceTableMappings\TableRepaymentDetail;
 use Finance\FinanceTrait\RepaymentCalculation;
 use Finance\FinanceTrait\RepaymentCheck;
@@ -29,12 +30,14 @@ abstract class Repayments implements Repayment
     use TableRepaymentAccount;
     use TableOrder;
     use TableRepaymentDetail;
+    use TableRepaymentContinue;
 
-    public $orderModel;
-    public $detailModel;
-    public $accountModel;
-    public $order_mod;                                         //保存order模型
-    public $account_mod;                                       //保存account模型
+    public $orderModel;          //订单
+    public $detailModel;        //流水
+    public $accountModel;       //详情
+    public $continueModel;      //续贷
+    public $order_mod;           //保存order模型
+    public $account_mod;         //保存account模型
 
     protected $input = [];                                      //上传数据
     protected $input_order_id          = 'order_id';         //订单id
@@ -43,20 +46,17 @@ abstract class Repayments implements Repayment
     protected $input_principal         = 'principal';        //本金
     protected $input_interest           = 'interest';         //利息
     protected $input_overdue            = 'overdue';           //逾期费
-    protected $input_overdueDay        = 'overdueDay';       //逾期天数
     protected $input_renege             = 'renege';            //违约费
     protected $input_rest               = 'rest';               //其他
     protected $input_date               = 'date';               //日期
     protected $input_comment            = 'comment';           //说明
     protected $input_reason             = 'reason';             //备注
-    protected $input_current_nper      = 'current_nper';      //当前期数
     protected $input_commissionFee     = 'commissionFee';     //手续费
     protected $input_scareFee           = 'scareFee';          //下户费
     protected $input_ETCDeposit         = 'ETCDeposit';        //ETC押金
     protected $input_violationDeposit  = 'violationDeposit'; //违章押金
     protected $input_parkingFee         = 'parkingFee';        //停车费
     protected $input_continueNper       = 'continueNper';     //续贷期数
-    protected $input_continueDate       = 'continueDate';     //续贷时间
     protected $date;                                              //保存时间计算类
 
     /*

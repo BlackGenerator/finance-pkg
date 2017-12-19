@@ -8,7 +8,7 @@
  */
 namespace Finance\FinanceTableMappings;
 
-trait TableContinue
+trait TableRepaymentContinue
 {
     protected $continue_field_id                  = 'id';              //续贷id
     protected $continue_field_order_id            = 'order_id';       //贷款订单id
