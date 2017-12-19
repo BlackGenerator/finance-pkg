@@ -82,7 +82,7 @@ trait RepaymentDetail
             $periods = $continue_res[$this->continue_field_continue_periods];
         }else{
             //订单order表的期数
-            $periods = $this->order_mod[$this->status_field_order_periods];
+            $periods = $this->order_mod[$this->order_field_order_periods];
         }
         //判断你是否是最后一期
         if ( $periods == $this->account_mod[$this->account_current_nper] +1) {
@@ -124,7 +124,7 @@ trait RepaymentDetail
             $periods = $continue_res[$this->continue_field_continue_periods];
         }else{
             //订单order表的期数
-            $periods = $this->order_mod[$this->status_field_order_periods];
+            $periods = $this->order_mod[$this->order_field_order_periods];
         }
         //判断你是否是最后一期
         if ( $periods == $this->account_mod[$this->account_current_nper] +1) {
@@ -231,7 +231,7 @@ trait RepaymentDetail
                     $periods = $continue_res[$this->continue_field_continue_periods];
                 }else{
                     //订单order表的期数
-                    $periods = $this->order_mod[$this->status_field_order_periods];
+                    $periods = $this->order_mod[$this->order_field_order_periods];
                 }
                 //判断你是否是最后一期
                 if ( $periods == $this->account_mod[$this->account_current_nper] +1) {
