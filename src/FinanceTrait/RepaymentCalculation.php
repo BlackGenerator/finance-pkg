@@ -58,14 +58,14 @@ trait RepaymentCalculation
     }
 
     /**
-     * @param int $amount
-     * @param int $nper
-     * @param int $interest
+     * @param  $amount
+     * @param  $nper
+     * @param  $interest
      * @param array $info
      * @return mixed
      * 等额本息金额计算
      */
-    public function averageCapitalPlusInterest(int $amount,int $nper,int $interest,array $info)
+    public function averageCapitalPlusInterest($amount,$nper,$interest,array $info)
     {
         $arr['interest'] = 0;
         $money = 0;
