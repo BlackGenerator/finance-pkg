@@ -89,12 +89,12 @@ trait RepaymentCalculation
     }
 
     /**
-     * @param array $res
-     * @param array $data
+     * @param $res
+     * @param $data
      * @return mixed
      * 当期未还清利息、本金计算
      */
-    public function surplusTotal(array $res ,array $data)
+    public function surplusTotal($res ,$data)
     {
         if(is_array($res)){
             //等本等息、先息后本
