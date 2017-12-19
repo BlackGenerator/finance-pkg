@@ -253,7 +253,8 @@ trait RepaymentDetail
                     //$this->account_mod[$this->account_residual_principal] = $this->account_mod[$this->account_residual_principal] + $data[$this->input_amount];              //剩余总本金
                     $this->account_mod[$this->account_residual_interest] = $this->account_mod[$this->account_residual_interest] + $interest;    //剩余总利息
                     $this->account_mod[$this->account_residual_contract] = $this->account_mod[$this->account_residual_contract];                                     //剩余违约金
-                    $this->account_mod[$this->account_residual_overdue] = $this->account_mod[$this->account_residual_overdue] + $data[$this->input_overdue];        //剩余逾期费
+                    $this->account_mod[$this->account_residual_overdue] = $this->account_mod[$this->account_residual_overdue]
+                                                                                + isset($data[$this->input_overdue]) ? $data[$this->input_overdue] : 0;                    //剩余逾期费
                     $this->account_mod[$this->account_status] = '1';                                                                                                        //当期还款状态
                     $this->account_mod[$this->account_current_nper] = '0';                                                                                                 //当前期数
                     $this->account_mod[$this->account_next_time] = $this->date->getNextAddMonth($this->account_mod[$this->account_next_time],1);                       //下期还款时间
