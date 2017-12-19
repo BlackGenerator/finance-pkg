@@ -80,6 +80,7 @@ trait RepaymentDetail
         $detail_res[4] = isset($detail_res[4]) ? $detail_res[4] : true;
         $detail_res[5] = isset($detail_res[5]) ? $detail_res[5] : true;
         $detail_res[6] = isset($detail_res[6]) ? $detail_res[6] : true;
+        $detail_res[7] = isset($detail_res[7]) ? $detail_res[7] : true;
         if($detail_res[1] === true && $detail_res[2] === true &&$detail_res[3] === true && $detail_res[4] === true && $detail_res[5] === true && $detail_res[6]
             === true && $detail_res[7] === true && $daccount_res === true){
             DB::commit();
