@@ -58,8 +58,8 @@ trait TableRepaymentAccount
         $this->account_mod[$this->account_order_id] = $data[$this->input_order_id];                       //订单id
         $this->account_mod[$this->account_residual_principal] = $this->account_mod[$this->account_residual_principal] + $arr['principal'];          //剩余总本金
         $this->account_mod[$this->account_residual_interest] =  $this->account_mod[$this->account_residual_interest] + $arr['interest'];         //剩余总利息
-        $this->account_mod[$this->account_residual_contract] = $this->account_mod[$this->account_residual_contract] + $data[$this->input_renege]; //剩余违约金
-        $this->account_mod[$this->account_residual_overdue] = $this->account_mod[$this->account_residual_overdue ] + $data[$this->input_overdue]; //剩余逾期费
+        $this->account_mod[$this->account_residual_contract] = $this->account_mod[$this->account_residual_contract] + (isset($data[$this->input_renege]) ? $data[$this->input_renege] : 0); //剩余违约金
+        $this->account_mod[$this->account_residual_overdue] = $this->account_mod[$this->account_residual_overdue ] + (isset($data[$this->input_overdue]) ? $data[$this->input_overdue] : 0); //剩余逾期费
         $this->account_mod[$this->account_status] = '1';                                                                                      //当期还款状态
         $this->account_mod[$this->account_current_nper] = $this->account_mod[$this->account_current_nper] + 1;                            //当前期数
         $this->account_mod[$this->account_next_time] = $this->date->getNextAddMonth($this->account_mod[$this->account_next_time],+1);     //下期还款时间
