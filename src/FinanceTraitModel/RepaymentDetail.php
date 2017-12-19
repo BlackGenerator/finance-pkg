@@ -45,13 +45,34 @@ trait RepaymentDetail
         DB::beginTransaction();
         $daccount_res = $this->accountModel->save();
         //向流水表添加各种费用记录
-        $detail_res[1] = $this->detailInterest();
-        $detail_res[2] = $this->detailCommissionFee();
-        $detail_res[3] = $this->detailScareFee();
-        $detail_res[4] = $this->detailETCDeposit();
-        $detail_res[5] = $this->detailViolationDeposit();
-        $detail_res[6] = $this->detailParkingFee();
-        $detail_res[7] = $this->detailRest();
+        //判断利息费用是否大于0，是就向流水表添加一条记录
+        if($data[$this->input_interest] > 0) {
+            $detail_res[1] = $this->detailInterest();
+        }
+        //判断手续费费用是否大于0，是就向流水表添加一条记录
+        if($data[$this->input_commissionFee] > 0) {
+            $detail_res[2] = $this->detailCommissionFee();
+        }
+        //判断下户费费用是否大于0，是就向流水表添加一条记录
+        if($data[$this->input_scareFee] > 0) {
+            $detail_res[3] = $this->detailScareFee();
+        }
+        //判断ETC押金费用是否大于0，是就向流水表添加一条记录
+        if($data[$this->input_ETCDeposit] > 0) {
+            $detail_res[4] = $this->detailETCDeposit();
+        }
+        //判断违章押金费用是否大于0，是就向流水表添加一条记录
+        if($data[$this->input_violationDeposit] > 0) {
+            $detail_res[5] = $this->detailViolationDeposit();
+        }
+        //判断停车费用是否大于0，是就向流水表添加一条记录
+        if($data[$this->input_parkingFee] > 0) {
+            $detail_res[6] = $this->detailParkingFee();
+        }
+        //判断其他费用是否大于0，是就向流水表添加一条记录
+        if($data[$this->input_rest] > 0){
+            $detail_res[7] = $this->detailRest();
+        }
         if($detail_res[1] === true && $detail_res[2] === true &&$detail_res[3] === true && $detail_res[4] === true && $detail_res[5] === true && $detail_res[6]
             === true && $detail_res[7] === true && $daccount_res === true){
             DB::commit();
@@ -78,7 +99,8 @@ trait RepaymentDetail
         //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
         if($this->account_mod[$this->account_continue_num] != '0') {
             //根据续贷的次数num和订单order_id找出符合条件的续贷订单
-            $continue_res = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+            $continue_id = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+            $continue_res = $this->continueModel->findOrFail($continue_id);
             $periods = $continue_res[$this->continue_field_continue_periods];
         }else{
             //订单order表的期数
@@ -120,7 +142,8 @@ trait RepaymentDetail
         //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
         if($this->account_mod[$this->account_continue_num] != '0') {
             //根据续贷的次数num和订单order_id找出符合条件的续贷订单
-            $continue_res = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+            $continue_id = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+            $continue_res = $this->continueModel->findOrFail($continue_id);
             $periods = $continue_res[$this->continue_field_continue_periods];
         }else{
             //订单order表的期数
@@ -204,6 +227,7 @@ trait RepaymentDetail
         if (isset($data[$this->input_renege]) && $data[$this->input_renege] > 0) {
             $detail_res[3] = $this->detailRenege();
         }
+        if($detail_res[0])
         $account_res = $this->lastNper();
         if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $account_res === true) {
             DB::commit();
@@ -227,7 +251,8 @@ trait RepaymentDetail
                 //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
                 if($this->account_mod[$this->account_continue_num] != '0') {
                     //根据续贷的次数num和订单order_id找出符合条件的续贷订单
-                    $continue_res = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+                    $continue_id = $this->continueModel->where("$this->continue_field_order_id", $data[$this->input_order_id])->max("$this->continue_field_id");
+                    $continue_res = $this->continueModel->findOrFail($continue_id);
                     $periods = $continue_res[$this->continue_field_continue_periods];
                 }else{
                     //订单order表的期数
