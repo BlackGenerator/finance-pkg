@@ -223,7 +223,7 @@ trait RepaymentDetail
     {
         $data = $this->input;
         if($this->order_mod[$this->order_field_order_type] == '先息后本'){
-            $count = $this->account_mod[$this->detail_continue_num];
+            $count = $this->account_mod[$this->account_continue_num];
             if($count < 3){
                 //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
                 if($this->account_mod[$this->account_continue_num] != '0') {
