@@ -262,18 +262,18 @@ trait RepaymentDetail
                     $this->account_mod[$this->account_continue_periods_num] = $this->account_mod[$this->account_continue_periods_num] + $data[$this->input_continueNper];   //续贷期数总和
                     $account_res = $this->account_mod->save();
                     //向续贷表添加一条记录
-                    $this->continueModel[$this->continue_field_order_id] = $this->dara[$this->input_order_id];                                                //订单id
+                    $this->continueModel[$this->continue_field_order_id] = $data[$this->input_order_id];                                                //订单id
                     $this->continueModel[$this->continue_field_num]       = $this->account_mod[$this->continue_num] + 1;                                      //续贷次数
                     $this->continueModel[$this->continue_field_continue_amount] = $this->order_mod[$this->order_field_order_amount] - $data[$this->input_amount];   //续贷的金额
                     $this->continueModel[$this->continue_field_continue_interest] = $this->order_mod[$this->order_field_order_interest];                   //续贷利息
-                    $this->continueModel[$this->continue_field_continue_interest] = $this->data[$this->input_continueNper];                                  //续贷期数
+                    $this->continueModel[$this->continue_field_continue_interest] = $data[$this->input_continueNper];                                         //续贷期数
                     $this->continueModel[$this->continue_field_order_id] = $this->account_mod[$this->account_next_time];                                     //续贷时间
                     $this->continueModel[$this->continue_field_create_user] = '';                                                                                //操作人id
                     $this->continueModel[$this->continue_field_create_date] = time();                                                                             //操作时间
                     $continue_res = $this->continueModel->save();
                     $detail_res[0]= isset($detail_res[0]) ? $detail_res[0] :true;
                     $detail_res[1]= isset($detail_res[1]) ? $detail_res[1] :true;
-                    if ($detail_res[0] === true && $detail_res[1] === true && $account_res === true && $continue_res === true) {
+                    if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $account_res === true && $continue_res === true) {
                         DB::commit();
                         return '续贷成功';
                     }
