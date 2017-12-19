@@ -20,7 +20,6 @@ trait RepaymentDetail
      */
     public function startCharging(){
         $data = $this->input;
-        $data[$this->input_current_nper] = 0;
         if($this->order_mod[$this->order_field_order_type] !== '等额本息'){
             //等本等息、先息后本
             //未结清利息 == 应还利息 - 实还利息
