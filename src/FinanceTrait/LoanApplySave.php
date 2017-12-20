@@ -18,22 +18,5 @@ trait LoanApplySave
             ->update([$this->status_field_apply_sts=>'1']);*/
         return true;
     }
-    /**
-     * @return mixed
-     * 新增一条贷款记录
-     */
-    public function insertOrder()
-    {
 
-        return true;
-    }
-    /**
-     * 获取贷款结果
-     * @param mixed
-     * @return mixed
-     */
-    public function getLoanResult()
-    {
-        return true;//return $this->input_data;
-    }
 }
