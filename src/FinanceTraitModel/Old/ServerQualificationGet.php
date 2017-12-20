@@ -7,7 +7,7 @@
  */
 namespace Finance\FinanceTraitModel;
 
-trait ServerQualificationGet
+trait SelectServerQualification
 {
     /**
      * 获取所有方案

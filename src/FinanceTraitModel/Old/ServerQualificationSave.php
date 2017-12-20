@@ -8,7 +8,7 @@
 
 namespace Finance\FinanceTraitModel;
 
-trait ServerQualificationSave
+trait SaveServerQualificationSave
 {
 
     /**
