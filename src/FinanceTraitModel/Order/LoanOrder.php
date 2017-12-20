@@ -11,13 +11,16 @@ namespace Finance\FinanceTraitModel\Order;
 
 trait LoanOrder
 {
+    public $loanAmount = [];
+    public $loanNper =[];
+    public $loanDate = [];
     /**
      * 获取贷款金额
      * @return mixed
      */
     public function getLoanAmount()
     {
-        // TODO: Implement getLoanAmount() method.
+        return $this->loanAmount;
     }
 
     /**
@@ -26,7 +29,7 @@ trait LoanOrder
      */
     public function getLoanNper()
     {
-        // TODO: Implement getLoanNper() method.
+        return $this->loanNper;
     }
 
     /**
@@ -35,7 +38,7 @@ trait LoanOrder
      */
     public function getLoanDate()
     {
-        // TODO: Implement getLoanDate() method.
+        return $this->loanDate;
     }
 
 }

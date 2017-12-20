@@ -11,13 +11,16 @@ namespace Finance\FinanceTraitModel;
 
 trait Order
 {
+    public $sponsor = [];
+    public $processor = [];
+    public $closureFlags = [];
     /**
      * 获取发起者
      * @return mixed
      */
     public function getSponsor()
     {
-        // TODO: Implement getSponsor() method.
+        return $this->sponsor;
     }
 
     /**
@@ -26,7 +29,7 @@ trait Order
      */
     public function getProcessor()
     {
-        // TODO: Implement getProcessor() method.
+        return $this->processor;
     }
 
     /**
@@ -35,7 +38,7 @@ trait Order
      */
     public function getClosureFlags()
     {
-        // TODO: Implement getClosureFlags() method.
+        return $this->closureFlags;
     }
 
 }
