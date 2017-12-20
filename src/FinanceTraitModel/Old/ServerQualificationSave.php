@@ -8,10 +8,11 @@
 
 namespace Finance\FinanceTraitModel;
 
-trait ServerQualificationSave
+trait SaveServerQualificationSave
 {
 
     /**
+     * 保存资质需求
      * 存在则更新，否则创建，参数为关联数组
      * @param array $input
      * @param int $key

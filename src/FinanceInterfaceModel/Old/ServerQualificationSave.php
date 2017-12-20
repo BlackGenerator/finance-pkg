@@ -10,6 +10,7 @@ namespace Finance\FinanceInterfaceModel;
 interface ServerQualificationSave
 {
     /**
+     * 保存资质需求
      * @param array $input
      * @param int $key
      * @return bool

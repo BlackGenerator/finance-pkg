@@ -1,5 +1,5 @@
 <?php
-/**
+/**贷款方资质要求
  * Created by PhpStorm.
  * User: Administrator
  * Date: 2017/11/23
@@ -7,11 +7,11 @@
  */
 namespace Finance\FinanceAbstract;
 use Finance\FinanceInterfaceModel\ServerQualificationDelete;
-use Finance\FinanceInterfaceModel\ServerQualification as ServerQualificationInterface;
+use Finance\FinanceInterfaceModel\ServerQualificationGet;
 use Finance\FinanceInterfaceModel\ServerQualificationSave;
-use Finance\FinanceTraitModel\ServerQualification as deleteQualificationTrait;
-use Finance\FinanceTraitModel\ServerQualificationGet as getQualificationTrait;
-use Finance\FinanceTraitModel\ServerQualificationSave as saveQualificationTrait;
+use Finance\FinanceTraitModel\SelectServerQualification;
+use Finance\FinanceTraitModel\SaveServerQualificationSave;
+use Finance\FinanceTraitModel\DelServerQualification;
 
 
 /**
@@ -20,11 +20,11 @@ use Finance\FinanceTraitModel\ServerQualificationSave as saveQualificationTrait;
  */
 abstract class ServerQualification implements
     ServerQualificationDelete,
-    ServerQualificationInterface,
+    ServerQualificationGet,
     ServerQualificationSave
 {
-    use deleteQualificationTrait;
-    use getQualificationTrait;
-    use saveQualificationTrait;
+    use SelectServerQualification;
+    use SaveServerQualificationSave;
+    use DelServerQualification;
     public $model;
 }
