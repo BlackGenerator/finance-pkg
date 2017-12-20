@@ -35,7 +35,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason]  = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
@@ -54,7 +54,7 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
@@ -73,7 +73,8 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
+        $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
 
@@ -91,7 +92,8 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
+        $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
 
@@ -109,7 +111,8 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
+        $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
 
@@ -127,7 +130,8 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
+        $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
 
@@ -145,7 +149,8 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
+        $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
 
@@ -163,7 +168,8 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
+        $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
 
@@ -181,7 +187,8 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
+        $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
 
@@ -199,7 +206,8 @@ trait TableRepaymentDetail
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
-        $detailModel[$this->detail_user_id] = '';
+        $detailModel[$this->detail_user_id] = $this->user_id;
+        $detailModel[$this->detail_create_date] = time();
         return $detailModel->save();
     }
 }
