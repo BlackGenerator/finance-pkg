@@ -12,7 +12,6 @@ use Finance\Util\Repayment;
 
 trait RepaymentCalculation
 {
-
     /**
      * @param array $data
      * @return bool
@@ -114,11 +113,24 @@ trait RepaymentCalculation
             );
             $result = $this->averageCapitalPlusInterest($this->order_mod[$this->order_field_order_amount],$this->account_mod[$this->account_current_nper] + 1,$this->order_mod[$this->order_field_order_interest],$info);     //剩余总利息
             $arr['interest'] = $result['interest'] - $data[$this->input_interest];
-
-//            $result = $this->averageCapitalPlusInterest($this->order_mod[$this->order_field_order_amount],$this->account_mod[$this->account_current_nper],$this->order_mod[$this->order_field_order_interest],$info); //剩余总本金
             $arr['principal'] = $result['principal'] - $data[$this->input_principal];
         }
         return $arr;
     }
 
+    //获取当前用户的贷款的期数
+    public function loanNper()
+    {
+        //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
+        if($this->account_mod[$this->account_continue_num] != '0') {
+            //根据续贷的次数num和订单order_id找出符合条件的续贷订单
+            $continue_id = $this->continueModel->where("$this->continue_field_order_id", $this->input[$this->input_order_id])->max("$this->continue_field_id");
+            $continue_res = $this->continueModel->findOrFail($continue_id);
+            $periods = $continue_res[$this->continue_field_continue_periods];
+        }else{
+            //订单order表的期数
+            $periods = $this->order_mod[$this->order_field_order_periods];
+        }
+        return $periods;
+    }
 }
