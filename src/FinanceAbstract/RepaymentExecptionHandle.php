@@ -38,7 +38,7 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
         $client_res = array();
         foreach($order_arr as $order_id){
             $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
-                                            ->innerJoin('clients','orders.'."$this->order_field_user_id",'clients.'."$this->client_id")
+                                            ->innerJoin('clients','orders.'."$this->order_field_user_id",'clients.'."$this->status_field_id")
                                             ->first();
         }
         return $client_res;
@@ -63,7 +63,7 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
         $client_res[] = array();
         foreach($order_arr as $order_id){
             $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
-                ->innerJoin('clients','orders.'."$this->order_field_user_id",'clients.'."$this->client_id")
+                ->innerJoin('clients','orders.'."$this->order_field_user_id",'clients.'."$this->status_field_id")
                 ->first();
         }
         return $client_res;
