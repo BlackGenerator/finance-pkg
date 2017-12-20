@@ -26,12 +26,11 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
         $result = $this->accountModel->where('is_settle','1')->get();
         $order_arr = array();
         foreach ($result as $res){
-            if(strtotime($res[$this->account_next_time]) - strtotime($firstDate) > time() && strtotime($res[$this->account_next_time]) - strtotime($lastDate) <= time()){
+            if(strtotime($res[$this->account_next_time]) - $firstDate * 86400 > time() && strtotime($res[$this->account_next_time]) - $lastDate * 86400 <= time()){
                 //发送短信
                 $order_arr[] = $res[$this->account_order_id];
             }
         }
-        return $order_arr;
         $client_res[] = array();
         foreach($order_arr as $order_id){
             $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
@@ -57,7 +56,6 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
             }
             // TODO: Implement seedSMSRemindOverdue() method.
         }
-        return $order_arr;
         $client_res[] = array();
         foreach($order_arr as $order_id){
             $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
