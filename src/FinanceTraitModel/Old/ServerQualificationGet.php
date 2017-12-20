@@ -10,7 +10,7 @@ namespace Finance\FinanceTraitModel;
 trait SelectServerQualification
 {
     /**
-     * 获取所有方案
+     * 获取服务方全部资质需求
      * @return mixed
      */
     public function getQualification()
@@ -24,7 +24,7 @@ trait SelectServerQualification
     }
 
     /**
-     * 查询方案
+     * 查询服务方资质需求
      * @param int $key
      * @return mixed
      */

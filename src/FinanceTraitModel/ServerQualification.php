@@ -11,7 +11,7 @@ trait DelServerQualification
 {
 
     /**
-     * 删除方案
+     * 删除服务方资质需求
      * @param int $key
      * @return bool
      */
