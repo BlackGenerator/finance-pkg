@@ -23,10 +23,13 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
      */
     public function seedSMSRemindDiff15($firstDate,$lastDate)
     {
-        $result = $this->accountModel->where('is_settle','1')->get();
+        $result = $this->accountModel->where('is_settle','1')
+            ->whereBetween("$this->account_next_time",[date('Y-m-d',strtotime($firstDate) + time()),date('Y-m-d',strtotime($lastDate) + time())])
+            ->get();
+        dd($result);
         $order_arr = array();
         foreach ($result as $res){
-            if(strtotime($res[$this->account_next_time]) - strtotime($firstDate) > time() && strtotime($res[$this->account_next_time]) - strtotime($lastDate) <= time()){
+            if(strtotime($res[$this->account_next_time]) - strtotime($firstDate) > time() && strtotime($res[$this->account_next_time]) - strtotime($lastDate) >= time()){
                 //发送短信
                 $order_arr[] = $res[$this->account_order_id];
             }
