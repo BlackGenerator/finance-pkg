@@ -31,7 +31,6 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
                 $order_arr[] = $res[$this->account_order_id];
             }
         }
-        return $order_arr;
         $client_res[] = array();
         foreach($order_arr as $order_id){
             $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
@@ -57,7 +56,6 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
             }
             // TODO: Implement seedSMSRemindOverdue() method.
         }
-        return $order_arr;
         $client_res[] = array();
         foreach($order_arr as $order_id){
             $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
