@@ -25,7 +25,7 @@ trait AgainPlan
      */
     public function getAgainFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->againFlags);
+        $this->plan = array_merge($this->plan, $this->againFlags);
         return $this;
     }
 
@@ -35,44 +35,7 @@ trait AgainPlan
      */
     public function getNotAgainFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->notAgainFlags);
+        $this->plan = array_merge($this->plan, $this->notAgainFlags);
         return $this;
     }
-
-//    /**
-//     * 获取可续贷方案
-//     * @return mixed
-//     */
-//    public function getAgainPlan()
-//    {
-//        return $this->index()->where($this->getAgainFlags());
-//    }
-//
-//    /**
-//     * 获取非续贷方案
-//     * @return mixed
-//     */
-//    public function getNotAgainPlan()
-//    {
-//        return $this->index()->where($this->getNotAgainFlags());
-//    }
-//
-//    /**
-//     * 续贷方案
-//     * @return mixed
-//     */
-//    public function AgainPlan()
-//    {
-//        // TODO: Implement AgainPlan() method.
-//    }
-//
-//    /**
-//     * 取消续贷方案
-//     * @return mixed
-//     */
-//    public function NotAgainPlan()
-//    {
-//        // TODO: Implement NotAgainPlan() method.
-//    }
-
 }

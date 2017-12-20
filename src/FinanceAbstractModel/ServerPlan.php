@@ -8,15 +8,16 @@
 
 namespace Finance\FinanceAbstractModel;
 
+use Finance\FinanceInterfaceModel\Plan;
 use Finance\FinanceInterfaceModel\Plan\ActivatePlan;
 use Finance\FinanceInterfaceModel\Plan\AgainPlan;
 use Finance\FinanceTraitModel\Plan\ActivatePlan as ActivateTrait;
 use Finance\FinanceTraitModel\Plan\AgainPlan as AgainTrait;
-use Finance\FinanceTraitModel\Plan;
+use Finance\FinanceTraitModel\Plan as PlanTrait;
 
-abstract class ServerPlan implements AgainPlan, ActivatePlan
+class ServerPlan implements Plan, AgainPlan, ActivatePlan
 {
-    use Plan;
+    use PlanTrait;
     use ActivateTrait;
     use AgainTrait;
 
@@ -34,7 +35,7 @@ abstract class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getActivateNotAgainFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->activateFlags, $this->notAgainFlags);
+        $this->plan = array_merge($this->plan, $this->activateFlags, $this->notAgainFlags);
         return $this;
     }
 
@@ -44,7 +45,7 @@ abstract class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getNotActivateNotAgainFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->notActivateFlags, $this->notAgainFlags);
+        $this->plan = array_merge($this->plan, $this->notActivateFlags, $this->notAgainFlags);
         return $this;
     }
 
@@ -54,7 +55,7 @@ abstract class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getActivateAgainFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->activateFlags, $this->againFlags);
+        $this->plan = array_merge($this->plan, $this->activateFlags, $this->againFlags);
         return $this;
     }
 
@@ -64,7 +65,7 @@ abstract class ServerPlan implements AgainPlan, ActivatePlan
      */
     public function getNotActivateAgainFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->notActivateFlags, $this->againFlags);
+        $this->plan = array_merge($this->plan, $this->notActivateFlags, $this->againFlags);
         return $this;
     }
 }

@@ -27,7 +27,7 @@ trait ActivatePlan
      */
     public function getActivateFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->activateFlags);
+        $this->plan = array_merge($this->plan, $this->activateFlags);
         return $this;
     }
 
@@ -38,7 +38,7 @@ trait ActivatePlan
      */
     public function getNotActivateFlags()
     {
-        $this->planFlags = array_merge($this->planFlags, $this->notActivateFlags);
+        $this->plan = array_merge($this->plan, $this->notActivateFlags);
         return $this;
     }
     /**
@@ -53,41 +53,4 @@ trait ActivatePlan
         }
         return $value;
     }
-
-//    /**
-//     * 获取已激活方案
-//     * @return mixed
-//     */
-//    public function getActivatedPlan()
-//    {
-//        return $this->index()->where($this->getActivatedFlags());
-//    }
-//
-//    /**
-//     * 获取未激活方案
-//     * @return mixed
-//     */
-//    public function getNotActivatedPlan()
-//    {
-//        return $this->index()->where($this->getNotActivatedFlags());
-//    }
-//
-//    /**
-//     * 激活方案
-//     * @return mixed
-//     */
-//    public function ActivatePlan()
-//    {
-//        // TODO: Implement ActivatePlan() method.
-//    }
-//
-//    /**
-//     * 取消激活方案
-//     * @return mixed
-//     */
-//    public function NotActivatePlan()
-//    {
-//        // TODO: Implement NotActivatePlan() method.
-//    }
-
 }

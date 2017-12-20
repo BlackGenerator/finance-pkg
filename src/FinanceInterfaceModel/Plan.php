@@ -10,14 +10,11 @@ namespace Finance\FinanceInterfaceModel;
 
 interface Plan
 {
-    /**
-     * @return mixed
-     */
-    public function getPlanModel();
 
     /**
+     * 获取方案
      * @return mixed
      */
-    public function getPlanFlags();
+    public function getPlan();
 
 }

@@ -23,29 +23,4 @@ interface ActivatePlan extends Plan
      * @return mixed
      */
     public function getNotActivateFlags();
-
-
-//    /**
-//     * 获取已激活方案
-//     * @return mixed
-//     */
-//    public function getActivatedPlan();
-//
-//    /**
-//     * 获取未激活方案
-//     * @return mixed
-//     */
-//    public function getNotActivatedPlan();
-//
-//    /**
-//     * 激活方案
-//     * @return mixed
-//     */
-//    public function ActivatePlan();
-//
-//    /**
-//     * 取消激活方案
-//     * @return mixed
-//     */
-//    public function NotActivatePlan();
 }
