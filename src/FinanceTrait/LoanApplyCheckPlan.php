@@ -18,8 +18,8 @@ trait LoanApplyCheckPlan
     {
         if ($this->equalPlan()) {
 
-            if ($this->insertOrder() && $this->pushLoanApply() ) {
-                return $this->getLoanResult();
+            if ($this->pushLoanApply()) {
+                return true;
             }
             return false;
         }
