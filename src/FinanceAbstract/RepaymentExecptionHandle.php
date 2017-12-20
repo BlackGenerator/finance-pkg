@@ -9,6 +9,7 @@ namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\RepaymentExecptionHandle as RepaymentExecptionHandleInterface;
 use Finance\FinanceTableMappings\TableClient;
+use Finance\FinanceTableMappings\TableOrder;
 use Finance\FinanceTableMappings\TableRepaymentAccount;
 
 class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
@@ -17,6 +18,7 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
     public $accountModel;
 
     use TableRepaymentAccount;
+    use TableOrder;
     use TableClient;
     /**
      * 给距离下次还款时间还有15天的客户发送短信通知下次还款时间
