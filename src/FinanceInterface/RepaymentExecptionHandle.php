@@ -15,7 +15,7 @@ interface RepaymentExecptionHandle
      * @param array $param
      * @return
      */
-    public function seedSMSRemindDiff15(array $param);
+    public function seedSMSRemindDiff15($firstDate,$lastDate);
 
     /**
      * 给当前已逾期客户发送短信通知

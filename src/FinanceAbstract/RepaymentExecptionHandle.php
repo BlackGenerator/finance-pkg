@@ -8,16 +8,37 @@
 namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\RepaymentExecptionHandle as RepaymentExecptionHandleInterface;
+use Finance\FinanceTableMappings\TableRepaymentAccount;
+
 class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
 {
+    public $orderModel;
+    public $accountModel;
 
+    use TableRepaymentAccount;
     /**
      * 给距离下次还款时间还有15天的客户发送短信通知下次还款时间
      * @param array $param
      * @return
      */
-    public function seedSMSRemindDiff15(array $param)
+    public function seedSMSRemindDiff15($firstDate,$lastDate)
     {
+        $result = $this->accountModel->where('is_settle','1')->get();
+        $order_arr = array();
+        foreach ($result as $res){
+            if(strtotime($res[$this->account_next_time]) - $firstDate < time() && strtotime($res[$this->account_next_time]) - $lastDate >= time()){
+                //发送短信
+                $order_arr[] = $res[$this->account_order_id];
+            }
+        }
+        return $order_arr;
+        $client_res[] = array();
+        foreach($order_arr as $order_id){
+            $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
+                                            ->innerJoin('clients','orders.'."$this->order_field_client_id",'clients.'."$this->client_id")
+                                            ->first();
+        }
+        return $client_res;
         // TODO: Implement seedSMSRemindDiff15() method.
     }
 
@@ -28,6 +49,21 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
      */
     public function seedSMSRemindOverdue(array $param)
     {
-        // TODO: Implement seedSMSRemindOverdue() method.
+        $result = $this->accountModel->where('is_settle', '1')->get();
+        $order_arr = array();
+        foreach ($result as $res) {
+            if (strtotime($res[$this->account_next_time]) > time()) {
+                $order_arr[] = $res[$this->account_order_id];
+            }
+            // TODO: Implement seedSMSRemindOverdue() method.
+        }
+        return $order_arr;
+        $client_res[] = array();
+        foreach($order_arr as $order_id){
+            $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
+                ->innerJoin('clients','orders.'."$this->order_field_client_id",'clients.'."$this->client_id")
+                ->first();
+        }
+        return $client_res;
     }
 }
