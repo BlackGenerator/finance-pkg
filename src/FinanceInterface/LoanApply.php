@@ -10,11 +10,6 @@ namespace Finance\FinanceInterface;
 
 interface LoanApply
 {
-    /**
-     * 获取客户信息
-     * @return mixed
-     */
-    public function getClientInfo();
 
     /**
      * 获取客户方贷款方案
@@ -32,10 +27,6 @@ interface LoanApply
      * 对比上传方案是否正确
      */
     public function equalPlan();
-    /**
-     * @return mixed
-     * 新增一条贷款记录
-     */
-    public function insertOrder();
+
 
 }
