@@ -43,7 +43,7 @@ trait RepaymentDetail
         $this->accountModel[$this->account_create_user]  = $this->user_id;                                  //操作人
         $this->accountModel[$this->account_create_date]   = time();                                          //操作时间
         DB::beginTransaction();
-        $daccount_res = $this->accountModel->save();
+        $account_res = $this->accountModel->save();
         //向流水表添加各种费用记录
         //判断利息费用是否大于0，是就向流水表添加一条记录
         if($data[$this->input_interest] > 0) {
@@ -82,7 +82,7 @@ trait RepaymentDetail
         $detail_res[6] = isset($detail_res[6]) ? $detail_res[6] : true;
         $detail_res[7] = isset($detail_res[7]) ? $detail_res[7] : true;
         if($detail_res[1] === true && $detail_res[2] === true &&$detail_res[3] === true && $detail_res[4] === true && $detail_res[5] === true && $detail_res[6]
-            === true && $detail_res[7] === true && $daccount_res === true){
+            === true && $detail_res[7] === true && $account_res === true){
             DB::commit();
             return '还款成功';
         }
