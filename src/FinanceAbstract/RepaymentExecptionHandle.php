@@ -8,6 +8,7 @@
 namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\RepaymentExecptionHandle as RepaymentExecptionHandleInterface;
+use Finance\FinanceTableMappings\TableClient;
 use Finance\FinanceTableMappings\TableRepaymentAccount;
 
 class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
@@ -16,6 +17,7 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
     public $accountModel;
 
     use TableRepaymentAccount;
+    use TableClient;
     /**
      * 给距离下次还款时间还有15天的客户发送短信通知下次还款时间
      * @param array $param
@@ -34,7 +36,7 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
         $client_res[] = array();
         foreach($order_arr as $order_id){
             $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
-                                            ->innerJoin('clients','orders.'."$this->order_field_client_id",'clients.'."$this->client_id")
+                                            ->innerJoin('clients','orders.'."$this->order_field_user_id",'clients.'."$this->client_id")
                                             ->first();
         }
         return $client_res;
@@ -59,7 +61,7 @@ class RepaymentExecptionHandle implements RepaymentExecptionHandleInterface
         $client_res[] = array();
         foreach($order_arr as $order_id){
             $client_res[] = $this->orderModel->select('clients.*')->where("$this->order_field_id",$order_id)
-                ->innerJoin('clients','orders.'."$this->order_field_client_id",'clients.'."$this->client_id")
+                ->innerJoin('clients','orders.'."$this->order_field_user_id",'clients.'."$this->client_id")
                 ->first();
         }
         return $client_res;
