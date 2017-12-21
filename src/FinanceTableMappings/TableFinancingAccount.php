@@ -1,4 +1,5 @@
 <?php
+namespace Finance\FinanceTableMappings;
 /**
  * 融资订单详情表
  * Created by PhpStorm.

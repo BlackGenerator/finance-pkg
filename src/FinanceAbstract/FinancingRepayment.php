@@ -8,11 +8,12 @@
 namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\Repayment;
-use Finance\FinanceTableMappings\TableOrder;
-use Finance\FinanceTableMappings\TableRepaymentAccount;
-use Finance\FinanceTableMappings\TableRepaymentContinue;
+use Finance\FinanceTableMappings\TableFinancingAccount;
+use Finance\FinanceTableMappings\TableFinancingDetail;
+use Finance\FinanceTableMappings\TableFinancingOrder;
 use Finance\FinanceTableMappings\TableRepaymentContinueOrder;
-use Finance\FinanceTableMappings\TableRepaymentDetail;
+use Finance\FinanceTrait\FinanceAccountExec;
+use Finance\FinanceTrait\FinanceDetailExec;
 use Finance\FinanceTrait\LoanRepayment;
 use Finance\FinanceTrait\RepaymentCalculation;
 use Finance\FinanceTrait\RepaymentCheck;
@@ -24,15 +25,17 @@ use Illuminate\Http\Request;
  * Class RepaymentDetail
  * @package Finance\FinanceAbstractModel
  */
-abstract class Repayments implements Repayment
+abstract class FinancingRepayment implements Repayment
 {
     use LoanRepayment;
     use RepaymentCheck;
     use RepaymentCalculation;
-    use TableRepaymentAccount;
-    use TableOrder;
-    use TableRepaymentDetail;
+    use TableFinancingDetail;
+    use TableFinancingOrder;
+    use TableFinancingAccount;
     use TableRepaymentContinueOrder;
+    use FinanceDetailExec;
+    use FinanceAccountExec;
 
     public $orderModel;          //订单
     public $detailModel;        //流水

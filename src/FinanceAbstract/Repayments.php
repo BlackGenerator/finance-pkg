@@ -13,11 +13,12 @@ use Finance\FinanceTableMappings\TableRepaymentAccount;
 use Finance\FinanceTableMappings\TableRepaymentContinue;
 use Finance\FinanceTableMappings\TableRepaymentContinueOrder;
 use Finance\FinanceTableMappings\TableRepaymentDetail;
+use Finance\FinanceTrait\FinanceAccountExec;
+use Finance\FinanceTrait\FinanceDetailExec;
 use Finance\FinanceTrait\LoanRepayment;
 use Finance\FinanceTrait\RepaymentCalculation;
 use Finance\FinanceTrait\RepaymentCheck;
 use Finance\Util\Date;
-use Finance\Util\Financing;
 use Illuminate\Http\Request;
 
 /**
@@ -33,6 +34,8 @@ abstract class Repayments implements Repayment
     use TableOrder;
     use TableRepaymentDetail;
     use TableRepaymentContinueOrder;
+    use FinanceDetailExec;
+    use FinanceAccountExec;
 
     public $orderModel;          //订单
     public $detailModel;        //流水
@@ -71,7 +74,7 @@ abstract class Repayments implements Repayment
     {
         $this->input = $input;
         $this->date = new Date();
-        $this->finance = new Financing($this->date);
+        $this->finance = new \Finance\Util\Repayment($this->date);
         $this->detail_type = '收入';
     }
 }
