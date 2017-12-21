@@ -11,7 +11,7 @@ namespace Finance\FinanceTrait;
 use Finance\Util\Repayment;
 use Illuminate\Support\Facades\DB;
 
-trait RepaymentDetail
+trait LoanRepayment
 {
     /**
      * @param Request $request
