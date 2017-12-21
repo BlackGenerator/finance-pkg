@@ -271,7 +271,7 @@ trait LoanRepayment
                     $this->continueModel[$this->continue_field_continue_type] = $this->order_mod[$this->order_field_order_type];                            //续贷类型
                     $this->continueModel[$this->continue_field_continue_periods] = $data[$this->input_continueNper];                                         //续贷期数
                     $this->continueModel[$this->continue_field_continue_date] = $this->account_mod[$this->account_next_time];                                //续贷时间
-                    if($this->detail_type == '收入'){
+                    if($this->repayment_detail_type == '收入'){
                         $this->continueModel[$this->continue_field_plan_id] = $this->order_mod[$this->order_field_plan_id];                                   //续贷方案id
                     }
                     $this->continueModel[$this->continue_field_create_user] = $this->user_id;                                                                    //操作人id

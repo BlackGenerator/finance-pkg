@@ -60,7 +60,7 @@ abstract class FinancingRepayment implements Repayment
     protected $input_continueNper       = 'continueNper';     //续贷期数
     protected $date;                                              //保存时间计算类
     protected $finance;                                         //保存融资计算financing类
-    protected $detail_type;                                       //流水表的费用类型
+    protected $repayment_detail_type;                                       //流水表的费用类型
 
     /*
      * @param array $input
@@ -70,6 +70,6 @@ abstract class FinancingRepayment implements Repayment
         $this->input = $input;
         $this->date = new Date();
         $this->finance = new Financing($this->date);
-        $this->detail_type = '支出';
+        $this->$repayment_detail_type = '支出';
     }
 }
