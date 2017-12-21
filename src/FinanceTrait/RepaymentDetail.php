@@ -6,7 +6,7 @@
  * Time: 17:03
  */
 
-namespace Finance\FinanceTraitModel;
+namespace Finance\FinanceTrait;
 
 use Finance\Util\Repayment;
 use Illuminate\Support\Facades\DB;

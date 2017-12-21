@@ -8,14 +8,14 @@
 namespace Finance\FinanceAbstract;
 
 use Finance\FinanceInterface\QualificationCheck;
-
+use Finance\FinanceTrait\Qualification as QualificationTrait;
 /**
  * Class Qualification
  * @package Finance\FinanceAbstract
  */
 abstract class Qualification implements QualificationCheck
 {
-    use \Finance\FinanceTraitModel\Qualification;
+    use QualificationTrait;
     public $clientModel;
     public $serverModel;
 

@@ -15,7 +15,7 @@ use Finance\FinanceTableMappings\TableRepaymentContinueOrder;
 use Finance\FinanceTableMappings\TableRepaymentDetail;
 use Finance\FinanceTrait\RepaymentCalculation;
 use Finance\FinanceTrait\RepaymentCheck;
-use Finance\FinanceTraitModel\RepaymentDetail;
+use Finance\FinanceTrait\RepaymentDetail;
 use Finance\Util\Date;
 use Illuminate\Http\Request;
 

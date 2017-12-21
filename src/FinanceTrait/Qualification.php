@@ -5,7 +5,7 @@
  * Date: 2017/12/4
  * Time: 10:34
  */
-namespace Finance\FinanceTraitModel;
+namespace Finance\FinanceTrait;
 
 trait Qualification
 {
