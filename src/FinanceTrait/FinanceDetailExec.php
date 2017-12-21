@@ -30,7 +30,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -53,7 +53,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -76,7 +76,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -99,7 +99,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -122,7 +122,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -145,7 +145,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -168,7 +168,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -191,7 +191,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -214,7 +214,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 
@@ -237,7 +237,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
-        $detailModel[$this->detail_create_date] = time();
+        $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
         return $detailModel->save();
     }
 }
