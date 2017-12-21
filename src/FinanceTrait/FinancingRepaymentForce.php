@@ -5,7 +5,7 @@
  * Date: 2017/12/14
  * Time: 15:33
  */
-namespace Finance\FinanceTraitModel\FinancingRepayment;
+namespace Finance\FinanceTrait;
 
 trait FinancingRepaymentForce
 {

@@ -14,12 +14,12 @@ use Finance\FinanceTableMappings\TableFinancingApply;
 use Finance\FinanceTableMappings\TableFinancingDetail;
 use Finance\FinanceTableMappings\TableFinancingRepayment;
 //trait
-use Finance\FinanceTraitModel\FinancingRepayment as TraitFinancingRepayment;
-use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentCharge;
-use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentContinue;
-use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentCheck;
-use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentForce;
-use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentAgain;
+use Finance\FinanceTrait\FinancingRepayment as FinancingRepaymentTrait;
+use Finance\FinanceTrait\FinancingRepaymentCharge;
+use Finance\FinanceTrait\FinancingRepaymentContinue;
+use Finance\FinanceTrait\FinancingRepaymentCheck;
+use Finance\FinanceTrait\FinancingRepaymentForce;
+use Finance\FinanceTrait\FinancingRepaymentAgain;
 
 /**
  * 融资申请->回款(生成融资详情数据)->第零期融资收费->融资还款
@@ -28,7 +28,7 @@ use Finance\FinanceTraitModel\FinancingRepayment\FinancingRepaymentAgain;
  */
 class FinancingRepayment implements InterfaceFinancingRepayment
 {
-    use TraitFinancingRepayment;
+    use FinancingRepaymentTrait;
     use FinancingRepaymentCharge;
     use FinancingRepaymentContinue;
     use FinancingRepaymentCheck;
