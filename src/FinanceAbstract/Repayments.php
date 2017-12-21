@@ -13,9 +13,9 @@ use Finance\FinanceTableMappings\TableRepaymentAccount;
 use Finance\FinanceTableMappings\TableRepaymentContinue;
 use Finance\FinanceTableMappings\TableRepaymentContinueOrder;
 use Finance\FinanceTableMappings\TableRepaymentDetail;
+use Finance\FinanceTrait\LoanRepayment;
 use Finance\FinanceTrait\RepaymentCalculation;
 use Finance\FinanceTrait\RepaymentCheck;
-use Finance\FinanceTrait\RepaymentDetail;
 use Finance\Util\Date;
 use Illuminate\Http\Request;
 
@@ -25,7 +25,7 @@ use Illuminate\Http\Request;
  */
 abstract class Repayments implements Repayment
 {
-    use RepaymentDetail;
+    use LoanRepayment;
     use RepaymentCheck;
     use RepaymentCalculation;
     use TableRepaymentAccount;
