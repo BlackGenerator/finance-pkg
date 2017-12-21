@@ -6,6 +6,7 @@
  * Time: 15:35
  */
 namespace Finance\FinanceTrait;
+use App\Models\FinancingDetail;
 
 trait FinanceDetailExec
 {
@@ -16,7 +17,11 @@ trait FinanceDetailExec
     public function detailPrincipal()
     {
         $data = $this->input;
-        $detailModel = new RepaymentDetail();
+        if($this->repayment_detail_type == '支出'){
+            $detailModel = new RepaymentDetail();
+        }else{
+            $detailModel = new FinancingDetail();
+        }
         $detailModel[$this->repayment_detail_type] = $this->repayment_detail_type;
         $detailModel[$this->detail_money] = $data[$this->input_principal];
         $detailModel[$this->detail_comment] = '还款本金';

@@ -70,6 +70,6 @@ abstract class FinancingRepayment implements Repayment
         $this->input = $input;
         $this->date = new Date();
         $this->finance = new Financing($this->date);
-        $this->$repayment_detail_type = '支出';
+        $this->repayment_detail_type = '支出';
     }
 }
