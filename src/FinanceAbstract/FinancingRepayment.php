@@ -14,12 +14,9 @@ use Finance\FinanceTableMappings\TableFinancingApply;
 use Finance\FinanceTableMappings\TableFinancingDetail;
 use Finance\FinanceTableMappings\TableFinancingRepayment;
 //trait
-use Finance\FinanceTrait\FinancingRepayment as FinancingRepaymentTrait;
-use Finance\FinanceTrait\FinancingRepaymentCharge;
-use Finance\FinanceTrait\FinancingRepaymentContinue;
+use Finance\FinanceTrait\FinancingRepaymentCalculation;
 use Finance\FinanceTrait\FinancingRepaymentCheck;
-use Finance\FinanceTrait\FinancingRepaymentForce;
-use Finance\FinanceTrait\FinancingRepaymentAgain;
+use Finance\FinanceTrait\FinancingRepaymentDetail;
 use Finance\Util\Date;
 
 /**
@@ -29,12 +26,9 @@ use Finance\Util\Date;
  */
 class FinancingRepayment implements InterfaceFinancingRepayment
 {
-    use FinancingRepaymentTrait;
-    use FinancingRepaymentCharge;
-    use FinancingRepaymentContinue;
+    use FinancingRepaymentCalculation;
     use FinancingRepaymentCheck;
-    use FinancingRepaymentForce;
-    use FinancingRepaymentAgain;
+    use FinancingRepaymentDetail;
     use TableFinancingApply;
     use TableFinancingDetail;
     use TableFinancingRepayment;
@@ -85,40 +79,6 @@ class FinancingRepayment implements InterfaceFinancingRepayment
         $this->input_data = $input;
         $this->date = new Date();
 
-    }
-
-    /**
-     * 更新贷款详情表(更新成功返回记录数，失败返回sql错误)
-     * @param array $detail
-     * @return mixed
-     */
-    public function updateFinancingDetail(array $detail)
-    {
-        foreach($detail as $key=>$value){
-            $this->accountModel->$key = $value;
-        }
-        return $this->accountModel->where([
-            [$this->detail_field_financing_id, '=',$detail[$this->detail_field_financing_id]]
-        ])->save();
-
-    }
-
-    /**
-     * 插入融资还款流水信息(插入成功返回true,失败返回sql异常)
-     * @param array $repayment
-     * @return mixed
-     */
-    public function insertFinancingRepayment(array $repayment)
-    {
-        $insert_data = $repayment['data'];
-        unset($repayment['data']);
-        foreach($insert_data as $key=>$value){
-            foreach($repayment as $k=>$v){
-                $this->detailModel->$k = $v;
-            }
-            $this->detailModel->$key = $value;
-            $this->detailModel->save();
-        }
     }
     /**
      * 保留方法

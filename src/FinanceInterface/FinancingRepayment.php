@@ -15,90 +15,68 @@ namespace Finance\FinanceInterface;
 interface FinancingRepayment
 {
     /**
-     * 首期收费
+     * @param array $data
      * @return mixed
+     * 对比当期应还金额分析表单数据
+     * 不符合返回，再次提交继续检查
+     * 确定之后交给方法处理还款
      */
-    public function financingCharge();
+    public function checkout(array $data);
 
     /**
-     * 检查收费数据
+     * @param Request $request
      * @return mixed
+     * 判断是否结清
+     * 可以id或者直接调用返回信息
      */
-    public function checkChargeInput();
-    /**
-     * 还款
-     * @return mixed
-     */
-    public function financingRepayment();
+    public function checkSettle();
 
     /**
-     * 检查上传数据
+     * @param Request $request
      * @return mixed
+     * 获取操作人信息
      */
-    public function checkInput();
+//    public function getExecPeopleInfo();
 
     /**
-     * 查看是否是续贷
+     * @param Request $request
      * @return mixed
+     * 正常还款
      */
-    public function is_continue();
+    public function normal();
 
     /**
-     * 是否是最后一期
+     * @param Request $request
      * @return mixed
+     * 逾期还款
      */
-    public function is_last();
+    public function overdue();
 
     /**
-     * 查看当前是否已经结清
+     * @param Request $request
      * @return mixed
+     * 当前期数违约
      */
-    public function is_settle();
+    public function currentAdvance();
 
     /**
-     * 等本等息还款
+     * @param Request $request
      * @return mixed
-     */
-    public function equalsPrincipal();
-
-    /**
-     * 先息后本还款
-     * @return mixed
-     */
-    public function beforeInterest();
-
-    /**
-     * 一次结清
-     * @return mixed
+     * 一次结清、强制结清
      */
     public function forceSettle();
 
     /**
-     * 续贷
+     * @param Request $request
      * @return mixed
-     */
-    public function continueLoan();
-
-    /**
-     * 检查续贷资格
-     * @return mixed
-     */
-    public function checkContinueLoanCondition();
-
-    /**
-     * 检查续贷提交数据
-     * @return mixed
-     */
-    public function checkContinueLoanInput();
-
-    /**
      * 结清再贷
-     * @return mixed
      */
     public function settleAgain();
+
     /**
-     * 保留方法
+     * @param Request $request
      * @return mixed
+     * 续贷
      */
-    public function fill();
+    public function continue();
 }
