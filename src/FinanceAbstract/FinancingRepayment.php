@@ -10,9 +10,8 @@ namespace Finance\FinanceAbstract;
 //接口
 use Finance\FinanceInterface\FinancingRepayment as InterfaceFinancingRepayment;
 //表字段映射文件
-use Finance\FinanceTableMappings\TableFinancingApply;
+
 use Finance\FinanceTableMappings\TableFinancingDetail;
-use Finance\FinanceTableMappings\TableFinancingRepayment;
 //trait
 use Finance\FinanceTrait\FinancingRepaymentCalculation;
 use Finance\FinanceTrait\FinancingRepaymentCheck;
@@ -29,9 +28,7 @@ class FinancingRepayment implements InterfaceFinancingRepayment
     use FinancingRepaymentCalculation;
     use FinancingRepaymentCheck;
     use FinancingRepaymentDetail;
-    use TableFinancingApply;
     use TableFinancingDetail;
-    use TableFinancingRepayment;
 
     public $orderModel;             //客户订单
     public $financingModel;         //进件表
