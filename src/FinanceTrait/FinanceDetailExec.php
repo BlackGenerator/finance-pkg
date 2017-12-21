@@ -7,6 +7,7 @@
  */
 namespace Finance\FinanceTrait;
 use App\Models\FinancingDetail;
+use App\Models\RepaymentDetail;
 
 trait FinanceDetailExec
 {
@@ -17,7 +18,7 @@ trait FinanceDetailExec
     public function detailPrincipal()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -40,7 +41,7 @@ trait FinanceDetailExec
     public function detailInterest()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -63,7 +64,7 @@ trait FinanceDetailExec
     public function detailCommissionFee()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -86,7 +87,7 @@ trait FinanceDetailExec
     public function detailScareFee()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -109,7 +110,7 @@ trait FinanceDetailExec
     public function detailETCDeposit()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -132,7 +133,7 @@ trait FinanceDetailExec
     public function detailViolationDeposit()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -155,7 +156,7 @@ trait FinanceDetailExec
     public function detailParkingFee()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -178,7 +179,7 @@ trait FinanceDetailExec
     public function detailRest()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -201,7 +202,7 @@ trait FinanceDetailExec
     public function detailOverdue()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
@@ -224,7 +225,7 @@ trait FinanceDetailExec
     public function detailRenege()
     {
         $data = $this->input;
-        if($this->repayment_detail_type == '支出'){
+        if($this->repayment_detail_type == '收入'){
             $detailModel = new RepaymentDetail();
         }else{
             $detailModel = new FinancingDetail();
