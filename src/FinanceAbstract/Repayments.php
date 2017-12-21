@@ -17,6 +17,7 @@ use Finance\FinanceTrait\LoanRepayment;
 use Finance\FinanceTrait\RepaymentCalculation;
 use Finance\FinanceTrait\RepaymentCheck;
 use Finance\Util\Date;
+use Illuminate\Http\Request;
 
 /**
  * Class RepaymentDetail

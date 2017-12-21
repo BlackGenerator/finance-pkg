@@ -20,6 +20,7 @@ use Finance\FinanceTrait\FinancingRepaymentContinue;
 use Finance\FinanceTrait\FinancingRepaymentCheck;
 use Finance\FinanceTrait\FinancingRepaymentForce;
 use Finance\FinanceTrait\FinancingRepaymentAgain;
+use Finance\Util\Date;
 
 /**
  * 融资申请->回款(生成融资详情数据)->第零期融资收费->融资还款
@@ -38,6 +39,16 @@ class FinancingRepayment implements InterfaceFinancingRepayment
     use TableFinancingDetail;
     use TableFinancingRepayment;
 
+    public $orderModel;             //客户订单
+    public $financingModel;         //进件表
+    public $financingOrderModel;    //进件表
+    public $detailModel;            //融资流水
+    public $accountModel;           //融资订单详情
+    public $continueOrderModel;     //融资续贷
+    public $order_mod;              //保存order模型
+    public $account_mod;            //保存account模型
+    public $user_id;                //保存当前操作人id
+    //
     protected $input_data                   = [];                           //当前上传数据
     protected $input_user_id                = 'user_id';                    //上传user_Id
     protected $input_order_id               = 'order_id';                   //上传用户贷款id
@@ -72,7 +83,7 @@ class FinancingRepayment implements InterfaceFinancingRepayment
     public function __construct(array $input)
     {
         $this->input_data = $input;
-        $this->detail_current_data = $this->FinancingDetailModel->find($this->detail_field_financing_id);
+        $this->date = new Date();
 
     }
 
@@ -84,9 +95,9 @@ class FinancingRepayment implements InterfaceFinancingRepayment
     public function updateFinancingDetail(array $detail)
     {
         foreach($detail as $key=>$value){
-            $this->FinancingDetailModel->$key = $value;
+            $this->accountModel->$key = $value;
         }
-        return $this->FinancingDetailModel->where([
+        return $this->accountModel->where([
             [$this->detail_field_financing_id, '=',$detail[$this->detail_field_financing_id]]
         ])->save();
 
@@ -103,10 +114,10 @@ class FinancingRepayment implements InterfaceFinancingRepayment
         unset($repayment['data']);
         foreach($insert_data as $key=>$value){
             foreach($repayment as $k=>$v){
-                $this->FinancingRepaymentModel->$k = $v;
+                $this->detailModel->$k = $v;
             }
-            $this->FinancingRepaymentModel->$key = $value;
-            $this->FinancingRepaymentModel->save();
+            $this->detailModel->$key = $value;
+            $this->detailModel->save();
         }
     }
     /**
