@@ -20,10 +20,8 @@ trait FinancingRepaymentCalculation
     public function checkout(array $data){
         //判断当前用户是否续贷，续贷就取出续贷表未结清的数据，否则就使用订单表的数据
         //根据用户贷款的信息，到金额计算取出用户应该还款的详细信息
-        $date = new Date();
-        $financing = new Repayment($date);
         if($this->order_mod[$this->order_field_order_type] == '等本等息'){
-            $arr = $financing->getEqualPrincipal($this->order_mod[$this->order_field_order_amount],$this->order_mod[$this->order_field_order_interest],$this->order_mod[$this->order_field_order_periods],$this->order_mod[$this->order_field_order_date]);
+            $arr = $this->finance->getEqualPrincipal($this->order_mod[$this->order_field_order_amount],$this->order_mod[$this->order_field_order_interest],$this->order_mod[$this->order_field_order_periods],$this->order_mod[$this->order_field_order_date]);
         }elseif($this->order_mod[$this->order_field_order_type] == '先息后本'){
             $amount = $this->order_mod[$this->order_field_order_amount];                  //订单金额
             $interest = $this->order_mod[$this->order_field_order_interest];              //订单利息
@@ -39,7 +37,7 @@ trait FinancingRepaymentCalculation
                 $periods = $continue_res[$this->continue_field_continue_periods];            //续贷期数
                 $date =  $continue_res[$this->continue_field_continue_date];                 //续贷时间
             }
-            $arr = $financing->getBeforeInterest($amount,$interest,$periods,$date);
+            $arr = $this->finance->getBeforeInterest($amount,$interest,$periods,$date);
         }elseif($this->order_mod[$this->order_field_order_type] == '等额本息') {             //等额本息根据用户所还的本金计算用户剩余应还的金额
             $amount = $this->order_mod[$this->order_field_order_amount];
             $info = array(

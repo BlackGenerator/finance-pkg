@@ -17,6 +17,7 @@ use Finance\FinanceTrait\LoanRepayment;
 use Finance\FinanceTrait\RepaymentCalculation;
 use Finance\FinanceTrait\RepaymentCheck;
 use Finance\Util\Date;
+use Finance\Util\Financing;
 use Illuminate\Http\Request;
 
 /**
@@ -60,6 +61,8 @@ abstract class Repayments implements Repayment
     protected $input_parkingFee         = 'parkingFee';        //停车费
     protected $input_continueNper       = 'continueNper';     //续贷期数
     protected $date;                                              //保存时间计算类
+    protected $finance;                                           //保存融资计算financing类
+    protected $detail_type;                                       //流水表的费用类型
 
     /*
      * @param array $input
@@ -68,5 +71,7 @@ abstract class Repayments implements Repayment
     {
         $this->input = $input;
         $this->date = new Date();
+        $this->finance = new Financing($this->date);
+        $this->detail_type = '收入';
     }
 }
