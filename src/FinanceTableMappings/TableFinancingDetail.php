@@ -14,14 +14,14 @@ namespace  Finance\FinanceTableMappings;
  */
 trait TableFinancingDetail
 {
-    protected $detail_field_id                 = 'id';              //融资还款流水表id
-    protected $detail_field_type               = 'type';            //还款类型
-    protected $detail_field_order_id           = 'order_id';        //融资订单表id
-    protected $detail_field_current_periods    = 'current_periods'; //当前期数
-    protected $detail_field_money              = 'money';           //金额
-    protected $detail_field_comment            = 'comment';         //金额说明
-    protected $detail_field_money_reason       = 'money_reason';    //金额备注
-    protected $detail_field_money_date         = 'money_date';      //还款时间
-    protected $detail_field_create_date        = 'create_date';     //操作时间
-    protected $detail_field_create_user        = 'create_user';     //操作人
+    protected $detail_id                  = 'id';              //融资还款流水表id
+    protected $detail_type                = 'type';            //还款类型
+    protected $detail_client_id          = 'order_id';        //融资订单表id
+    protected $detail_current_periods   = 'current_periods'; //当前期数
+    protected $detail_money              = 'money';           //金额
+    protected $detail_comment            = 'comment';         //金额说明
+    protected $detail_reason             = 'money_reason';    //金额备注
+    protected $detail_date                = 'money_date';      //还款时间
+    protected $detail_create_date        = 'create_date';     //操作时间
+    protected $detail_user_id             = 'create_user';     //操作人
 }

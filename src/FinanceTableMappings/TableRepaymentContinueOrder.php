@@ -12,7 +12,6 @@ trait TableRepaymentContinueOrder
 {
     protected $continue_field_id                  = 'id';              //续贷id
     protected $continue_field_order_id            = 'order_id';       //贷款订单id
-    protected $continue_field_user_id             = 'user_id';        //用户id
     protected $continue_field_continue_amount    = 'continue_amount';    //续款金额
     protected $continue_field_continue_type      = 'continue_type';       //贷款类型
     protected $continue_field_continue_interest  = 'continue_interest';  //续款利息

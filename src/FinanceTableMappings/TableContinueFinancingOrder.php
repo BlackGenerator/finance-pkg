@@ -15,7 +15,6 @@ trait TableContinueFinancingOrder
     protected $continue_field_continue_date     = 'continue_date';  //续贷时间
     protected $continue_field_continue_interest = 'continue_interest';//续贷利息
     protected $continue_field_continue_periods  = 'continue_periods';//续贷期数
-    protected $continue_field_plan_id           = 'plan_id';        //续贷方案ID
     protected $continue_field_create_user       = 'create_user';    //操作人
     protected $continue_field_create_date       = 'create_date';    //操作时间
 }
