@@ -28,11 +28,11 @@ trait FinancingPaymentCollection
         $this->financingOrderModel[$this->order_field_financing_obj] = $this->input[$this->input_financing_obj];                       //融资对象
         $this->financingOrderModel[$this->order_field_order_type] = $this->input[$this->input_financing_type];                         //融资类型
         $this->financingOrderModel[$this->order_field_order_date] = $this->input[$this->input_financing_date];                         //融资时间
-        $this->financingOrderModel[$this->order_field_order_periods] = $this->input[$this->input_periods];                              //融资期数
+        $this->financingOrderModel[$this->order_field_order_periods] = $this->input[$this->input_financing_periods];                  //融资期数
         $this->financingOrderModel[$this->order_field_financing_proportion] = $this->input[$this->input_financing_proportion];       //融资比例
         $this->financingOrderModel[$this->order_field_financing_remark] = $this->input[$this->input_financing_remark];                //回款备注
         $this->financingOrderModel[$this->order_field_create_user] = $this->user_id;                                                      //操作人id
-        $this->financingOrderModel[$this->order_field_create_date] = date('Y-m-d H:i:s',time());                                                               //操作时间
+        $this->financingOrderModel[$this->order_field_create_date] = date('Y-m-d H:i:s',time());                                 //操作时间
         $financingOrder_res = $this->financingOrderModel->save();
 
         //向financing_account表生成一条记录
@@ -48,7 +48,7 @@ trait FinancingPaymentCollection
         $this->financingAccountModel[$this->account_current_nper] = 0;                                                                  //当期期数
         $this->financingAccountModel[$this->account_next_time] = $this->date->getNextAddMonth($this->input($this->input_financing_date),1); //下期还款时间
         $this->financingAccountModel[$this->account_create_user] = $this->user_id;                                                      //操作人id
-        $this->financingAccountModel[$this->account_create_date] = date('Y-m-d H:i:s',time());                                                               //操作时间
+        $this->financingAccountModel[$this->account_create_date] = date('Y-m-d H:i:s',time());                                 //操作时间
         $financingAccount_res = $this->financingAccountModel->save();
 
         $interest = $this->input[$this->input_amount] * $this->input[$this->input_interest] / 100;                 //计算利息费用
@@ -60,7 +60,7 @@ trait FinancingPaymentCollection
         $this->financingDetailModel[$this->detail_order_id] = $this->input[$this->input_order_id];               //融资订单id
         $this->financingDetailModel[$this->detail_date] = $this->input[$this->input_financing_date];             //时间
         $this->financingDetailModel[$this->detail_create_user] = $this->user_id;                                  //操作人id
-        $this->financingDetailModel[$this->detail_create_date] = date('Y-m-d H:i:s',time());                                           //操作时间
+        $this->financingDetailModel[$this->detail_create_date] = date('Y-m-d H:i:s',time());             //操作时间
         $financingDetai_res = $this->financingDetailModel->save();
 
         if($financing_res === true && $financingOrder_res === true && $financingAccount_res === true && $financingDetai_res === true){
