@@ -44,7 +44,7 @@ trait FinancingPaymentCollection
         $this->financingAccountModel[$this->account_residual_overdue] = 0;                                                              //剩余总逾期费
         $this->financingAccountModel[$this->account_continue_num] = 0;                                                                  //续贷次数
         $this->financingAccountModel[$this->account_continue_periods_num] = 0;                                                         //续贷期数之和
-        $this->financingAccountModel[$this->account_status] = '1';                                                                      //是否结清
+        $this->financingAccountModel[$this->account_is_settle] = '1';                                                                      //是否结清
         $this->financingAccountModel[$this->account_current_nper] = 0;                                                                  //当期期数
         $this->financingAccountModel[$this->account_next_time] = $this->date->getNextAddMonth($this->input($this->input_financing_date),1); //下期还款时间
         $this->financingAccountModel[$this->account_create_user] = $this->user_id;                                                      //操作人id
