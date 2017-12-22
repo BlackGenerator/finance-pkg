@@ -18,7 +18,7 @@ trait FinancingPaymentCollection
     {
         //更新financing表的is_return状态
         $financing_mod = $this->financingModel->findOrFail($this->input[$this->input_financing_id]);
-        $financing_mod[$this->is_return] = '1';
+        $financing_mod[$this->financing_field_is_return] = '1';
         $financing_res = $financing_mod->save();
 
         //向financing_order表生成一条记录
