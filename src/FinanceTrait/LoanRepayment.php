@@ -41,7 +41,7 @@ trait LoanRepayment
         $this->accountModel[$this->account_current_nper] = '0';                                             //当前期数
         $this->accountModel[$this->account_next_time] = $this->date->getNextAddMonth($this->order_mod[$this->order_field_order_date],1); //下期还款时间
         $this->accountModel[$this->account_create_user]  = $this->user_id;                                  //操作人
-        $this->accountModel[$this->account_create_date]   = time();                                          //操作时间
+        $this->accountModel[$this->account_create_date]   = date('Y-m-d H:i:s',time());                                          //操作时间
         DB::beginTransaction();
         $account_res = $this->accountModel->save();
         //向流水表添加各种费用记录
@@ -275,7 +275,7 @@ trait LoanRepayment
                         $this->continueModel[$this->continue_field_plan_id] = $this->order_mod[$this->order_field_plan_id];                                   //续贷方案id
                     }
                     $this->continueModel[$this->continue_field_create_user] = $this->user_id;                                                                    //操作人id
-                    $this->continueModel[$this->continue_field_create_date] = time();                                                                             //操作时间
+                    $this->continueModel[$this->continue_field_create_date] = date('Y-m-d H:i:s',time());                                                                             //操作时间
                     $continue_res = $this->continueModel->save();
                     $detail_res[0]= isset($detail_res[0]) ? $detail_res[0] :true;
                     $detail_res[1]= isset($detail_res[1]) ? $detail_res[1] :true;

@@ -29,8 +29,10 @@ abstract class FinancingPre implements Financing
     use TableFinancingAccount;
     use TableFinancingOrder;
 
-    public $orderModel;
     public $financingModel;
+    public $financingAccountModel;
+    public $financingOrderModel;
+    public $financingDetailModel;
     public $user_id;
 
     protected $input = [];

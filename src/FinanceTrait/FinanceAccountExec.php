@@ -28,7 +28,7 @@ trait FinanceAccountExec
         $this->account_mod[$this->account_current_nper] = '0';                                           //当前期数
         $this->account_mod[$this->account_next_time] = '0';                                               //下期还款时间
         $this->account_mod[$this->account_create_user ] = $this->user_id;                                //操作人
-        $this->account_mod[$this->account_create_date  ] = time();                                        //操作时间
+        $this->account_mod[$this->account_create_date  ] = date('Y-m-d H:i:s',time());                                        //操作时间
         return $this->account_mod->save();
     }
 
@@ -49,7 +49,7 @@ trait FinanceAccountExec
         $this->account_mod[$this->account_current_nper] = $this->account_mod[$this->account_current_nper] + 1;                            //当前期数
         $this->account_mod[$this->account_next_time] = $this->date->getNextAddMonth($this->account_mod[$this->account_next_time],+1);     //下期还款时间
         $this->account_mod[$this->account_create_user ] = $this->user_id;                                                                     //操作人
-        $this->account_mod[$this->account_create_date  ] = time();                                                                             //操作时间
+        $this->account_mod[$this->account_create_date  ] = date('Y-m-d H:i:s',time());                                                                             //操作时间
         return $this->account_mod->save();
     }
 }
