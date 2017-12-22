@@ -37,6 +37,7 @@ abstract class FinancingPre implements Financing
 
     protected $input = [];
     protected $input_order_id = 'order_id';                            //客户/融资贷款详情表id
+    protected $input_financing_id = 'financing_id';                   //进件id
     protected $input_amount   = 'amount';                               //融资/回款金额
     protected $input_interest = 'interest';                            //融资利息
     protected $input_financing_obj= 'financing_obj';                 //融资对象
