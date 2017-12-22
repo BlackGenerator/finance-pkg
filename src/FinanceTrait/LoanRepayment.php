@@ -37,7 +37,7 @@ trait LoanRepayment
         $this->accountModel[$this->account_residual_interest] = $interest;                                  //剩余总利息
         $this->accountModel[$this->account_residual_contract] = 0;                                          //剩余违约金
         $this->accountModel[$this->account_residual_overdue] = 0;                                           //剩余逾期费
-        $this->accountModel[$this->account_status] = '1';                                                    //当期还款状态
+        $this->accountModel[$this->account_is_settle] = '1';                                                 //当期还款状态
         $this->accountModel[$this->account_current_nper] = '0';                                             //当前期数
         $this->accountModel[$this->account_next_time] = $this->date->getNextAddMonth($this->order_mod[$this->order_field_order_date],1); //下期还款时间
         $this->accountModel[$this->account_create_user]  = $this->user_id;                                  //操作人
