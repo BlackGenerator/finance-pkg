@@ -64,8 +64,8 @@ trait FinancingPaymentCollection
         $financingDetai_res = $this->financingDetailModel->save();
 
         if($financing_res === true && $financingOrder_res === true && $financingAccount_res === true && $financingDetai_res === true){
-            return '回款成功';
+            return true;
         }
-        return '回款失败';
+        return false;
     }
 }
