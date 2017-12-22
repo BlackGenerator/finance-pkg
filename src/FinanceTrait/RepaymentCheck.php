@@ -32,7 +32,7 @@ trait RepaymentCheck
      */
     public function checkSettle()
     {
-            if($this->account_mod[$this->account_status] == '2'){
+            if($this->account_mod[$this->account_is_settle] == '2'){
                 return false;
             }else{
                 return true;
