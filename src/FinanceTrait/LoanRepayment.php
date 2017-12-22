@@ -266,7 +266,16 @@ trait LoanRepayment
                     $account_res = $this->account_mod->save();
                     //向续贷表添加一条记录
                     $this->continueModel[$this->continue_field_order_id] = $data[$this->input_order_id];                                                //订单id
-                    $this->continueModel[$this->continue_field_continue_amount] = $this->order_mod[$this->order_field_order_amount] - (isset($data[$this->input_principal]) ? $data[$this->input_principal]: 0);   //续贷的金额
+                    //判断当前用户订单是否续贷，如果续贷此时不为0则续贷
+                    if($this->account_mod[$this->account_continue_num] != '0') {
+                        //根据续贷的次数num和订单order_id找出符合条件的续贷订单
+                        $continue_id = $this->continueModel->where("$this->continue_field_order_id", $this->input[$this->input_order_id])->max("$this->continue_field_id");
+                        $continue_res = $this->continueModel->findOrFail($continue_id);
+                        $continue_money = $continue_res[$this->continue_field_continue_amount];
+                    }else{
+                        $continue_money = $this->order_mod[$this->order_field_order_amount];
+                    }
+                    $this->continueModel[$this->continue_field_continue_amount] = $continue_money - (isset($data[$this->input_principal]) ? $data[$this->input_principal]: 0);   //续贷的金额
                     $this->continueModel[$this->continue_field_continue_interest] = $this->order_mod[$this->order_field_order_interest];                   //续贷利息
                     $this->continueModel[$this->continue_field_continue_type] = $this->order_mod[$this->order_field_order_type];                            //续贷类型
                     $this->continueModel[$this->continue_field_continue_periods] = $data[$this->input_continueNper];                                         //续贷期数
