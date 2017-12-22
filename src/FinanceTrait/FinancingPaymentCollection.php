@@ -36,7 +36,7 @@ trait FinancingPaymentCollection
         $financingOrder_res = $this->financingOrderModel->save();
 
         //向financing_account表生成一条记录
-        $this->financingAccountModel[$this->account_order_id] = $this->input[$this->input_order_id];
+        $this->financingAccountModel[$this->account_order_id] = $financingOrder_res[$this->order_field_id];                             //融资订单表id
         $this->financingAccountModel[$this->account_field_surplus_total] = 0;                                                           //剩余总金额
         $this->financingAccountModel[$this->account_residual_principal] = 0;                                                            //剩余总本金
         $this->financingAccountModel[$this->account_residual_interest] = 0;                                                             //剩余总利息
