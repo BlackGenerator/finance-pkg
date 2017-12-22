@@ -24,7 +24,7 @@ trait FinancingInto
         $this->financingModel[$this->financing_field_financing_periods]     = $this->input[$this->input_financing_periods];          //融资期数
         $this->financingModel[$this->financing_field_financing_proportion]  = $this->input[$this->input_financing_proportion];     //融资比例
         $this->financingModel[$this->financing_field_financing_remark]       = $this->input[$this->input_financing_remark];        //融资备注
-        $this->financingModel[$this->is_return]                                 = '0';                                                    //是否回款
+        $this->financingModel[$this->financing_field_is_return]                = '0';                                                    //是否回款
         $this->financingModel[$this->financing_field_create_user]             = $this->user_id;                                        //操作人id
         $this->financingModel[$this->financing_field_create_date]             = time();                                                //操作时间
         return $this->financingModel->save();
