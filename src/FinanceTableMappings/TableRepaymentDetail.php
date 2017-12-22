@@ -18,6 +18,6 @@ trait TableRepaymentDetail
     protected $detail_reason             = 'money_reason';     //备注
     protected $detail_date               = 'money_date';        //用户还款时间
     protected $detail_order_id           = 'order_id'; //用户id
-    protected $detail_user_id            = 'create_user';   //操作人id
+    protected $detail_create_user            = 'create_user';   //操作人id
     protected $detail_create_date        = 'create_date';   //操作时间
 }
