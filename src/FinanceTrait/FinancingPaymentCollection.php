@@ -55,7 +55,7 @@ trait FinancingPaymentCollection
         //向financing_detail表生成一条利息记录
         $this->financingDetailModel[$this->detail_money] = $interest;                                                //利息费用
         $this->financingDetailModel[$this->detail_type] = '支出';                                                   //费用类型
-        $this->financingDetailModel[$this->detail_comment] = '利息';                                                //费用说明
+        $this->financingDetailModel[$this->detail_comment] = '利息费用';                                                //费用说明
         $this->financingDetailModel[$this->detail_reason]  = '';                                                    //费用备注
         $this->financingDetailModel[$this->detail_order_id] = $this->financingOrderModel[$this->order_field_id];//融资订单id
         $this->financingDetailModel[$this->detail_date] = $this->input[$this->input_financing_date];             //时间
