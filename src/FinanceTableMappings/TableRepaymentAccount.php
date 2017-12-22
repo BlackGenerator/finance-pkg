@@ -18,9 +18,9 @@ trait TableRepaymentAccount
     protected $account_residual_overdue              = 'surplus_overdue';    //剩余逾期费
     protected $account_continue_num                   = 'continue_num';       //续贷次数
     protected $account_continue_periods_num          = 'continue_periods_num';    //续贷期数之和
-    protected $account_status                          = 'is_settle';                //是否结清
-    protected $account_current_nper                   = 'current_periods';         //当前期数
-    protected $account_next_time                      = 'next_loan_date';          //下期还款时间
+    protected $account_is_settle                      = 'is_settle';            //是否结清
+    protected $account_current_nper                   = 'current_periods';     //当前期数
+    protected $account_next_time                      = 'next_loan_date';       //下期还款时间
     protected $account_create_user                    = 'create_user';          //操作人
     protected $account_create_date                    = 'create_date';          //操作时间
 }

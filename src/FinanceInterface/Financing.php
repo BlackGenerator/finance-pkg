@@ -21,14 +21,14 @@ interface Financing
      * @param array $input
      * @return mixed
      */
-    public function intoPieces(array $input);
+    public function intoPieces();
 
     /**
      * 回款（进件成功）
      * @param array $input
      * @return mixed
      */
-    public function backMoney(array $input);
+    public function backMoney();
 
 
 }

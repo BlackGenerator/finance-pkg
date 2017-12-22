@@ -27,7 +27,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_principal];
         $detailModel[$this->detail_comment] = '还款本金';
         $detailModel[$this->detail_reason]  = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -50,7 +50,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_interest];
         $detailModel[$this->detail_comment] = '还款利息';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -73,7 +73,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_commissionFee];
         $detailModel[$this->detail_comment] = '手续费';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -96,7 +96,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_scareFee];
         $detailModel[$this->detail_comment] = '下户费';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -119,7 +119,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_ETCDeposit];
         $detailModel[$this->detail_comment] = 'ETC押金';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -142,7 +142,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_violationDeposit];
         $detailModel[$this->detail_comment] = '违章押金';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -165,7 +165,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_parkingFee];
         $detailModel[$this->detail_comment] = '停车费';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -188,7 +188,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_rest];
         $detailModel[$this->detail_comment] = '其他费用';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -211,7 +211,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_overdue];
         $detailModel[$this->detail_comment] = '逾期费用';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());
@@ -234,7 +234,7 @@ trait FinanceDetailExec
         $detailModel[$this->detail_money] = $data[$this->input_renege];
         $detailModel[$this->detail_comment] = '违约费用';
         $detailModel[$this->detail_reason] = isset($data[$this->input_reason]) ? $data[$this->input_reason] : '';
-        $detailModel[$this->detail_client_id] = $data[$this->input_client_id];
+        $detailModel[$this->detail_order_id] = $data[$this->input_order_id];
         $detailModel[$this->detail_date] = $data[$this->input_date];
         $detailModel[$this->detail_user_id] = $this->user_id;
         $detailModel[$this->detail_create_date] = date('Y-m-d H;i;s',time());

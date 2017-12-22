@@ -10,7 +10,7 @@ namespace Finance\FinanceTableMappings;
 trait TableFinancingOrder
 {
     protected $order_field_id                   = 'id';                       //融资订单信息表id
-    protected $order_field_user_id             = 'order_id';                 //客户贷款详情表id
+    protected $order_field_order_id            = 'order_id';                 //客户贷款详情表id
     protected $order_field_financing_obj      = 'financing_obj';           //融资对象
     protected $order_field_order_type          = 'financing_type';          //融资方式
     protected $order_field_order_date          = 'financing_date';          //融资时间
@@ -19,7 +19,6 @@ trait TableFinancingOrder
     protected $order_field_order_interest      = 'financing_interest';     //融资利息
     protected $order_field_financing_proportion = 'financing_proportion'; //融资比例
     protected $order_field_financing_remark     = 'financing_remark';      //融资备注
-    protected $order_field_is_return            = 'is_return';               //是否回款成功
     protected $order_field_create_user          = 'create_user';            //操作人
     protected $order_field_create_date          = 'create_date';            //操作时间
 }
