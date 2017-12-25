@@ -100,8 +100,8 @@ trait LoanRepayment
         $data = $this->input;
         $res = $this->checkout($data);
         DB::beginTransaction();
-        if($this->order_mod[$this->order_field_order_type] !== '先息后本'){
-            $detail_res[0] = $this->detailPrincipal();                     //向流水表生成一条本金费用记录
+        if($data[$this->input_principal] > 0){
+            $detail_res[0] = $this->detailPrincipal();                     //本金费用大于0，向流水表生成一条本金费用记录
         }
         $periods = $this->loanNper();                                      //获取用户贷款的期数
         //判断是否是最后一期
@@ -109,8 +109,10 @@ trait LoanRepayment
                 $account_res = $this->lastNper();                            //最后一期，更新详情表记录
         } else {
             $interest = $this->surplusTotal($res,$data);                    //计算未结清利息
-            $detail_res[1] = $this->detailInterest();                        //不是最后一期，向流水表生成一条利息费用记录
             $account_res = $this->repayment($interest);                      //不是第一期和最后一期，更新详情表记录
+        }
+        if($data[$this->input_interest] > 0){
+            $detail_res[1] = $this->detailInterest();                        //利息费用大于0，向流水表生成一条利息费用记录
         }
         $detail_res[0] = isset($detail_res[0]) ? $detail_res[0] : true;
         $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
@@ -133,8 +135,8 @@ trait LoanRepayment
         $res = $this->checkout($data);
         DB::beginTransaction();
         $detail_res[0] = $this->detailOverdue();
-        if ($this->order_mod[$this->order_field_order_type] !== '先息后本') {
-            $detail_res[1] = $this->detailPrincipal();                     //向流水表生成一条本金费用记录
+        if($data[$this->input_principal] > 0){
+            $detail_res[1] = $this->detailPrincipal();                     //本金费用大于0，向流水表生成一条本金费用记录
         }
         $periods = $this->loanNper();                                      //获取用户贷款的期数
         //判断是否是最后一期
@@ -142,8 +144,10 @@ trait LoanRepayment
             $account_res = $this->lastNper();                               //最后一期，更新详情表记录
         } else {
             $interest = $this->surplusTotal($res,$data);                    //计算未结清利息
-            $detail_res[2] = $this->detailInterest();                       //不是最后一期，向流水表生成一条利息费用记录
             $account_res = $this->repayment($interest);                     //不是第一期和最后一期，更新详情表记录
+        }
+        if($data[$this->input_interest] > 0){
+            $detail_res[2] = $this->detailInterest();                        //利息费用大于0，向流水表生成一条利息费用记录
         }
         $detail_res[1] = isset($detail_res[1]) ? $detail_res[1] : true;
         $detail_res[2] = isset($detail_res[2]) ? $detail_res[2] : true;
