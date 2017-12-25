@@ -84,10 +84,10 @@ trait LoanRepayment
         if($detail_res[1] === true && $detail_res[2] === true &&$detail_res[3] === true && $detail_res[4] === true && $detail_res[5] === true && $detail_res[6]
             === true && $detail_res[7] === true && $account_res === true){
             DB::commit();
-            return '还款成功';
+            return '收费成功';
         }
         DB::rollback();
-        return '还款失败';
+        return '收费失败';
     }
 
     /**
@@ -153,7 +153,7 @@ trait LoanRepayment
         }
         DB::rollback();
         return '还款失败';
-        }
+    }
 
     /**
      * @param Request $request
@@ -185,10 +185,10 @@ trait LoanRepayment
         $account_res = $this->lastNper();
         if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true  && $account_res === true) {
             DB::commit();
-            return '还款成功';
+            return '结清成功';
         }
         DB::rollback();
-        return '还款失败';
+        return '结清失败';
     }
 
     /**
@@ -219,10 +219,10 @@ trait LoanRepayment
         $account_res = $this->lastNper();
         if ($detail_res[0] === true && $detail_res[1] === true && $detail_res[2] === true && $detail_res[3] === true && $account_res === true) {
             DB::commit();
-            return '还款成功';
+            return true;
         }
         DB::rollback();
-        return '还款失败';
+        return false;
     }
 
     /**
