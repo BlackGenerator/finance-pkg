@@ -28,7 +28,7 @@ trait LoanApplyCheckPlan
 
     /**
      * @return mixed
-     * 对比上传方案是否正确s
+     * 对比上传方案是否正确
      */
     public function equalPlan()
     {
@@ -37,7 +37,6 @@ trait LoanApplyCheckPlan
 
             return true;
         }
-        return false;
     }
 
 }
