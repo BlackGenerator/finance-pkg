@@ -9,6 +9,7 @@
 require "vendor/autoload.php";
 use Finance\Util\Financing;
 use Finance\Util\Repayment;
+use Finance\Util\Date;
 
 /**
  * 检查是否为空
@@ -60,16 +61,17 @@ function test()
     } else {
         // 批量赋值
         list ($file, $plan, $money, $interest, $nper) = $_SERVER['argv'];
-        $repayment = new Repayment;
-        $finance = new Financing;
-        // 判定方案是否有效
-        if (in_array($plan, get_class_methods($repayment), true)) {
-            return $repayment->$plan($money, $interest, $nper);
-        } elseif (in_array($plan, get_class_methods($finance), true)) {
-            return $finance->$plan($money, $interest, $nper);
-        } else {
-            return "File :$file Please check the plan !";
-        }
+        $repayment = new Repayment(new Date());
+        $finance = new Financing(new Date());
+        return $repayment->getEqualPrincipal(5200,0.5, 10, '2011-02-02');
+//        // 判定方案是否有效
+//        if (in_array($plan, get_class_methods($repayment), true)) {
+//            return $repayment->$plan($money, $interest, $nper, '2011-02-02');
+//        } elseif (in_array($plan, get_class_methods($finance), true)) {
+//            return $finance->$plan($money, $interest, $nper);
+//        } else {
+//            return "File :$file Please check the plan !";
+//        }
     }
 }
 var_dump(test());

@@ -4,6 +4,34 @@ namespace Finance\Util;
 class Date
 {
     /**
+     * @param string $date
+     * @param string $delimiter
+     * @return bool
+     */
+    public function verification(string $date, string $delimiter = '-')
+    {
+        $dateArray = explode($delimiter,$date);
+        return checkdate($dateArray[1],$dateArray[2],$dateArray[0]);
+    }
+
+
+    /**
+     * @param string $date
+     * @param int $number
+     * @return bool|string
+     */
+    public function dateAddMonth(string $date, int $number)
+    {
+        if (!$this->verification($date)) {
+            return false;
+        } elseif ($number <= 0) {
+            return $date;
+        } else {
+            return date('Y-m-d', strtotime('+'.(30*$number).' day',strtotime($date)));
+        }
+    }
+
+    /**
      *  日期-获取当月最后一天
      *  @return int
      */

@@ -41,8 +41,8 @@ class Repayment
                 $array[$i]['surplus_principal'] = $money-$one_nper-$res_nper*($i-1);           //剩余本金
                 $array[$i]['rental'] = $nper_interest + $res_nper;                               //应还总额
             }
-            $array[$i]['current_repayment_time'] = $this->date->getNextAddMonth(strtotime($time),$i);//当期应还款时间
-            $array[$i]['next_repayment_time'] = $this->date->getNextAddMonth(strtotime($time),$i+1);//当期应还款时间
+            $array[$i]['current_repayment_time'] = $this->date->dateAddMonth($time,$i);//当期应还款时间
+            $array[$i]['next_repayment_time'] = $this->date->dateAddMonth($time,$i+1);//下期应还款时间
         }
         return $array;
     }
@@ -65,8 +65,8 @@ class Repayment
                 $array[$i]['surplus_principal'] = $money;                       //剩余本金
                 $array[$i]['rental'] = $nper_interest;                            //应还总额
             }
-            $array[$i]['current_repayment_time'] = $this->date->getNextAddMonth(strtotime($time),$i);//当期应还款时间
-            $array[$i]['next_repayment_time'] = $this->date->getNextAddMonth(strtotime($time),$i+1);//当期应还款时间
+            $array[$i]['current_repayment_time'] = $this->date->getNextAddMonth($time,$i);//当期应还款时间
+            $array[$i]['next_repayment_time'] = $this->date->getNextAddMonth($time,$i+1);//下期应还款时间
         }
         return $array;
     }
