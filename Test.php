@@ -23,8 +23,8 @@
 
 require "vendor/autoload.php";
 
-$repayment = new \Finance\Util\Repayment\EqualPrincipal(new \Finance\Util\Date());
-var_dump($repayment->getResult(5200, 0.5, 10, 0, '2011-02-02'));
+$repayment = new \Finance\Util\Repayment\EqualPrincipal();
+var_dump($repayment->getResult(5200, 0.5, 10, 10, '2011-02-02'));
 
 //$repayment = new \Finance\Util\Repayment(new \Finance\Util\Date());
 //var_dump($repayment->getEqualPrincipal(5200, 0.5, 5, '2011-02-02'));

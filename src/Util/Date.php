@@ -8,7 +8,7 @@ class Date
      * @param string $delimiter
      * @return bool
      */
-    public function verification(string $date, string $delimiter = '-')
+    public function verification(string $date, string $delimiter = '-'):bool
     {
         $dateArray = explode($delimiter, $date);
         return checkdate($dateArray[1], $dateArray[2], $dateArray[0]);

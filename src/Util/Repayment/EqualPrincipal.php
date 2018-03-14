@@ -1,17 +1,11 @@
 <?php
-//declare(strict_types=1);
+declare(strict_types=1);
 namespace Finance\Util\Repayment;
 
 use Finance\Util\Date;
 
 class EqualPrincipal
 {
-    protected $date;
-
-    public function __construct(Date $date)
-    {
-        $this->date = $date;
-    }
 
     /**
      * 获取计算结果
@@ -28,11 +22,11 @@ class EqualPrincipal
             return [
                 'should_interest' => $this->shouldInterest($money, $interest, $nper, $currentNper),
                 'should_money' => $this->shouldMoney($money, $nper, $currentNper),
-                'actual_interest' => $this->actualInterest($money, $interest),
+                'actual_interest' => $this->actualInterest($money, $interest, $nper, $currentNper),
                 'surplus_principal' => $this->surplusPrincipal($money, $nper, $currentNper),
                 'rental' => $this->rental($money, $interest, $nper, $currentNper),
-                'current_repayment_time' => $this->date->dateAddMonth($date, $currentNper),
-                'next_repayment_time' => $this->date->dateAddMonth($date, $currentNper+1),
+                'current_repayment_time' => $this->currentRepaymentDate($currentNper, $date),
+                'next_repayment_time' => $this->nextRepaymentDate($nper, $currentNper, $date),
             ];
         } else {
             return false;
@@ -45,7 +39,7 @@ class EqualPrincipal
      * @param int $currentNper
      * @return bool
      */
-    private function checkNper(int $nper, int $currentNper)
+    private function checkNper(int $nper, int $currentNper):bool
     {
         return $nper > 0 && $currentNper >= 0 ? ($currentNper > $nper ? (false) : (true)) : false;
     }
@@ -55,9 +49,10 @@ class EqualPrincipal
      * @param string $date
      * @return bool
      */
-    private function checkDate(string $date)
+    private function checkDate(string $date):bool
     {
-        return !$this->date->verification($date) ? false : true;
+        $dateUtil = new Date();
+        return !$dateUtil->verification($date) ? false : true;
     }
 
 
@@ -133,11 +128,13 @@ class EqualPrincipal
      * 实际还息
      * @param int $money
      * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
      * @return string
      */
-    private function actualInterest(int $money, float $interest)
+    private function actualInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        return $this->nperInterest($money, $interest);
+        return $this->shouldInterest($money, $interest, $nper, $currentNper);
     }
 
     /**
@@ -178,6 +175,33 @@ class EqualPrincipal
             return $this->loanNperPrincipal($money, $nper);
         } else {
             return $this->loanNperPrincipal($money, $nper) + $this->nperInterest($money, $interest);
+        }
+    }
+
+    /**
+     * @param int $currentNper
+     * @param string $date
+     * @return bool|string
+     */
+    private function currentRepaymentDate(int $currentNper, string $date)
+    {
+        $dateUtil = new Date();
+        return $dateUtil->dateAddMonth($date, $currentNper);
+    }
+
+    /**
+     * @param int $nper
+     * @param int $currentNper
+     * @param string $date
+     * @return bool|string
+     */
+    private function nextRepaymentDate(int $nper, int $currentNper, string $date)
+    {
+        if ($currentNper === $nper) {
+            return '';
+        } else {
+            $dateUtil = new Date();
+            return $dateUtil->dateAddMonth($date, $currentNper + 1);
         }
     }
 }
