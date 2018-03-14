@@ -18,19 +18,15 @@ class EqualPrincipal
      */
     public function getResult(int $money, float $interest, int $nper, int $currentNper, string $date)
     {
-        if ($this->checkNper($nper, $currentNper) && $this->checkDate($date)) {
-            return [
-                'should_interest' => $this->shouldInterest($money, $interest, $nper, $currentNper),
-                'should_money' => $this->shouldMoney($money, $nper, $currentNper),
-                'actual_interest' => $this->actualInterest($money, $interest, $nper, $currentNper),
-                'surplus_principal' => $this->surplusPrincipal($money, $nper, $currentNper),
-                'rental' => $this->rental($money, $interest, $nper, $currentNper),
-                'current_repayment_time' => $this->currentRepaymentDate($currentNper, $date),
-                'next_repayment_time' => $this->nextRepaymentDate($nper, $currentNper, $date),
-            ];
-        } else {
-            return false;
-        }
+        return $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
+            'should_interest' => $this->shouldInterest($money, $interest, $nper, $currentNper),
+            'should_money' => $this->shouldMoney($money, $nper, $currentNper),
+            'actual_interest' => $this->actualInterest($money, $interest, $nper, $currentNper),
+            'surplus_principal' => $this->surplusPrincipal($money, $nper, $currentNper),
+            'rental' => $this->rental($money, $interest, $nper, $currentNper),
+            'current_repayment_time' => $this->currentRepaymentDate($currentNper, $date),
+            'next_repayment_time' => $this->nextRepaymentDate($nper, $currentNper, $date),
+        ] : false;
     }
 
     /**
