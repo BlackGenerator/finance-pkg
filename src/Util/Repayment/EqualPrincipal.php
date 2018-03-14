@@ -3,9 +3,11 @@ declare(strict_types=1);
 namespace Finance\Util\Repayment;
 
 use Finance\Util\Date;
+use MiaoChe168\Finance\Util\CheckUtil;
 
 class EqualPrincipal
 {
+    use CheckUtil;
 
     /**
      * 获取计算结果
@@ -28,28 +30,6 @@ class EqualPrincipal
             'next_repayment_time' => $this->nextRepaymentDate($nper, $currentNper, $date),
         ] : false;
     }
-
-    /**
-     * 检查期数
-     * @param int $nper
-     * @param int $currentNper
-     * @return bool
-     */
-    private function checkNper(int $nper, int $currentNper):bool
-    {
-        return $nper > 0 && $currentNper >= 0 ? ($currentNper > $nper ? (false) : (true)) : false;
-    }
-
-    /**
-     * 检查日期
-     * @param string $date
-     * @return bool
-     */
-    private function checkDate(string $date):bool
-    {
-        return !Date::verification($date) ? false : true;
-    }
-
 
     /**
      * 利息
@@ -166,6 +146,7 @@ class EqualPrincipal
     }
 
     /**
+     * 当前还款日期
      * @param int $currentNper
      * @param string $date
      * @return bool|string
@@ -176,6 +157,7 @@ class EqualPrincipal
     }
 
     /**
+     * 下期还款日期
      * @param int $nper
      * @param int $currentNper
      * @param string $date
