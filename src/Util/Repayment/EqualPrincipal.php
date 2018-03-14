@@ -51,8 +51,7 @@ class EqualPrincipal
      */
     private function checkDate(string $date):bool
     {
-        $dateUtil = new Date();
-        return !$dateUtil->verification($date) ? false : true;
+        return !Date::verification($date) ? false : true;
     }
 
 
@@ -99,11 +98,7 @@ class EqualPrincipal
      */
     private function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        if ($currentNper === $nper) {
-            return 0;
-        } else {
-            return $this->nperInterest($money, $interest);
-        }
+        return $currentNper === $nper ? 0 : $this->nperInterest($money, $interest);
     }
 
     /**
@@ -115,12 +110,10 @@ class EqualPrincipal
      */
     private function shouldMoney(int $money, int $nper, int $currentNper)
     {
-        if ($currentNper === 1) {
-            return $this->fristNperPrincipal($money, $nper);
-        } elseif ($currentNper <= 0) {
-            return 0;
+        if ($currentNper !== 1) {
+            return $currentNper <= 0 ? 0 : $this->loanNperPrincipal($money, $nper);
         } else {
-            return $this->loanNperPrincipal($money, $nper);
+            return $this->fristNperPrincipal($money, $nper);
         }
     }
 
@@ -146,14 +139,12 @@ class EqualPrincipal
      */
     private function surplusPrincipal(int $money, int $nper, int $currentNper)
     {
-        if ($currentNper === 1) {
-            return $money-$this->fristNperPrincipal($money, $nper);
-        } elseif ($currentNper === 0) {
-            return $money;
+        if ($currentNper !== 1) {
+            return $currentNper === 0 ? $money : $money
+                - ($this->fristNperPrincipal($money, $nper))
+                - ($this->loanNperPrincipal($money, $nper) * ($currentNper - 1));
         } else {
-            return $money
-                -($this->fristNperPrincipal($money, $nper))
-                -($this->loanNperPrincipal($money, $nper)*($currentNper-1));
+            return $money - $this->fristNperPrincipal($money, $nper);
         }
     }
 
@@ -185,8 +176,7 @@ class EqualPrincipal
      */
     private function currentRepaymentDate(int $currentNper, string $date)
     {
-        $dateUtil = new Date();
-        return $dateUtil->dateAddMonth($date, $currentNper);
+        return Date::dateAddMonth($date, $currentNper);
     }
 
     /**
@@ -200,8 +190,7 @@ class EqualPrincipal
         if ($currentNper === $nper) {
             return '';
         } else {
-            $dateUtil = new Date();
-            return $dateUtil->dateAddMonth($date, $currentNper + 1);
+            return Date::dateAddMonth($date, $currentNper + 1);
         }
     }
 }

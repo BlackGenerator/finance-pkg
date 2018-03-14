@@ -8,7 +8,7 @@ class Date
      * @param string $delimiter
      * @return bool
      */
-    public function verification(string $date, string $delimiter = '-'):bool
+    public static function verification(string $date, string $delimiter = '-'):bool
     {
         $dateArray = explode($delimiter, $date);
         return checkdate($dateArray[1], $dateArray[2], $dateArray[0]);
@@ -20,14 +20,16 @@ class Date
      * @param int $number
      * @return bool|string
      */
-    public function dateAddMonth(string $date, int $number)
+    public static function dateAddMonth(string $date, int $number)
     {
-        if (!$this->verification($date)) {
+        if (!self::verification($date)) {
             return false;
-        } elseif ($number <= 0) {
-            return $date;
         } else {
-            return date('Y-m-d', strtotime('+'.(30*$number).' day', strtotime($date)));
+            if ($number <= 0) {
+                return $date;
+            } else {
+                return date('Y-m-d', strtotime('+' . (30 * $number) . ' day', strtotime($date)));
+            }
         }
     }
 
