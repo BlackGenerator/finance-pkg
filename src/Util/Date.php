@@ -10,8 +10,8 @@ class Date
      */
     public function verification(string $date, string $delimiter = '-')
     {
-        $dateArray = explode($delimiter,$date);
-        return checkdate($dateArray[1],$dateArray[2],$dateArray[0]);
+        $dateArray = explode($delimiter, $date);
+        return checkdate($dateArray[1], $dateArray[2], $dateArray[0]);
     }
 
 
@@ -27,7 +27,7 @@ class Date
         } elseif ($number <= 0) {
             return $date;
         } else {
-            return date('Y-m-d', strtotime('+'.(30*$number).' day',strtotime($date)));
+            return date('Y-m-d', strtotime('+'.(30*$number).' day', strtotime($date)));
         }
     }
 
@@ -35,10 +35,11 @@ class Date
      *  日期-获取当月最后一天
      *  @return int
      */
-    public function get_lastDay($year, $month) {
-        if($month==2) {
+    public function get_lastDay($year, $month)
+    {
+        if ($month==2) {
             $lastDay = $this->is_leapYear($year) ? 29 : 28;
-        } elseif($month==4 || $month==6 || $month==9 || $month==11) {
+        } elseif ($month==4 || $month==6 || $month==9 || $month==11) {
             $lastDay = 30;
         } else {
             $lastDay = 31;
@@ -51,7 +52,8 @@ class Date
      * @param $year
      * @return false|string
      */
-    public function is_leapYear($year) {
+    public function is_leapYear($year)
+    {
         return date('L', $year);
     }
 
@@ -61,25 +63,26 @@ class Date
      * @param $number
      * @return string
      */
-    public function getNextAddMonth($date,$number){
+    public function getNextAddMonth($date, $number)
+    {
         //$date = '2017-1-31';
         //$number = 1;
-        $year = date("Y",strtotime($date));
-        $month = date("m",strtotime($date));
-        $day = date("d",strtotime($date));
-        $max = date("t",strtotime($date));
+        $year = date("Y", strtotime($date));
+        $month = date("m", strtotime($date));
+        $day = date("d", strtotime($date));
+        $max = date("t", strtotime($date));
         $add = $month+$number;
-        if($add > 12){
+        if ($add > 12) {
             $add = $add - 12;
             $year = $year + 1;
-            if($add > 12){
+            if ($add > 12) {
                 $add = $add - 12;
                 $year = $year + 1;
             }
         }
-        $lastDay = $this->get_lastDay($year,$add);
+        $lastDay = $this->get_lastDay($year, $add);
         $newDate = "$year"."-$add-"."$day";
-        if($day > $lastDay){
+        if ($day > $lastDay) {
             $newDate = "$year"."-$add-"."$lastDay";
         }
         return $newDate;
@@ -89,8 +92,10 @@ class Date
      * @param $date
      * @return false|string
      */
-    public function getNextSubDay($date){//获取当前时间减一天的时间
-        $newDate = date('Y-m-d',strtotime("$date -1 day"));
+    public function getNextSubDay($date)
+    {
+//获取当前时间减一天的时间
+        $newDate = date('Y-m-d', strtotime("$date -1 day"));
         return $newDate;
     }
 
@@ -100,8 +105,9 @@ class Date
      * @param $number
      * @return false|string
      */
-    public function getShouldDate($date,$number){
-        $shouldDate = $this->getNextAddMonth($date,$number);
+    public function getShouldDate($date, $number)
+    {
+        $shouldDate = $this->getNextAddMonth($date, $number);
         $shouldDate = $this->getNextSubDay($shouldDate);
         return $shouldDate;
     }
