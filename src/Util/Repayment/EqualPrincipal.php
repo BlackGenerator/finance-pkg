@@ -1,46 +1,65 @@
 <?php
-
+//declare(strict_types=1);
 namespace Finance\Util\Repayment;
+
+use Finance\Util\Date;
 
 class EqualPrincipal
 {
-    public function ii($money, $interest, $nper, $time)
+    protected $date;
+
+    public function __construct(Date $date)
     {
-        //等本等息
-        $one_nper = $money-intval($money/$nper)*($nper-1);                 //第一期应还本金
-        $res_nper = intval($money-$money/$nper*($nper-1));                 //非第一期应还本金
-        $nper_interest = sprintf('%.2f', $money * $interest / 100);        //利息
-        for ($i=0; $i<=$nper; $i++) {
-            if ($i == 0) {
-                $array[$i]['should_interest'] = $nper_interest;                               //应还利息
-                $array[$i]['should_money'] = 0;                                               //应还本金
-                $array[$i]['actual_interest'] = $nper_interest;                               //实际还息
-                $array[$i]['surplus_principal'] = $money;                                     //剩余本金
-                $array[$i]['rental'] = $nper_interest;                                          //应还总额
-            } elseif ($i == 1) {
-                $array[$i]['should_interest'] = $nper_interest;                                //应还利息
-                $array[$i]['should_money'] = $one_nper;                                         //应还本金
-                $array[$i]['actual_interest'] = $nper_interest;                                //实际还息
-                $array[$i]['surplus_principal'] = $money-$one_nper;                            //剩余本金
-                $array[$i]['rental'] = $nper_interest + $one_nper;                               //应还总额
-            } elseif ($i == $nper) {
-                $array[$i]['should_interest'] = 0;                                              //应还利息
-                $array[$i]['should_money'] = $res_nper;                                         //应还本金
-                $array[$i]['actual_interest'] = 0;                                             //实际还息
-                $array[$i]['surplus_principal'] = $money-$one_nper-$res_nper*($i-1);           //剩余本金
-                $array[$i]['rental'] = $res_nper;                                                //应还总额
-            } else {
-                $array[$i]['should_interest'] = $nper_interest;                                 //应还利息
-                $array[$i]['should_money'] = $res_nper;                                         //应还本金
-                $array[$i]['actual_interest'] = $nper_interest;                                 //实际还息
-                $array[$i]['surplus_principal'] = $money-$one_nper-$res_nper*($i-1);           //剩余本金
-                $array[$i]['rental'] = $nper_interest + $res_nper;                               //应还总额
-            }
-            $array[$i]['current_repayment_time'] = $this->date->dateAddMonth($time, $i);//当期应还款时间
-            $array[$i]['next_repayment_time'] = $this->date->dateAddMonth($time, $i+1);//下期应还款时间
-        }
-        return $array;
+        $this->date = $date;
     }
+
+    /**
+     * 获取计算结果
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @param string $date
+     * @return array|bool
+     */
+    public function getResult(int $money, float $interest, int $nper, int $currentNper, string $date)
+    {
+        if ($this->checkNper($nper, $currentNper) && $this->checkDate($date)) {
+            return [
+                'should_interest' => $this->shouldInterest($money, $interest, $nper, $currentNper),
+                'should_money' => $this->shouldMoney($money, $nper, $currentNper),
+                'actual_interest' => $this->actualInterest($money, $interest),
+                'surplus_principal' => $this->surplusPrincipal($money, $nper, $currentNper),
+                'rental' => $this->rental($money, $interest, $nper, $currentNper),
+                'current_repayment_time' => $this->date->dateAddMonth($date, $currentNper),
+                'next_repayment_time' => $this->date->dateAddMonth($date, $currentNper+1),
+            ];
+        } else {
+            return false;
+        }
+    }
+
+    /**
+     * 检查期数
+     * @param int $nper
+     * @param int $currentNper
+     * @return bool
+     */
+    private function checkNper(int $nper, int $currentNper)
+    {
+        return $nper > 0 && $currentNper >= 0 ? ($currentNper > $nper ? (false) : (true)) : false;
+    }
+
+    /**
+     * 检查日期
+     * @param string $date
+     * @return bool
+     */
+    private function checkDate(string $date)
+    {
+        return !$this->date->verification($date) ? false : true;
+    }
+
 
     /**
      * 利息
@@ -156,7 +175,7 @@ class EqualPrincipal
         } elseif ($currentNper === 0) {
             return $this->nperInterest($money, $interest);
         } elseif ($currentNper === $nper) {
-            return $this->loanNperPrincipal($money, $interest);
+            return $this->loanNperPrincipal($money, $nper);
         } else {
             return $this->loanNperPrincipal($money, $nper) + $this->nperInterest($money, $interest);
         }
