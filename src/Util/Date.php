@@ -1,5 +1,5 @@
 <?php
-namespace Finance\Util;
+namespace MiaoChe168\Finance\Util;
 
 class Date
 {

@@ -1,16 +1,16 @@
 <?php
+declare(strict_types=1);
+namespace MiaoChe168\Finance\Util\CustomerRepayment;
 
-namespace Finance\Util\Repayment;
-
-use Finance\Util\Date;
+use MiaoChe168\Finance\Util\Date;
 use MiaoChe168\Finance\Util\CheckUtilTrait;
-use MiaoChe168\Finance\Util\NperInterestTrait;
 use MiaoChe168\Finance\Util\RepaymentInterface;
+use MiaoChe168\Finance\Util\NperInterestTrait;
 
-class BeforeInterest implements RepaymentInterface
+abstract class EqualPrincipalAbstract implements RepaymentInterface
 {
-    use NperInterestTrait;
     use CheckUtilTrait;
+    use NperInterestTrait;
 
     /**
      * 获取计算结果
@@ -35,6 +35,28 @@ class BeforeInterest implements RepaymentInterface
     }
 
     /**
+     * 第一期应还本金
+     * @param int $money
+     * @param int $nper
+     * @return float|int
+     */
+    private function fristNperPrincipal(int $money, int $nper)
+    {
+        return $money-intval($money/$nper)*($nper-1);
+    }
+
+    /**
+     * 非第一期应还本金
+     * @param int $money
+     * @param int $nper
+     * @return int
+     */
+    private function loanNperPrincipal(int $money, int $nper):int
+    {
+        return intval($money-$money/$nper*($nper-1));
+    }
+
+    /**
      * 应还利息
      * @param int $money
      * @param float $interest
@@ -44,7 +66,7 @@ class BeforeInterest implements RepaymentInterface
      */
     public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        return $nper === $currentNper ? 0 : $this->nperInterest($money, $interest);
+        return $currentNper === $nper ? 0 : $this->nperInterest($money, $interest);
     }
 
     /**
@@ -56,7 +78,11 @@ class BeforeInterest implements RepaymentInterface
      */
     public function shouldMoney(int $money, int $nper, int $currentNper)
     {
-        return $nper === $currentNper ? $money : 0;
+        if ($currentNper !== 1) {
+            return $currentNper <= 0 ? 0 : $this->loanNperPrincipal($money, $nper);
+        } else {
+            return $this->fristNperPrincipal($money, $nper);
+        }
     }
 
     /**
@@ -81,7 +107,13 @@ class BeforeInterest implements RepaymentInterface
      */
     public function surplusPrincipal(int $money, int $nper, int $currentNper)
     {
-        return $nper === $currentNper ? 0 : $money;
+        if ($currentNper !== 1) {
+            return $currentNper === 0 ? $money : $money
+                - ($this->fristNperPrincipal($money, $nper))
+                - ($this->loanNperPrincipal($money, $nper) * ($currentNper - 1));
+        } else {
+            return $money - $this->fristNperPrincipal($money, $nper);
+        }
     }
 
     /**
@@ -94,7 +126,15 @@ class BeforeInterest implements RepaymentInterface
      */
     public function rental(int $money, float $interest, int $nper, int $currentNper)
     {
-        return $nper === $currentNper ? $money : $this->nperInterest($money, $interest);
+        if ($currentNper === 1) {
+            return $this->fristNperPrincipal($money, $nper) + $this->nperInterest($money, $interest);
+        } elseif ($currentNper === 0) {
+            return $this->nperInterest($money, $interest);
+        } elseif ($currentNper === $nper) {
+            return $this->loanNperPrincipal($money, $nper);
+        } else {
+            return $this->loanNperPrincipal($money, $nper) + $this->nperInterest($money, $interest);
+        }
     }
 
     /**

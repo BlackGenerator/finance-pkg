@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 namespace MiaoChe168\Finance\Util;
 
 trait NperInterestTrait
@@ -10,7 +10,7 @@ trait NperInterestTrait
      * @param float $interest
      * @return string
      */
-    private function nperInterest(int $money, float $interest)
+    private function nperInterest(int $money, float $interest):string
     {
         return sprintf('%.2f', $money * $interest / 100);
     }
