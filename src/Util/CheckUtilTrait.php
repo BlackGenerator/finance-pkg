@@ -1,10 +1,10 @@
 <?php
-
+declare(strict_types=1);
 namespace MiaoChe168\Finance\Util;
 
 use Finance\Util\Date;
 
-trait CheckUtil
+trait CheckUtilTrait
 {
     /**
      * 检查期数
@@ -14,7 +14,7 @@ trait CheckUtil
      */
     private function checkNper(int $nper, int $currentNper):bool
     {
-        return $nper > 0 && $currentNper >= 0 ? ($currentNper > $nper ? (false) : (true)) : false;
+        return $nper <= 0 || $currentNper < 0 ? false : ($currentNper > $nper ? false : true);
     }
 
     /**

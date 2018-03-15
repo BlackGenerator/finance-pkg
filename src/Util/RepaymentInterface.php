@@ -1,0 +1,73 @@
+<?php
+
+namespace MiaoChe168\Finance\Util;
+
+interface RepaymentInterface
+{
+
+    /**
+     * 应还利息
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @return int|string
+     */
+    public function shouldInterest(int $money, float $interest, int $nper, int $currentNper);
+
+    /**
+     * 应还本金
+     * @param int $money
+     * @param int $nper
+     * @param int $currentNper
+     * @return float|int
+     */
+    public function shouldMoney(int $money, int $nper, int $currentNper);
+
+    /**
+     * 实际还息
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @return string
+     */
+    public function actualInterest(int $money, float $interest, int $nper, int $currentNper);
+
+    /**
+     * 剩余本金
+     * @param int $money
+     * @param int $nper
+     * @param int $currentNper
+     * @return bool|float|int
+     */
+    public function surplusPrincipal(int $money, int $nper, int $currentNper);
+
+    /**
+     * 应还总额
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @return float|int|string
+     */
+    public function rental(int $money, float $interest, int $nper, int $currentNper);
+
+    /**
+     * 当前还款日期
+     * @param int $currentNper
+     * @param string $date
+     * @return bool|string
+     */
+    public function currentRepaymentDate(int $currentNper, string $date);
+
+    /**
+     * 下期还款日期
+     * @param int $nper
+     * @param int $currentNper
+     * @param string $date
+     * @return bool|string
+     */
+    public function nextRepaymentDate(int $nper, int $currentNper, string $date);
+
+}
