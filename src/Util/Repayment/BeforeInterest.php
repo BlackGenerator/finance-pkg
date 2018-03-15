@@ -1,0 +1,122 @@
+<?php
+
+namespace Finance\Util\Repayment;
+
+use Finance\Util\Date;
+use MiaoChe168\Finance\Util\CheckUtilTrait;
+use MiaoChe168\Finance\Util\NperInterestTrait;
+use MiaoChe168\Finance\Util\RepaymentInterface;
+
+class BeforeInterest implements RepaymentInterface
+{
+    use NperInterestTrait;
+    use CheckUtilTrait;
+
+    /**
+     * 获取计算结果
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @param string $date
+     * @return array|bool
+     */
+    public function getResult(int $money, float $interest, int $nper, int $currentNper, string $date)
+    {
+        return $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
+            'should_interest' => $this->shouldInterest($money, $interest, $nper, $currentNper),
+            'should_money' => $this->shouldMoney($money, $nper, $currentNper),
+            'actual_interest' => $this->actualInterest($money, $interest, $nper, $currentNper),
+            'surplus_principal' => $this->surplusPrincipal($money, $nper, $currentNper),
+            'rental' => $this->rental($money, $interest, $nper, $currentNper),
+            'current_repayment_time' => $this->currentRepaymentDate($currentNper, $date),
+            'next_repayment_time' => $this->nextRepaymentDate($nper, $currentNper, $date),
+        ] : false;
+    }
+
+    /**
+     * 应还利息
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @return int|string
+     */
+    public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
+    {
+        return $nper === $currentNper ? 0 : $this->nperInterest($money, $interest);
+    }
+
+    /**
+     * 应还本金
+     * @param int $money
+     * @param int $nper
+     * @param int $currentNper
+     * @return float|int
+     */
+    public function shouldMoney(int $money, int $nper, int $currentNper)
+    {
+        return $nper === $currentNper ? $money : 0;
+    }
+
+    /**
+     * 实际还息
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @return string
+     */
+    public function actualInterest(int $money, float $interest, int $nper, int $currentNper)
+    {
+        return $this->shouldInterest($money, $interest, $nper, $currentNper);
+    }
+
+    /**
+     * 剩余本金
+     * @param int $money
+     * @param int $nper
+     * @param int $currentNper
+     * @return bool|float|int
+     */
+    public function surplusPrincipal(int $money, int $nper, int $currentNper)
+    {
+        return $nper === $currentNper ? 0 : $money;
+    }
+
+    /**
+     * 应还总额
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @return float|int|string
+     */
+    public function rental(int $money, float $interest, int $nper, int $currentNper)
+    {
+        return $nper === $currentNper ? $money : $this->nperInterest($money, $interest);
+    }
+
+    /**
+     * 当前还款日期
+     * @param int $currentNper
+     * @param string $date
+     * @return bool|string
+     */
+    public function currentRepaymentDate(int $currentNper, string $date)
+    {
+        return Date::dateAddMonth($date, $currentNper);
+    }
+
+    /**
+     * 下期还款日期
+     * @param int $nper
+     * @param int $currentNper
+     * @param string $date
+     * @return bool|string
+     */
+    public function nextRepaymentDate(int $nper, int $currentNper, string $date)
+    {
+        return $currentNper === $nper ? '' : Date::dateAddMonth($date, $currentNper + 1);
+    }
+}
