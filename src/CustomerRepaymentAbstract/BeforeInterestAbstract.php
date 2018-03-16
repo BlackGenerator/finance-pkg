@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace MiaoChe168\Finance\Util\CustomerRepayment;
+namespace MiaoChe168\Finance\Util\CustomerRepaymentAbstract;
 
 use MiaoChe168\Finance\Util\Date;
 use MiaoChe168\Finance\Util\CheckUtilTrait;
@@ -11,28 +11,6 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
 {
     use NperInterestTrait;
     use CheckUtilTrait;
-
-    /**
-     * 获取计算结果
-     * @param int $money
-     * @param float $interest
-     * @param int $nper
-     * @param int $currentNper
-     * @param string $date
-     * @return array|bool
-     */
-    public function getResult(int $money, float $interest, int $nper, int $currentNper, string $date)
-    {
-        return $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
-            'should_interest' => $this->shouldInterest($money, $interest, $nper, $currentNper),
-            'should_money' => $this->shouldMoney($money, $nper, $currentNper),
-            'actual_interest' => $this->actualInterest($money, $interest, $nper, $currentNper),
-            'surplus_principal' => $this->surplusPrincipal($money, $nper, $currentNper),
-            'rental' => $this->rental($money, $interest, $nper, $currentNper),
-            'current_repayment_time' => $this->currentRepaymentDate($currentNper, $date),
-            'next_repayment_time' => $this->nextRepaymentDate($nper, $currentNper, $date),
-        ] : false;
-    }
 
     /**
      * 应还利息

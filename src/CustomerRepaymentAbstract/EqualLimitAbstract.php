@@ -1,6 +1,6 @@
 <?php
 
-namespace MiaoChe168\Finance\Util\CustomerRepayment;
+namespace MiaoChe168\Finance\Util\CustomerRepaymentAbstract;
 
 use MiaoChe168\Finance\Util\CheckUtilTrait;
 use MiaoChe168\Finance\Util\NperInterestTrait;

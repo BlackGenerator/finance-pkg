@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace MiaoChe168\Finance\Util\CustomerRepayment;
+namespace MiaoChe168\Finance\Util\CustomerRepaymentAbstract;
 
 use MiaoChe168\Finance\Util\Date;
 use MiaoChe168\Finance\Util\CheckUtilTrait;
