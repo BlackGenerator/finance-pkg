@@ -26,4 +26,14 @@ trait CheckUtilTrait
     {
         return !Date::verification($date) ? false : true;
     }
+
+    /**
+     * 检查方案
+     * @param string $plan
+     * @return bool
+     */
+    protected function checkPlan(string $plan):bool
+    {
+        return $plan === 'beforeInterest' || $plan === 'equalPrincipal' || $plan === 'equalLimit' ? true : false;
+    }
 }

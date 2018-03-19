@@ -16,6 +16,7 @@ class Date
 
 
     /**
+     * 获取30天后的日期
      * @param string $date
      * @param int $number
      * @return bool|string
@@ -29,6 +30,25 @@ class Date
                 return $date;
             } else {
                 return date('Y-m-d', strtotime('+' . (30 * $number) . ' day', strtotime($date)));
+            }
+        }
+    }
+
+    /**
+     * 获取非零整数天后的日期
+     * @param string $date
+     * @param int $number
+     * @return bool|false|string
+     */
+    public static function dateAddDays(string $date, int $number)
+    {
+        if (!self::verification($date)) {
+            return false;
+        } else {
+            if ($number <= 0) {
+                return $date;
+            } else {
+                return date('Y-m-d', strtotime('+' . $number . ' day', strtotime($date)));
             }
         }
     }
