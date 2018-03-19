@@ -2,8 +2,6 @@
 declare(strict_types=1);
 namespace MiaoChe168\Finance\Util;
 
-use MiaoChe168\Finance\Util\Date;
-
 trait CheckUtilTrait
 {
     /**
