@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 namespace MiaoChe168\Finance\CustomerRepayment;
 
 use MiaoChe168\Finance\Util\CustomerRepaymentAbstract\BeforeInterestAbstract;
@@ -35,6 +35,15 @@ class OverdueRepayment
         };
     }
 
+    /**
+     * @param string $plan
+     * @param int $money
+     * @param float $interest
+     * @param int $nper
+     * @param int $currentNper
+     * @param string $date
+     * @return array|bool
+     */
     public function getResult(string $plan, int $money, float $interest, int $nper, int $currentNper, string $date)
     {
         return $this->checkPlan($plan) && $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
@@ -57,7 +66,7 @@ class OverdueRepayment
      * @param int $days
      * @return int
      */
-    public function setOverdueDays(int $days)
+    public function setOverdueDays(int $days):int
     {
         return $this->overdueDays = $days;
     }

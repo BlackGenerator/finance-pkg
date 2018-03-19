@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 namespace MiaoChe168\Finance\CustomerRepayment;
 
 use MiaoChe168\Finance\Util\CustomerRepaymentAbstract\BeforeInterestAbstract;
