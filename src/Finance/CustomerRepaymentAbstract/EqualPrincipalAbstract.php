@@ -26,7 +26,7 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
         return $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
             'should_interest' => $this->shouldInterest($money, $interest, $nper, $currentNper),
             'should_money' => $this->shouldMoney($money, $nper, $currentNper),
-            'actual_interest' => $this->actualInterest($money, $interest, $nper, $currentNper),
+            'surplusInterest' => $this->actualInterest($money, $interest, $nper, $currentNper),
             'surplus_principal' => $this->surplusPrincipal($money, $nper, $currentNper),
             'rental' => $this->rental($money, $interest, $nper, $currentNper),
             'current_repayment_time' => $this->currentRepaymentDate($currentNper, $date),
@@ -57,14 +57,14 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
     }
 
     /**
-     * 应还利息
+     * 剩余利息
      * @param int $money
      * @param float $interest
      * @param int $nper
      * @param int $currentNper
      * @return int|string
      */
-    public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
+    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper)
     {
         return $currentNper === $nper ? 0 : $this->nperInterest($money, $interest);
     }

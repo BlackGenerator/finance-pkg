@@ -25,14 +25,14 @@ interface RepaymentInterface
     public function shouldMoney(int $money, int $nper, int $currentNper);
 
     /**
-     * 实际还息
+     * 剩余利息
      * @param int $money
      * @param float $interest
      * @param int $nper
      * @param int $currentNper
      * @return string
      */
-    public function actualInterest(int $money, float $interest, int $nper, int $currentNper);
+    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper);
 
     /**
      * 剩余本金

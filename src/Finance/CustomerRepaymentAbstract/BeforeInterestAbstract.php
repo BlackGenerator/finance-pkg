@@ -38,16 +38,16 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
     }
 
     /**
-     * 实际还息
+     * 剩余利息
      * @param int $money
      * @param float $interest
      * @param int $nper
      * @param int $currentNper
      * @return string
      */
-    public function actualInterest(int $money, float $interest, int $nper, int $currentNper):string
+    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper):string
     {
-        return $this->shouldInterest($money, $interest, $nper, $currentNper);
+        return ($nper - ($currentNper + 1)) *  $this->nperInterest($money, $interest);
     }
 
     /**

@@ -21,7 +21,7 @@ trait ResultTrait
         return $this->checkPlan($plan) && $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
             'shouldInterest' => $this->$plan->shouldInterest($money, $interest, $nper, $currentNper),
             'shouldMoney' => $this->$plan->shouldMoney($money, $nper, $currentNper),
-            'actualInterest' => $this->$plan->actualInterest($money, $interest, $nper, $currentNper),
+            'surplusInterest' => $this->$plan->actualInterest($money, $interest, $nper, $currentNper),
             'surplusPrincipal' => $this->$plan->surplusPrincipal($money, $nper, $currentNper),
             'rental' => $this->$plan->rental($money, $interest, $nper, $currentNper),
             'currentRepaymentDate' => $this->$plan->currentRepaymentDate($currentNper, $date),
