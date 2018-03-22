@@ -24,8 +24,8 @@ trait ResultTrait
             'actualInterest' => $this->$plan->actualInterest($money, $interest, $nper, $currentNper),
             'surplusPrincipal' => $this->$plan->surplusPrincipal($money, $nper, $currentNper),
             'rental' => $this->$plan->rental($money, $interest, $nper, $currentNper),
-            'currentRepaymentTime' => $this->$plan->currentRepaymentDate($currentNper, $date),
-            'nextRepaymentTime' => $this->$plan->nextRepaymentDate($nper, $currentNper, $date),
+            'currentRepaymentDate' => $this->$plan->currentRepaymentDate($currentNper, $date),
+            'nextRepaymentDate' => $this->$plan->nextRepaymentDate($nper, $currentNper, $date),
         ] : false;
     }
 }
