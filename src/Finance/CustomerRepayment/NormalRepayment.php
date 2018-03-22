@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 namespace MiaoChe168\Finance\CustomerRepayment;
-
-use MiaoChe168\Finance\Util\CustomerRepaymentAbstract\BeforeInterestAbstract;
-use MiaoChe168\Finance\Util\CustomerRepaymentAbstract\EqualLimitAbstract;
-use MiaoChe168\Finance\Util\CustomerRepaymentAbstract\EqualPrincipalAbstract;
+use MiaoChe168\Finance\CustomerRepaymentAbstract\BeforeInterestAbstract;
+use MiaoChe168\Finance\CustomerRepaymentAbstract\EqualLimitAbstract;
+use MiaoChe168\Finance\CustomerRepaymentAbstract\EqualPrincipalAbstract;
 use MiaoChe168\Finance\Util\ResultTrait;
+
 
 /**
  * 正常还款

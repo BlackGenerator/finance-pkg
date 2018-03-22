@@ -6,23 +6,9 @@
     "require": {
         "php": ">=7.1"
     },
-    "repositories": [
-        {
-            "type": "vcs",
-            "url":  "git@gitee.com:miaoche168/FinancePkg.git"
-        }
-    ],
     "autoload": {
         "psr-4": {
-            "MiaoChe168\\Finance\\": "src/"
+            "MiaoChe168\\Finance\\": "src/Finance"
         }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "MiaoChe168\\Test\\": "test/MiaoChe168/Test/"
-        }
-    },
-    "require-dev": {
-        "phpunit/phpunit": "^6.2"
     }
 }
