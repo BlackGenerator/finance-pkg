@@ -76,17 +76,18 @@ abstract class EqualLimitAbstract implements RepaymentInterface
         $data = $money;
         $sum = $money;
         $count = count($this->principal);
-        for ($i=0; $i<$count; $i++) {
+        for ($i=0; $i<$count-1; $i++) {
             $data -= $this->principal[$i];
             $sum += $data;
         }
 
         $array = $money;
-        for($j=0;$j<$currentNper-1;$j++){
+        for($j=0;$j<$currentNper-2;$j++){
             $money -= $this->principal[$j];
             $array += $money;
         }
-        return $this->nperInterest($sum - $array, $interest);
+        return $currentNper == 1 ? $this->nperInterest($sum - $money, $interest) :
+            $this->nperInterest($sum - $array, $interest);
 //        return $this->shouldInterest($sum, $interest, $nper, $currentNper);
         // TODO: Implement actualInterest() method.
     }
@@ -107,7 +108,7 @@ abstract class EqualLimitAbstract implements RepaymentInterface
             $data = $money;
             for ($i=0; $i<=$count; $i++) {
                 $data -= $this->principal[$i];
-                if ($i == $currentNper - 1) {
+                if ($i == $currentNper - 2) {
                     return $data;
                 }
             }
