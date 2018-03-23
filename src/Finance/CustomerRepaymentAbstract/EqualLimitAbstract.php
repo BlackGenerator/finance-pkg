@@ -101,7 +101,7 @@ abstract class EqualLimitAbstract implements RepaymentInterface
      */
     public function surplusPrincipal(int $money, int $nper, int $currentNper)
     {
-        if ($currentNper == 0) {
+        if ($currentNper == 1) {
             return $money;
         } else {
             $count = count($this->principal);
