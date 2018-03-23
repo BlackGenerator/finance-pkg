@@ -27,7 +27,7 @@ abstract class EqualLimitAbstract implements RepaymentInterface
     public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
     {
         if ($currentNper == 1) {
-            return $this->nperInterest($this->principal[$currentNper], $interest);
+            return $this->nperInterest($money - $this->principal[$currentNper - 1], $interest);
         } elseif ($currentNper == $nper) {
             return 0;
         } else {
@@ -51,12 +51,12 @@ abstract class EqualLimitAbstract implements RepaymentInterface
      */
     public function shouldMoney(int $money, int $nper, int $currentNper)
     {
-        if ($currentNper == 0) {
-            return 0;
+        if ($currentNper == 1) {
+            return $this->principal[$currentNper - 1];
         } else {
             $count = count($this->principal);
             for ($i=0; $i<=$count; $i++) {
-                if ($i == $currentNper - 1) {
+                if ($i == $currentNper - 2) {
                     return $this->principal[$i];
                 }
             }
