@@ -11,7 +11,7 @@ abstract class EqualLimitAbstract implements RepaymentInterface
     use NperInterestTrait;
     protected $principal;
 
-    protected function init(array $principal)
+    public function init(array $principal)
     {
         $this->principal = $principal;
     }
