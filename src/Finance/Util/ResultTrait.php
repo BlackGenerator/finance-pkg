@@ -16,8 +16,11 @@ trait ResultTrait
      * @param string $date
      * @return array|bool
      */
-    public function getResult(string $plan, int $money, float $interest, int $nper, int $currentNper, string $date)
+    public function getResult(string $plan, int $money, float $interest, int $nper, int $currentNper, string $date, array $principal)
     {
+        if($plan == 'equalLimit'){
+            $this->$plan->init($principal);
+        }
         return $this->checkPlan($plan) && $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
             'shouldInterest' => $this->$plan->shouldInterest($money, $interest, $nper, $currentNper),
             'shouldMoney' => $this->$plan->shouldMoney($money, $nper, $currentNper),
