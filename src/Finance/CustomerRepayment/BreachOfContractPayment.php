@@ -46,15 +46,15 @@ class BreachOfContractPayment
     public function getResult(string $plan, int $money, float $interest, int $nper, int $currentNper, string $date)
     {
         return $this->checkPlan($plan) && $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
-            'should_interest' => $this->$plan->shouldInterest($money, $interest, $nper, $currentNper),
-            'should_money' => $this->$plan->shouldMoney($money, $nper, $currentNper),
-            'actual_interest' => $this->$plan->actualInterest($money, $interest, $nper, $currentNper),
-            'surplus_principal' => $this->$plan->surplusPrincipal($money, $nper, $currentNper),
+            'shouldInterest' => $this->$plan->shouldInterest($money, $interest, $nper, $currentNper),
+            'shouldMoney' => $this->$plan->shouldMoney($money, $nper, $currentNper),
+            'surplusInterest' => $this->$plan->surplusInterest($money, $interest, $nper, $currentNper),
+            'surplusPrincipal' => $this->$plan->surplusPrincipal($money, $nper, $currentNper),
             'rental' => $this->$plan->rental($money, $interest, $nper, $currentNper),
-            'current_repayment_time' =>
+            'currentRepaymentDate' =>
                 $this->$plan->currentRepaymentDate($currentNper, $date)
                 + Date::dateAddDays($date, $this->breachOfContractDays),
-            'next_repayment_time' =>
+            'nextRepaymentDate' =>
                 $this->$plan->nextRepaymentDate($nper, $currentNper, $date)
                 + Date::dateAddDays($date, $this->breachOfContractDays),
         ] : false;
