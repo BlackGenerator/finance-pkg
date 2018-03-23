@@ -73,7 +73,21 @@ abstract class EqualLimitAbstract implements RepaymentInterface
      */
     public function surplusInterest(int $money, float $interest, int $nper, int $currentNper):string
     {
-        return $this->shouldInterest($money, $interest, $nper, $currentNper);
+        $data = $money;
+        $sum = $money;
+        $count = count($this->principal);
+        for ($i=0; $i<$count; $i++) {
+            $data -= $this->principal[$i];
+            $sum += $data;
+        }
+
+        $array = $money;
+        for($j=0;$j<$currentNper-1;$j++){
+            $money -= $this->principal[$j];
+            $array += $money;
+        }
+        return $this->nperInterest($data - $array, $interest);
+//        return $this->shouldInterest($sum, $interest, $nper, $currentNper);
         // TODO: Implement actualInterest() method.
     }
 

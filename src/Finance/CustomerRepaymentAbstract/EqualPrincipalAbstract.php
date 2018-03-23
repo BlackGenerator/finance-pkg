@@ -95,7 +95,7 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
      */
     public function surplusInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        return ($nper - ($currentNper + 1)) *  $this->nperInterest($money, $interest);
+        return ($nper - $currentNper ) *  $this->nperInterest($money, $interest);
     }
 
     /**
@@ -110,9 +110,10 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
         if ($currentNper !== 1) {
             return $currentNper === 0 ? $money : $money
                 - ($this->fristNperPrincipal($money, $nper))
-                - ($this->loanNperPrincipal($money, $nper) * ($currentNper - 1));
+                - ($this->loanNperPrincipal($money, $nper) * ($currentNper - 2));
         } else {
-            return $money - $this->fristNperPrincipal($money, $nper);
+            return $money;
+//            return $money - $this->fristNperPrincipal($money, $nper);
         }
     }
 
