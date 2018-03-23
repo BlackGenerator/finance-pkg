@@ -82,7 +82,7 @@ abstract class EqualLimitAbstract implements RepaymentInterface
         }
 
         $array = $money;
-        for($j=0;$j<$currentNper-2;$j++){
+        for ($j=0; $j<$currentNper-1; $j++) {
             $money -= $this->principal[$j];
             $array += $money;
         }
