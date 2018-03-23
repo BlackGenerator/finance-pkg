@@ -57,14 +57,14 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
     }
 
     /**
-     * 剩余利息
+     * 应还利息
      * @param int $money
      * @param float $interest
      * @param int $nper
      * @param int $currentNper
      * @return int|string
      */
-    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper)
+    public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
     {
         return $currentNper === $nper ? 0 : $this->nperInterest($money, $interest);
     }
@@ -86,16 +86,16 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
     }
 
     /**
-     * 实际还息
+     * 应还利息
      * @param int $money
      * @param float $interest
      * @param int $nper
      * @param int $currentNper
      * @return string
      */
-    public function actualInterest(int $money, float $interest, int $nper, int $currentNper)
+    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        return $this->shouldInterest($money, $interest, $nper, $currentNper);
+        return ($nper - ($currentNper + 1)) *  $this->nperInterest($money, $interest);
     }
 
     /**
