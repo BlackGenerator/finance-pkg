@@ -3,6 +3,10 @@ namespace MiaoChe168\Finance\Util;
 
 class Date
 {
+    public static function dateStringToArray(string $date, string $delimiter = '-')
+    {
+        return explode($delimiter, $date);
+    }
     /**
      * @param string $date
      * @param string $delimiter
@@ -10,7 +14,7 @@ class Date
      */
     public static function verification(string $date, string $delimiter = '-'):bool
     {
-        $dateArray = explode($delimiter, $date);
+        $dateArray = self::dateStringToArray($date, $delimiter);
         return checkdate($dateArray[1], $dateArray[2], $dateArray[0]);
     }
 
