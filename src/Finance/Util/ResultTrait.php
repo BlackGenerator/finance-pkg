@@ -16,7 +16,7 @@ trait ResultTrait
      * @param string $date
      * @return array|bool
      */
-    public function getResult(string $plan, int $money, float $interest, int $nper, int $currentNper, string $date, array $principal)
+    public function getResult(string $plan, int $money, float $interest, int $nper, int $currentNper, string $date, array $principal = null)
     {
         if($plan == 'equalLimit'){
             $this->$plan->init($principal);
