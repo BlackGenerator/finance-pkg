@@ -32,6 +32,6 @@ trait CheckUtilTrait
      */
     protected function checkPlan(string $plan):bool
     {
-        return $plan === 'beforeInterest' || $plan === 'equalPrincipal' || $plan === 'equalLimit' ? true : false;
+        return $plan === 'beforeInterest' || $plan === 'equalPrincipal' || $plan === 'equalLimit' || $plan === 'FinancingEqualPrincipal' ? true : false;
     }
 }

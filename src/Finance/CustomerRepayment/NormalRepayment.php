@@ -4,6 +4,7 @@ namespace MiaoChe168\Finance\CustomerRepayment;
 use MiaoChe168\Finance\CustomerRepaymentAbstract\BeforeInterestAbstract;
 use MiaoChe168\Finance\CustomerRepaymentAbstract\EqualLimitAbstract;
 use MiaoChe168\Finance\CustomerRepaymentAbstract\EqualPrincipalAbstract;
+use MiaoChe168\Finance\CustomerRepaymentAbstract\FinancingEqualPrincipalAbstract;
 use MiaoChe168\Finance\Util\ResultTrait;
 
 
@@ -18,6 +19,7 @@ class NormalRepayment
     private $beforeInterest;
     private $equalPrincipal;
     private $equalLimit;
+    private $financingEqualPrincipal;
 
     /**
      * NormalRepayment constructor.
@@ -29,6 +31,8 @@ class NormalRepayment
         $this->equalPrincipal = new class extends EqualPrincipalAbstract{
         };
         $this->equalLimit = new class extends EqualLimitAbstract{
+        };
+        $this->financingEqualPrincipal = new class extends FinancingEqualPrincipalAbstract{
         };
     }
 }
