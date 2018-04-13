@@ -66,7 +66,7 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
      */
     public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        $shouldMoney = $money - intval($money/$nper)*($nper-1) -  ($currentNper - 1) * intval($money-$money/$nper*($nper-1));
+        $shouldMoney =$money - ($money - intval($money/$nper)*($nper-1)) -  ($currentNper - 1) * intval($money-$money/$nper*($nper-1));
         return $currentNper === $nper ? 0 : $this->nperInterest($shouldMoney, $interest);
     }
 
@@ -97,19 +97,20 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
     public function surplusInterest(int $money, float $interest, int $nper, int $currentNper)
     {
         //第零期利息
-        $totalInterest = $this->nperInterest($money, $interest);
+        $totalInterest = $money;
         //总利息
         for($i=1;$i<$nper;$i++){
-            $totalInterest += $this->nperInterest(($money - intval($money/$nper)*($nper-1) -
-                ($nper - $i) * intval($money-$money/$nper*($nper-1))), $interest);
+            $totalInterest += ($money - ($money - intval($money/$nper)*($nper-1) -
+                    ($nper - $i) * intval($money-$money/$nper*($nper-1))));
         }
 
-        for($j=1;$j<$currentNper;$j++){
-            $totalInterest -= $this->nperInterest(($money - intval($money/$nper)*($nper-1) -
-                ($currentNper - $j) * intval($money-$money/$nper*($nper-1))), $interest);
+        $surplusInterest = $totalInterest - $money;
+        for($j=2;$j<=$currentNper;$j++){
+            $surplusInterest -= ($money - ($money - intval($money/$nper)*($nper-1) -
+                    ($currentNper - $j) * intval($money-$money/$nper*($nper-1))));
         }
 
-        return $totalInterest;
+        return $this->nperInterest($surplusInterest, $interest);
     }
 
     /**
