@@ -15,14 +15,14 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
     /**
      * 应还利息
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
      * @return int|string
      */
-    public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
+    public function shouldInterest(int $money, float $interestRate, int $nper, int $currentNper)
     {
-        return $nper === $currentNper ? 0 : $this->nperInterest($money, $interest);
+        return $nper === $currentNper ? 0 : $this->nperInterest($money, $interestRate);
     }
 
     /**
@@ -40,14 +40,14 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
     /**
      * 剩余利息
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return string
+     * @return float
      */
-    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper):float
+    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float
     {
-        return ($nper - $currentNper) *  $this->nperInterest($money, $interest);
+        return ($nper - $currentNper) *  $this->nperInterest($money, $interestRate);
     }
 
     /**
@@ -55,7 +55,7 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
      * @param int $money
      * @param int $nper
      * @param int $currentNper
-     * @return bool|float|int
+     * @return int
      */
     public function surplusPrincipal(int $money, int $nper, int $currentNper)
     {
@@ -65,14 +65,14 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
     /**
      * 应还总额
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return float|int|string
+     * @return float|int
      */
-    public function rental(int $money, float $interest, int $nper, int $currentNper)
+    public function rental(int $money, float $interestRate, int $nper, int $currentNper)
     {
-        return $nper === $currentNper ? $money : $this->nperInterest($money, $interest);
+        return $nper === $currentNper ? $money : $this->nperInterest($money, $interestRate);
     }
 
     /**

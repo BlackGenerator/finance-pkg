@@ -2,6 +2,8 @@
 declare(strict_types=1);
 namespace MiaoChe168\Finance\Util;
 
+use MiaoChe168\Finance\Exceptions\InvalidParameterException;
+
 trait CheckUtilTrait
 {
     /**
@@ -9,29 +11,47 @@ trait CheckUtilTrait
      * @param int $nper
      * @param int $currentNper
      * @return bool
+     * @throws InvalidParameterException
      */
     private function checkNper(int $nper, int $currentNper):bool
     {
-        return $nper <= 0 || $currentNper < 0 ? false : ($currentNper > $nper ? false : true);
+        if (($nper <= 0 || $currentNper < 0) || ($currentNper > $nper)) {
+            throw new InvalidParameterException();
+        } else {
+            return true;
+        }
     }
 
     /**
      * 检查日期
      * @param string $date
      * @return bool
+     * @throws InvalidParameterException
      */
     private function checkDate(string $date):bool
     {
-        return !Date::verification($date) ? false : true;
+        if (!Date::verification($date)) {
+            throw new InvalidParameterException();
+        } else {
+            return true;
+        }
     }
 
     /**
      * 检查方案
      * @param string $plan
      * @return bool
+     * @throws InvalidParameterException
      */
     protected function checkPlan(string $plan):bool
     {
-        return $plan === 'beforeInterest' || $plan === 'equalPrincipal' || $plan === 'equalLimit' || $plan === 'financingEqualPrincipal' ? true : false;
+        if ('beforeInterest' !== $plan
+            && 'equalPrincipal' !== $plan
+            && 'equalLimit' !== $plan
+            && $plan !== 'financingEqualPrincipal') {
+            throw new InvalidParameterException();
+        } else {
+            return true;
+        }
     }
 }

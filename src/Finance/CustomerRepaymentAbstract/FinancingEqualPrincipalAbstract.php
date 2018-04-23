@@ -15,23 +15,25 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
     /**
      * 获取计算结果
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
      * @param string $date
-     * @return array|bool
+     * @return array
+     * @throws \MiaoChe168\Finance\Exceptions\InvalidParameterException
      */
-    public function getResult(int $money, float $interest, int $nper, int $currentNper, string $date)
+    public function getResult(int $money, float $interestRate, int $nper, int $currentNper, string $date)
     {
-        return $this->checkNper($nper, $currentNper) && $this->checkDate($date) ? [
-            'shouldInterest' => $this->shouldInterest($money, $interest, $nper, $currentNper),
-            'shouldMoney' => $this->shouldMoney($money, $nper, $currentNper),
-            'surplusInterest' => $this->surplusInterest($money, $interest, $nper, $currentNper),
-            'surplusPrincipal' => $this->surplusPrincipal($money, $nper, $currentNper),
-            'rental' => $this->rental($money, $interest, $nper, $currentNper),
-            'currentRepaymentDate' => $this->currentRepaymentDate($currentNper, $date),
-            'nextRepaymentDate' => $this->nextRepaymentDate($nper, $currentNper, $date),
-        ] : false;
+        $this->checkNper($nper, $currentNper) && $this->checkDate($date);
+        return [
+                'shouldInterest' => $this->shouldInterest($money, $interestRate, $nper, $currentNper),
+                'shouldMoney' => $this->shouldMoney($money, $nper, $currentNper),
+                'surplusInterest' => $this->surplusInterest($money, $interestRate, $nper, $currentNper),
+                'surplusPrincipal' => $this->surplusPrincipal($money, $nper, $currentNper),
+                'rental' => $this->rental($money, $interestRate, $nper, $currentNper),
+                'currentRepaymentDate' => $this->currentRepaymentDate($currentNper, $date),
+                'nextRepaymentDate' => $this->nextRepaymentDate($nper, $currentNper, $date),
+            ];
     }
 
     /**
@@ -62,7 +64,7 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
      * @param float $interest
      * @param int $nper
      * @param int $currentNper
-     * @return int|string
+     * @return float|int
      */
     public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
     {
@@ -89,28 +91,28 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
     /**
      * 剩余利息
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return string
+     * @return float
      */
-    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper)
+    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float
     {
         //第零期利息
         $totalInterest = $money;
         //总利息
-        for($i=1;$i<$nper;$i++){
+        for ($i=1; $i<$nper; $i++) {
             $totalInterest += ($money - ($money - intval($money/$nper)*($nper-1) -
                     ($nper - $i) * intval($money-$money/$nper*($nper-1))));
         }
 
         $surplusInterest = $totalInterest - $money;
-        for($j=2;$j<=$currentNper;$j++){
+        for ($j=2; $j<=$currentNper; $j++) {
             $surplusInterest -= ($money - ($money - intval($money/$nper)*($nper-1) -
                     ($currentNper - $j) * intval($money-$money/$nper*($nper-1))));
         }
 
-        return $this->nperInterest($surplusInterest, $interest);
+        return $this->nperInterest($surplusInterest, $interestRate);
     }
 
     /**
@@ -135,21 +137,21 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
     /**
      * 应还总额
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return float|int|string
+     * @return float|int
      */
-    public function rental(int $money, float $interest, int $nper, int $currentNper)
+    public function rental(int $money, float $interestRate, int $nper, int $currentNper)
     {
         if ($currentNper === 1) {
-            return $this->fristNperPrincipal($money, $nper) + $this->nperInterest($money, $interest);
+            return $this->fristNperPrincipal($money, $nper) + $this->nperInterest($money, $interestRate);
         } elseif ($currentNper === 0) {
-            return $this->nperInterest($money, $interest);
+            return $this->nperInterest($money, $interestRate);
         } elseif ($currentNper === $nper) {
             return $this->loanNperPrincipal($money, $nper);
         } else {
-            return $this->loanNperPrincipal($money, $nper) + $this->nperInterest($money, $interest);
+            return $this->loanNperPrincipal($money, $nper) + $this->nperInterest($money, $interestRate);
         }
     }
 
