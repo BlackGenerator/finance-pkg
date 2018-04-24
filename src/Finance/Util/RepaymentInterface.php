@@ -32,7 +32,7 @@ interface RepaymentInterface
      * @param int $currentNper
      * @return float
      */
-    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float ;
+    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float;
 
     /**
      * 剩余本金

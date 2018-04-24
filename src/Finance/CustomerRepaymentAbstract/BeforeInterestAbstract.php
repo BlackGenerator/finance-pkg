@@ -2,15 +2,16 @@
 declare(strict_types=1);
 namespace MiaoChe168\Finance\CustomerRepaymentAbstract;
 
-use MiaoChe168\Finance\Util\Date;
 use MiaoChe168\Finance\Util\CheckUtilTrait;
 use MiaoChe168\Finance\Util\NperInterestTrait;
+use MiaoChe168\Finance\Util\RepaymentDateTrait;
 use MiaoChe168\Finance\Util\RepaymentInterface;
 
 abstract class BeforeInterestAbstract implements RepaymentInterface
 {
     use NperInterestTrait;
     use CheckUtilTrait;
+    use RepaymentDateTrait;
 
     /**
      * 应还利息
@@ -18,7 +19,7 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
      * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return int|string
+     * @return float|int
      */
     public function shouldInterest(int $money, float $interestRate, int $nper, int $currentNper)
     {
@@ -57,7 +58,7 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
      * @param int $currentNper
      * @return int
      */
-    public function surplusPrincipal(int $money, int $nper, int $currentNper)
+    public function surplusPrincipal(int $money, int $nper, int $currentNper):int
     {
         return $money;
     }
@@ -73,28 +74,5 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
     public function rental(int $money, float $interestRate, int $nper, int $currentNper)
     {
         return $nper === $currentNper ? $money : $this->nperInterest($money, $interestRate);
-    }
-
-    /**
-     * 当前还款日期
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function currentRepaymentDate(int $currentNper, string $date)
-    {
-        return Date::dateAddMonth($date, $currentNper);
-    }
-
-    /**
-     * 下期还款日期
-     * @param int $nper
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function nextRepaymentDate(int $nper, int $currentNper, string $date)
-    {
-        return $currentNper === $nper ? '' : Date::dateAddMonth($date, $currentNper + 1);
     }
 }

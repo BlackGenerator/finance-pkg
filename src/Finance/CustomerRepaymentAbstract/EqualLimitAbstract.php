@@ -2,13 +2,14 @@
 
 namespace MiaoChe168\Finance\CustomerRepaymentAbstract;
 
-use MiaoChe168\Finance\Util\Date;
 use MiaoChe168\Finance\Util\NperInterestTrait;
+use MiaoChe168\Finance\Util\RepaymentDateTrait;
 use MiaoChe168\Finance\Util\RepaymentInterface;
 
 abstract class EqualLimitAbstract implements RepaymentInterface
 {
     use NperInterestTrait;
+    use RepaymentDateTrait;
     protected static $principal;
 
     public function init(array $principal):self
@@ -68,9 +69,9 @@ abstract class EqualLimitAbstract implements RepaymentInterface
      * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return string
+     * @return float
      */
-    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):string
+    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float
     {
         $data = $money;
         $sum = $money;
@@ -126,28 +127,5 @@ abstract class EqualLimitAbstract implements RepaymentInterface
     {
         return $this->shouldMoney($money, $nper, $currentNper)
             + $this->shouldInterest($money, $interestRate, $nper, $currentNper);
-    }
-
-    /**
-     * 当前还款日期
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function currentRepaymentDate(int $currentNper, string $date)
-    {
-        return Date::dateAddMonth($date, $currentNper);
-    }
-
-    /**
-     * 下期还款日期
-     * @param int $nper
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function nextRepaymentDate(int $nper, int $currentNper, string $date)
-    {
-        return $currentNper === $nper ? '' : Date::dateAddMonth($date, $currentNper + 1);
     }
 }

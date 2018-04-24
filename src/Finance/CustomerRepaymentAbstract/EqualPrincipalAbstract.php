@@ -2,8 +2,8 @@
 declare(strict_types=1);
 namespace MiaoChe168\Finance\CustomerRepaymentAbstract;
 
-use MiaoChe168\Finance\Util\Date;
 use MiaoChe168\Finance\Util\CheckUtilTrait;
+use MiaoChe168\Finance\Util\RepaymentDateTrait;
 use MiaoChe168\Finance\Util\RepaymentInterface;
 use MiaoChe168\Finance\Util\NperInterestTrait;
 
@@ -11,6 +11,7 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
 {
     use CheckUtilTrait;
     use NperInterestTrait;
+    use RepaymentDateTrait;
 
     /**
      * 第一期应还本金
@@ -20,18 +21,18 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
      */
     private function fristNperPrincipal(int $money, int $nper)
     {
-        return $money-intval($money/$nper)*($nper-1);
+        return $money - floor($money/$nper)*($nper-1);
     }
 
     /**
      * 非第一期应还本金
      * @param int $money
      * @param int $nper
-     * @return int
+     * @return float
      */
-    private function loanNperPrincipal(int $money, int $nper):int
+    private function loanNperPrincipal(int $money, int $nper):float
     {
-        return intval($money-$money/$nper*($nper-1));
+        return floor($money-$money/$nper*($nper-1));
     }
 
     /**
@@ -69,9 +70,9 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
      * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return float|int
+     * @return float
      */
-    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper)
+    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float
     {
         return ($nper - $currentNper ) *  $this->nperInterest($money, $interestRate);
     }
@@ -81,7 +82,7 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
      * @param int $money
      * @param int $nper
      * @param int $currentNper
-     * @return bool|float|int
+     * @return float|int
      */
     public function surplusPrincipal(int $money, int $nper, int $currentNper)
     {
@@ -114,28 +115,5 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
         } else {
             return $this->loanNperPrincipal($money, $nper) + $this->nperInterest($money, $interestRate);
         }
-    }
-
-    /**
-     * 当前还款日期
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function currentRepaymentDate(int $currentNper, string $date)
-    {
-        return Date::dateAddMonth($date, $currentNper);
-    }
-
-    /**
-     * 下期还款日期
-     * @param int $nper
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function nextRepaymentDate(int $nper, int $currentNper, string $date)
-    {
-        return $currentNper === $nper ? '' : Date::dateAddMonth($date, $currentNper + 1);
     }
 }

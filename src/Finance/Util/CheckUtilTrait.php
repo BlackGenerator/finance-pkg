@@ -30,7 +30,7 @@ trait CheckUtilTrait
      */
     private function checkDate(string $date):bool
     {
-        if (!Date::verification($date)) {
+        if (!DateTrait::verification($date)) {
             throw new InvalidParameterException();
         } else {
             return true;

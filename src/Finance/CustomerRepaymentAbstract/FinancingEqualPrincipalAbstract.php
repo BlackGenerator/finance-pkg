@@ -2,8 +2,8 @@
 declare(strict_types=1);
 namespace MiaoChe168\Finance\CustomerRepaymentAbstract;
 
-use MiaoChe168\Finance\Util\Date;
 use MiaoChe168\Finance\Util\CheckUtilTrait;
+use MiaoChe168\Finance\Util\RepaymentDateTrait;
 use MiaoChe168\Finance\Util\RepaymentInterface;
 use MiaoChe168\Finance\Util\NperInterestTrait;
 
@@ -11,30 +11,7 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
 {
     use CheckUtilTrait;
     use NperInterestTrait;
-
-    /**
-     * 获取计算结果
-     * @param int $money
-     * @param float $interestRate
-     * @param int $nper
-     * @param int $currentNper
-     * @param string $date
-     * @return array
-     * @throws \MiaoChe168\Finance\Exceptions\InvalidParameterException
-     */
-    public function getResult(int $money, float $interestRate, int $nper, int $currentNper, string $date)
-    {
-        $this->checkNper($nper, $currentNper) && $this->checkDate($date);
-        return [
-                'shouldInterest' => $this->shouldInterest($money, $interestRate, $nper, $currentNper),
-                'shouldMoney' => $this->shouldMoney($money, $nper, $currentNper),
-                'surplusInterest' => $this->surplusInterest($money, $interestRate, $nper, $currentNper),
-                'surplusPrincipal' => $this->surplusPrincipal($money, $nper, $currentNper),
-                'rental' => $this->rental($money, $interestRate, $nper, $currentNper),
-                'currentRepaymentDate' => $this->currentRepaymentDate($currentNper, $date),
-                'nextRepaymentDate' => $this->nextRepaymentDate($nper, $currentNper, $date),
-            ];
-    }
+    use RepaymentDateTrait;
 
     /**
      * 第一期应还本金
@@ -44,18 +21,18 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
      */
     private function fristNperPrincipal(int $money, int $nper)
     {
-        return $money-intval($money/$nper)*($nper-1);
+        return $money - floor($money/$nper)*($nper-1);
     }
 
     /**
      * 非第一期应还本金
      * @param int $money
      * @param int $nper
-     * @return int
+     * @return float
      */
-    private function loanNperPrincipal(int $money, int $nper):int
+    private function loanNperPrincipal(int $money, int $nper):float
     {
-        return intval($money-$money/$nper*($nper-1));
+        return floor($money-$money/$nper*($nper-1));
     }
 
     /**
@@ -68,7 +45,8 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
      */
     public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        $shouldMoney =$money - ($money - intval($money/$nper)*($nper-1)) -  ($currentNper - 1) * intval($money-$money/$nper*($nper-1));
+        $shouldMoney =$money - ($money - floor($money/$nper)*($nper-1))
+            -  ($currentNper - 1) * floor($money-$money/$nper*($nper-1));
         return $currentNper === $nper ? 0 : $this->nperInterest($shouldMoney, $interest);
     }
 
@@ -153,28 +131,5 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
         } else {
             return $this->loanNperPrincipal($money, $nper) + $this->nperInterest($money, $interestRate);
         }
-    }
-
-    /**
-     * 当前还款日期
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function currentRepaymentDate(int $currentNper, string $date)
-    {
-        return Date::dateAddMonth($date, $currentNper);
-    }
-
-    /**
-     * 下期还款日期
-     * @param int $nper
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function nextRepaymentDate(int $nper, int $currentNper, string $date)
-    {
-        return $currentNper === $nper ? '' : Date::dateAddMonth($date, $currentNper + 1);
     }
 }
