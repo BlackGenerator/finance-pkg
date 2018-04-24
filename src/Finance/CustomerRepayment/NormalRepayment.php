@@ -7,7 +7,7 @@ use MiaoChe168\Finance\CustomerRepaymentAbstract\BeforeInterestAbstract;
 use MiaoChe168\Finance\CustomerRepaymentAbstract\EqualLimitAbstract;
 use MiaoChe168\Finance\CustomerRepaymentAbstract\EqualPrincipalAbstract;
 use MiaoChe168\Finance\CustomerRepaymentAbstract\FinancingEqualPrincipalAbstract;
-use MiaoChe168\Finance\Util\ResultTrait;
+use MiaoChe168\Finance\RepaymentTrait\ResultTrait;
 
 /**
  * 正常还款

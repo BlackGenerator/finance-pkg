@@ -2,15 +2,15 @@
 declare(strict_types=1);
 namespace MiaoChe168\Finance\CustomerRepaymentAbstract;
 
-use MiaoChe168\Finance\Util\CheckUtilTrait;
-use MiaoChe168\Finance\Util\NperInterestTrait;
-use MiaoChe168\Finance\Util\RepaymentDateTrait;
-use MiaoChe168\Finance\Util\RepaymentInterface;
+use MiaoChe168\Finance\RepaymentTrait\CheckParameterTrait;
+use MiaoChe168\Finance\RepaymentTrait\NperInterestTrait;
+use MiaoChe168\Finance\RepaymentTrait\RepaymentDateTrait;
+use MiaoChe168\Finance\RepaymentInterface\RepaymentInterface;
 
 abstract class BeforeInterestAbstract implements RepaymentInterface
 {
     use NperInterestTrait;
-    use CheckUtilTrait;
+    use CheckParameterTrait;
     use RepaymentDateTrait;
 
     /**

@@ -1,8 +1,9 @@
 <?php
 
-namespace MiaoChe168\Finance\Util;
+namespace MiaoChe168\Finance\RepaymentTrait;
 
 use MiaoChe168\Finance\Exceptions\InvalidDateException;
+use MiaoChe168\Finance\Util\DateTrait;
 
 trait RepaymentDateTrait
 {

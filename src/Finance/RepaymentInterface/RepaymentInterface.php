@@ -1,6 +1,6 @@
 <?php
 
-namespace MiaoChe168\Finance\Util;
+namespace MiaoChe168\Finance\RepaymentInterface;
 
 interface RepaymentInterface
 {

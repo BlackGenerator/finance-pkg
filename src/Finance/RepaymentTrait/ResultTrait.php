@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
-namespace MiaoChe168\Finance\Util;
+namespace MiaoChe168\Finance\RepaymentTrait;
 
 use MiaoChe168\Finance\Exceptions\InvalidParameterException;
 
 trait ResultTrait
 {
-    use CheckUtilTrait;
+    use CheckParameterTrait;
 
     /**
      * 获取计算结果
@@ -34,13 +34,13 @@ trait ResultTrait
         }
         $this->checkNper($nper, $currentNper) && $this->checkDate($date);
             return [
-                'shouldInterest' => $this->shouldInterest($money, $interestRate, $nper, $currentNper),
-                'shouldMoney' => $this->shouldMoney($money, $nper, $currentNper),
-                'surplusInterest' => $this->surplusInterest($money, $interestRate, $nper, $currentNper),
-                'surplusPrincipal' => $this->surplusPrincipal($money, $nper, $currentNper),
-                'rental' => $this->rental($money, $interestRate, $nper, $currentNper),
-                'currentRepaymentDate' => $this->currentRepaymentDate($currentNper, $date),
-                'nextRepaymentDate' => $this->nextRepaymentDate($nper, $currentNper, $date),
+                'shouldInterest' => $this->$plan->shouldInterest($money, $interestRate, $nper, $currentNper),
+                'shouldMoney' => $this->$plan->shouldMoney($money, $nper, $currentNper),
+                'surplusInterest' => $this->$plan->surplusInterest($money, $interestRate, $nper, $currentNper),
+                'surplusPrincipal' => $this->$plan->surplusPrincipal($money, $nper, $currentNper),
+                'rental' => $this->$plan->rental($money, $interestRate, $nper, $currentNper),
+                'currentRepaymentDate' => $this->$plan->currentRepaymentDate($currentNper, $date),
+                'nextRepaymentDate' => $this->$plan->nextRepaymentDate($nper, $currentNper, $date),
             ];
     }
 }

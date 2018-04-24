@@ -2,9 +2,9 @@
 
 namespace MiaoChe168\Finance\CustomerRepaymentAbstract;
 
-use MiaoChe168\Finance\Util\NperInterestTrait;
-use MiaoChe168\Finance\Util\RepaymentDateTrait;
-use MiaoChe168\Finance\Util\RepaymentInterface;
+use MiaoChe168\Finance\RepaymentTrait\NperInterestTrait;
+use MiaoChe168\Finance\RepaymentTrait\RepaymentDateTrait;
+use MiaoChe168\Finance\RepaymentInterface\RepaymentInterface;
 
 abstract class EqualLimitAbstract implements RepaymentInterface
 {
@@ -12,9 +12,12 @@ abstract class EqualLimitAbstract implements RepaymentInterface
     use RepaymentDateTrait;
     protected static $principal;
 
-    public function init(array $principal):self
+    /**
+     * @param array $principal
+     */
+    public function init(array $principal)
     {
-        static::$principal = $principal;
+         static::$principal = $principal;
     }
 
     /**

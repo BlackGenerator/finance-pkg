@@ -24,7 +24,18 @@
 require "vendor/autoload.php";
 
 $repayment = new \MiaoChe168\Finance\CustomerRepayment\NormalRepayment();
-var_dump($repayment->getResult(5200, 0.5, 10, 10, 1, '2011-02-02'));
+try {
+    var_dump($repayment->getResult(
+        'equalLimit',
+        5200,
+        0.5,
+        5,
+        4,
+        '2011-02-02',
+        [1,10,10,12452,141521212]
+    ));
+} catch (\MiaoChe168\Finance\Exceptions\InvalidParameterException $e) {
+}
 
 //$repayment = new \Finance\Util\Repayment(new \Finance\Util\Date());
 //var_dump($repayment->getEqualPrincipal(5200, 0.5, 5, '2011-02-02'));

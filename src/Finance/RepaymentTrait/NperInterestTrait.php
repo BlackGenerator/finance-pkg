@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-namespace MiaoChe168\Finance\Util;
+namespace MiaoChe168\Finance\RepaymentTrait;
 
 trait NperInterestTrait
 {

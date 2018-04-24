@@ -1,10 +1,11 @@
 <?php
 declare(strict_types=1);
-namespace MiaoChe168\Finance\Util;
+namespace MiaoChe168\Finance\RepaymentTrait;
 
 use MiaoChe168\Finance\Exceptions\InvalidParameterException;
+use MiaoChe168\Finance\Util\DateTrait;
 
-trait CheckUtilTrait
+trait CheckParameterTrait
 {
     /**
      * 检查期数
