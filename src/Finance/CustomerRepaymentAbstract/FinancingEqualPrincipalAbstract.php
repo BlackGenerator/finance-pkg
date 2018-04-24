@@ -45,7 +45,7 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
      */
     public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        $shouldMoney =$money - ($money - floor($money/$nper)*($nper-1))
+        $shouldMoney = $money - ($money - floor($money/$nper)*($nper-1))
             -  ($currentNper - 1) * floor($money-$money/$nper*($nper-1));
         return $currentNper === $nper ? 0 : $this->nperInterest($shouldMoney, $interest);
     }
