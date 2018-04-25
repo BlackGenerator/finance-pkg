@@ -1,5 +1,5 @@
 <?php
-
+declare(strict_types=1);
 namespace MiaoChe168\Finance\RepaymentInterface;
 
 interface RepaymentInterface
@@ -69,5 +69,4 @@ interface RepaymentInterface
      * @return bool|string
      */
     public function nextRepaymentDate(int $nper, int $currentNper, string $date);
-
 }
