@@ -29,12 +29,15 @@ try {
         'equalLimit',
         5200,
         0.5,
-        5,
+        1,
         4,
         '2011-02-02',
-        [1,10,10,12452,141521212]
+        [1,10,10,124,141]
     ));
 } catch (\MiaoChe168\Finance\Exceptions\InvalidParameterException $e) {
+    return $e->getPrevious();
+} catch (\MiaoChe168\Finance\Exceptions\InvalidPrincipalException $e) {
+    return $e->getPrevious();
 }
 
 //$repayment = new \Finance\Util\Repayment(new \Finance\Util\Date());

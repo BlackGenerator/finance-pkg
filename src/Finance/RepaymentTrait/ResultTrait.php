@@ -3,10 +3,12 @@ declare(strict_types=1);
 namespace MiaoChe168\Finance\RepaymentTrait;
 
 use MiaoChe168\Finance\Exceptions\InvalidParameterException;
+use MiaoChe168\Finance\Exceptions\InvalidPrincipalException;
 
 trait ResultTrait
 {
     use CheckParameterTrait;
+    use CheckPrincipalTrait;
 
     /**
      * 获取计算结果
@@ -19,6 +21,7 @@ trait ResultTrait
      * @param array|null $principal
      * @return array
      * @throws InvalidParameterException
+     * @throws InvalidPrincipalException
      */
     public function getResult(
         string $plan,
@@ -29,7 +32,9 @@ trait ResultTrait
         string $date,
         array $principal = null
     ):array {
-        if ($plan == 'equalLimit') {
+        if ($plan === 'equalLimit'
+            && $this->checkNperPrincipal($principal, $nper)
+            && $this->checkPrincipalMoney($principal, $money)) {
             $this->$plan->init($principal);
         }
         $this->checkNper($nper, $currentNper) && $this->checkDate($date);

@@ -2,6 +2,7 @@
 
 namespace MiaoChe168\Finance\CustomerRepaymentAbstract;
 
+use MiaoChe168\Finance\RepaymentTrait\CheckPrincipalTrait;
 use MiaoChe168\Finance\RepaymentTrait\NperInterestTrait;
 use MiaoChe168\Finance\RepaymentTrait\RepaymentDateTrait;
 use MiaoChe168\Finance\RepaymentInterface\RepaymentInterface;
@@ -10,6 +11,7 @@ abstract class EqualLimitAbstract implements RepaymentInterface
 {
     use NperInterestTrait;
     use RepaymentDateTrait;
+    use CheckPrincipalTrait;
     protected static $principal;
 
     /**
