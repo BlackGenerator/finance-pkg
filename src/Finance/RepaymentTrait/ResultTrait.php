@@ -4,6 +4,7 @@ namespace MiaoChe168\Finance\RepaymentTrait;
 
 use MiaoChe168\Finance\Exceptions\InvalidParameterException;
 use MiaoChe168\Finance\Exceptions\InvalidPrincipalException;
+use MiaoChe168\Finance\Exceptions\InvalidDateException;
 
 trait ResultTrait
 {
@@ -22,6 +23,7 @@ trait ResultTrait
      * @return array
      * @throws InvalidParameterException
      * @throws InvalidPrincipalException
+     * @throws InvalidDateException
      */
     public function getResult(
         string $plan,

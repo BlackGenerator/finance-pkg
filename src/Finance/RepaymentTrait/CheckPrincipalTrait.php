@@ -15,7 +15,7 @@ trait CheckPrincipalTrait
     public function checkNperPrincipal(array $principal, int $nper):bool
     {
         if (count($principal) !== $nper) {
-            throw  new InvalidPrincipalException();
+            throw  new InvalidPrincipalException('Invalid Principal for Nper !');
         } else {
             return true;
         }
@@ -30,7 +30,7 @@ trait CheckPrincipalTrait
     public function checkPrincipalMoney(array $principal, int $money):bool
     {
         if (array_sum($principal) !== $money) {
-            throw  new InvalidPrincipalException();
+            throw  new InvalidPrincipalException('Invalid Principal for Money !');
         } else {
             return true;
         }
