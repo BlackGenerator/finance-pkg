@@ -86,7 +86,7 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
     }
 
     /**
-     * 应还利息
+     * 剩余利息
      * @param int $money
      * @param float $interest
      * @param int $nper
@@ -95,7 +95,7 @@ abstract class EqualPrincipalAbstract implements RepaymentInterface
      */
     public function surplusInterest(int $money, float $interest, int $nper, int $currentNper)
     {
-        return ($nper - $currentNper ) *  $this->nperInterest($money, $interest);
+        return $nper *  $this->nperInterest($money, $interest);
     }
 
     /**

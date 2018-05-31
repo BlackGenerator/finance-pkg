@@ -81,13 +81,16 @@ abstract class EqualLimitAbstract implements RepaymentInterface
             $sum += $data;
         }
 
-        $array = $money;
-        for ($j=0; $j<$currentNper-1; $j++) {
-            $money -= $this->principal[$j];
-            $array += $money;
-        }
-        return $currentNper == 1 ? $this->nperInterest($sum - $money, $interest) :
-            $this->nperInterest($sum - $array, $interest);
+//        $array = $money;
+//        for ($j=0; $j<$currentNper-1; $j++) {
+//            $money -= $this->principal[$j];
+//            $array += $money;
+//        }
+
+        return $this->nperInterest($sum, $interest);
+
+//        return $currentNper == 1 ? $this->nperInterest($sum - $money, $interest) :
+//            $this->nperInterest($sum - $array, $interest);
 //        return $this->shouldInterest($sum, $interest, $nper, $currentNper);
         // TODO: Implement actualInterest() method.
     }
@@ -101,18 +104,19 @@ abstract class EqualLimitAbstract implements RepaymentInterface
      */
     public function surplusPrincipal(int $money, int $nper, int $currentNper)
     {
-        if ($currentNper == 1) {
-            return $money;
-        } else {
-            $count = count($this->principal);
-            $data = $money;
-            for ($i=0; $i<=$count; $i++) {
-                $data -= $this->principal[$i];
-                if ($i == $currentNper - 2) {
-                    return $data;
-                }
-            }
-        }
+//        if ($currentNper == 1) {
+//            return $money;
+//        } else {
+//            $count = count($this->principal);
+//            $data = $money;
+//            for ($i=0; $i<=$count; $i++) {
+//                $data -= $this->principal[$i];
+//                if ($i == $currentNper - 2) {
+//                    return $data;
+//                }
+//            }
+
+        return $money;
     }
 
     /**
