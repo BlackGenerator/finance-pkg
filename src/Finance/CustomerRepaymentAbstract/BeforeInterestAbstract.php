@@ -48,7 +48,8 @@ abstract class BeforeInterestAbstract implements RepaymentInterface
      */
     public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float
     {
-        return ($nper - $currentNper) *  $this->nperInterest($money, $interestRate);
+//        return ($nper - $currentNper) *  $this->nperInterest($money, $interestRate);
+        return ($nper *  $this->nperInterest($money, $interestRate));
     }
 
     /**

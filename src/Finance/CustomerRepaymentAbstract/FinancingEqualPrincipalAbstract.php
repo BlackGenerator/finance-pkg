@@ -84,13 +84,14 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
                     ($nper - $i) * intval($money-$money/$nper*($nper-1))));
         }
 
-        $surplusInterest = $totalInterest - $money;
-        for ($j=2; $j<=$currentNper; $j++) {
-            $surplusInterest -= ($money - ($money - intval($money/$nper)*($nper-1) -
-                    ($currentNper - $j) * intval($money-$money/$nper*($nper-1))));
-        }
-
-        return $this->nperInterest($surplusInterest, $interestRate);
+//        $surplusInterest = $totalInterest - $money;
+//        for ($j=2; $j<=$currentNper; $j++) {
+//            $surplusInterest -= ($money - ($money - intval($money/$nper)*($nper-1) -
+//                    ($currentNper - $j) * intval($money-$money/$nper*($nper-1))));
+//        }
+//
+//        return $this->nperInterest($surplusInterest, $interestRate);
+        return $totalInterest;
     }
 
     /**
@@ -102,14 +103,15 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
      */
     public function surplusPrincipal(int $money, int $nper, int $currentNper)
     {
-        if ($currentNper !== 1) {
-            return $currentNper === 0 ? $money : $money
-                - ($this->fristNperPrincipal($money, $nper))
-                - ($this->loanNperPrincipal($money, $nper) * ($currentNper - 2));
-        } else {
-            return $money;
-//            return $money - $this->fristNperPrincipal($money, $nper);
-        }
+//        if ($currentNper !== 1) {
+//            return $currentNper === 0 ? $money : $money
+//                - ($this->fristNperPrincipal($money, $nper))
+//                - ($this->loanNperPrincipal($money, $nper) * ($currentNper - 2));
+//        } else {
+//            return $money;
+////            return $money - $this->fristNperPrincipal($money, $nper);
+//        }
+        return $money;
     }
 
     /**
