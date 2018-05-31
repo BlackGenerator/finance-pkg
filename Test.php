@@ -1,30 +1,29 @@
 <?php
-
-//require "vendor/autoload.php";
-
-//use Finance\Customer\CustomerClient;
-//
-//$model = new CustomerClient();
-//var_dump(json_encode($model->index()));
-//var_dump("test");
-//$dateArray = getdate(strtotime('2011-02-31'));
-//$dateArray = explode('-','2011-02-31');
-//var_dump(checkdate($dateArray[1],$dateArray[2],$dateArray[0]));
-//
-//
-//$date = new DateTime('2011-02-31');
-//$interval = new DateInterval('P0M');
-//
-//$date->add($interval);
-//echo $date->format('Y-m-d') . "\n";
-//
-//$date->add($interval);
-//echo $date->format('Y-m-d') . "\n";
-
+declare(strict_types=1);
+error_reporting(E_ALL^E_NOTICE);
 require "vendor/autoload.php";
 
-$repayment = new \MiaoChe168\Finance\CustomerRepayment\NormalRepayment();
-var_dump($repayment->getResult(5200, 0.5, 10, 10, 1, '2011-02-02'));
+use MiaoChe168\Finance\CustomerRepayment\NormalRepayment;
+use MiaoChe168\Finance\Exceptions\InvalidParameterException;
+use MiaoChe168\Finance\Exceptions\InvalidPrincipalException;
+use MiaoChe168\Finance\Exceptions\InvalidDateException;
 
-//$repayment = new \Finance\Util\Repayment(new \Finance\Util\Date());
-//var_dump($repayment->getEqualPrincipal(5200, 0.5, 5, '2011-02-02'));
+$repayment = new NormalRepayment();
+
+try {
+    print_r($repayment->getResult(
+        'equalLimit',
+        5200,
+        0.5,
+        4,
+        4,
+        '2011',
+        [1300, 1300, 1300, 1300]
+    ));
+} catch (InvalidParameterException $exception) {
+    echo $exception;
+} catch (InvalidPrincipalException $exception) {
+    echo $exception;
+} catch (InvalidDateException $exception) {
+    echo $exception;
+}

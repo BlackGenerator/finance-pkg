@@ -1,6 +1,8 @@
 <?php
 namespace MiaoChe168\Finance\Util;
 
+use MiaoChe168\Finance\Exceptions\InvalidDateException;
+
 class Date
 {
     public static function dateStringToArray(string $date, string $delimiter = '-')
@@ -23,12 +25,13 @@ class Date
      * 获取30天后的日期
      * @param string $date
      * @param int $number
-     * @return bool|string
+     * @return false|string
+     * @throws InvalidDateException
      */
     public static function dateAddMonth(string $date, int $number)
     {
         if (!self::verification($date)) {
-            return false;
+            throw new InvalidDateException();
         } else {
             if ($number <= 0) {
                 return $date;
@@ -42,12 +45,13 @@ class Date
      * 获取非零整数天后的日期
      * @param string $date
      * @param int $number
-     * @return bool|false|string
+     * @return false|string
+     * @throws InvalidDateException
      */
     public static function dateAddDays(string $date, int $number)
     {
         if (!self::verification($date)) {
-            return false;
+            throw new InvalidDateException();
         } else {
             if ($number <= 0) {
                 return $date;

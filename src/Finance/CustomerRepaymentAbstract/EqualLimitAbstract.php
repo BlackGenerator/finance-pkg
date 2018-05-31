@@ -1,44 +1,49 @@
 <?php
-
+declare(strict_types=1);
 namespace MiaoChe168\Finance\CustomerRepaymentAbstract;
 
-use MiaoChe168\Finance\Util\Date;
-use MiaoChe168\Finance\Util\NperInterestTrait;
-use MiaoChe168\Finance\Util\RepaymentInterface;
+use MiaoChe168\Finance\RepaymentTrait\CheckPrincipalTrait;
+use MiaoChe168\Finance\RepaymentTrait\NperInterestTrait;
+use MiaoChe168\Finance\RepaymentTrait\RepaymentDateTrait;
+use MiaoChe168\Finance\RepaymentInterface\RepaymentInterface;
 
 abstract class EqualLimitAbstract implements RepaymentInterface
 {
     use NperInterestTrait;
-    protected $principal;
+    use RepaymentDateTrait;
+    use CheckPrincipalTrait;
+    protected static $principal;
 
+    /**
+     * @param array $principal
+     */
     public function init(array $principal)
     {
-        $this->principal = $principal;
+         static::$principal = $principal;
     }
 
     /**
      * 应还利息
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return int|string
+     * @return float|int
      */
-    public function shouldInterest(int $money, float $interest, int $nper, int $currentNper)
+    public function shouldInterest(int $money, float $interestRate, int $nper, int $currentNper)
     {
         if ($currentNper == 1) {
-            return $this->nperInterest($money - $this->principal[$currentNper - 1], $interest);
+            return $this->nperInterest($money - self::$principal[$currentNper - 1], $interestRate);
         } elseif ($currentNper == $nper) {
             return 0;
         } else {
-            $count = count($this->principal);
+            $count = count(self::$principal);
             for ($i=0; $i<$count; $i++) {
-                $money -= $this->principal[$i];
+                $money -= self::$principal[$i];
                 if ($i == $currentNper - 1) {
-                    return $this->nperInterest($money, $interest);
+                    return $this->nperInterest($money, $interestRate);
                 }
             }
-//            return sprintf('%.2f', $this->hh($money, $nper, $currentNper, $interest));
         }
     }
 
@@ -52,12 +57,12 @@ abstract class EqualLimitAbstract implements RepaymentInterface
     public function shouldMoney(int $money, int $nper, int $currentNper)
     {
         if ($currentNper == 1) {
-            return $this->principal[$currentNper - 1];
+            return self::$principal[$currentNper - 1];
         } else {
-            $count = count($this->principal);
+            $count = count(self::$principal);
             for ($i=0; $i<=$count; $i++) {
                 if ($i == $currentNper - 1) {
-                    return $this->principal[$i];
+                    return self::$principal[$i];
                 }
             }
         }
@@ -66,32 +71,29 @@ abstract class EqualLimitAbstract implements RepaymentInterface
     /**
      * 剩余利息
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return string
+     * @return float
      */
-    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper):string
+    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float
     {
         $data = $money;
         $sum = $money;
-        $count = count($this->principal);
+        $count = count(self::$principal);
         for ($i=0; $i<$count-1; $i++) {
-            $data -= $this->principal[$i];
+            $data -= self::$principal[$i];
             $sum += $data;
         }
 
-//        $array = $money;
-//        for ($j=0; $j<$currentNper-1; $j++) {
-//            $money -= $this->principal[$j];
-//            $array += $money;
-//        }
-
-        return $this->nperInterest($sum, $interest);
-
-//        return $currentNper == 1 ? $this->nperInterest($sum - $money, $interest) :
-//            $this->nperInterest($sum - $array, $interest);
-//        return $this->shouldInterest($sum, $interest, $nper, $currentNper);
+        $array = $money;
+        for ($j=0; $j<$currentNper-1; $j++) {
+            $money -= self::$principal[$j];
+            $array += $money;
+        }
+        return $currentNper == 1 ? $this->nperInterest($sum - $money, $interestRate) :
+            $this->nperInterest($sum - $array, $interestRate);
+//        return $this->shouldInterest($sum, $interestRate, $nper, $currentNper);
         // TODO: Implement actualInterest() method.
     }
 
@@ -104,55 +106,31 @@ abstract class EqualLimitAbstract implements RepaymentInterface
      */
     public function surplusPrincipal(int $money, int $nper, int $currentNper)
     {
-//        if ($currentNper == 1) {
-//            return $money;
-//        } else {
-//            $count = count($this->principal);
-//            $data = $money;
-//            for ($i=0; $i<=$count; $i++) {
-//                $data -= $this->principal[$i];
-//                if ($i == $currentNper - 2) {
-//                    return $data;
-//                }
-//            }
-
-        return $money;
+        if ($currentNper == 1) {
+            return $money;
+        } else {
+            $count = count(self::$principal);
+            $data = $money;
+            for ($i=0; $i<=$count; $i++) {
+                $data -= self::$principal[$i];
+                if ($i == $currentNper - 2) {
+                    return $data;
+                }
+            }
+        }
     }
 
     /**
      * 应还总额
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return float|int|string
+     * @return float|int
      */
-    public function rental(int $money, float $interest, int $nper, int $currentNper)
+    public function rental(int $money, float $interestRate, int $nper, int $currentNper)
     {
         return $this->shouldMoney($money, $nper, $currentNper)
-            + $this->shouldInterest($money, $interest, $nper, $currentNper);
-    }
-
-    /**
-     * 当前还款日期
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function currentRepaymentDate(int $currentNper, string $date)
-    {
-        return Date::dateAddMonth($date, $currentNper);
-    }
-
-    /**
-     * 下期还款日期
-     * @param int $nper
-     * @param int $currentNper
-     * @param string $date
-     * @return bool|string
-     */
-    public function nextRepaymentDate(int $nper, int $currentNper, string $date)
-    {
-        return $currentNper === $nper ? '' : Date::dateAddMonth($date, $currentNper + 1);
+            + $this->shouldInterest($money, $interestRate, $nper, $currentNper);
     }
 }

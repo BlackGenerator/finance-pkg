@@ -1,6 +1,6 @@
 <?php
-
-namespace MiaoChe168\Finance\Util;
+declare(strict_types=1);
+namespace MiaoChe168\Finance\RepaymentInterface;
 
 interface RepaymentInterface
 {
@@ -8,12 +8,12 @@ interface RepaymentInterface
     /**
      * 应还利息
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return int|string
+     * @return float|int
      */
-    public function shouldInterest(int $money, float $interest, int $nper, int $currentNper);
+    public function shouldInterest(int $money, float $interestRate, int $nper, int $currentNper);
 
     /**
      * 应还本金
@@ -27,12 +27,12 @@ interface RepaymentInterface
     /**
      * 剩余利息
      * @param int $money
-     * @param float $interest
+     * @param float $interestRate
      * @param int $nper
      * @param int $currentNper
-     * @return string
+     * @return float
      */
-    public function surplusInterest(int $money, float $interest, int $nper, int $currentNper);
+    public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float;
 
     /**
      * 剩余本金
@@ -49,7 +49,7 @@ interface RepaymentInterface
      * @param float $interest
      * @param int $nper
      * @param int $currentNper
-     * @return float|int|string
+     * @return float|int
      */
     public function rental(int $money, float $interest, int $nper, int $currentNper);
 
@@ -69,5 +69,4 @@ interface RepaymentInterface
      * @return bool|string
      */
     public function nextRepaymentDate(int $nper, int $currentNper, string $date);
-
 }
