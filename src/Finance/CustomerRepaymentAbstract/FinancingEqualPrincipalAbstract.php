@@ -76,10 +76,13 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
      */
     public function surplusInterest(int $money, float $interestRate, int $nper, int $currentNper):float
     {
-
+        //第零期利息
+        $totalInterest = $money + intval($money/$nper)*($nper-1);
         //总利息
-        $totalInterest = $money + ($money - intval($money/$nper)*($nper-1)) +
-                    ($nper - 2) * intval($money-$money/$nper*($nper-1));
+        for ($i=2; $i<$nper; $i++) {
+            $totalInterest += $money - ($money - intval($money/$nper)*($nper-1)) -
+                intval($money-$money/$nper*($nper-1));
+        }
 
         //回款收取首期利息
 //        $surplusInterest = $totalInterest - $money;
