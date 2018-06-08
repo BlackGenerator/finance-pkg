@@ -81,7 +81,7 @@ abstract class FinancingEqualPrincipalAbstract implements RepaymentInterface
         //总利息
         for ($i=2; $i<$nper; $i++) {
             $totalInterest += $money - ($money - intval($money/$nper)*($nper-1)) -
-                intval($money-$money/$nper*($nper-1));
+                ($nper - $i ) * intval($money-$money/$nper*($nper-1));
         }
 
         //回款收取首期利息
