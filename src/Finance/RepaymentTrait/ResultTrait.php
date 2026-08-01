@@ -32,7 +32,7 @@ trait ResultTrait
         int $nper,
         int $currentNper,
         string $date,
-        array $principal = null
+        ?array $principal = null
     ):array {
         if ($plan === 'equalLimit'
             && $this->checkNperPrincipal($principal, $nper)

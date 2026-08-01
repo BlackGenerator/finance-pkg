@@ -51,7 +51,7 @@ interface RepaymentInterface
      * @param int $currentNper
      * @return float|int
      */
-    public function rental(int $money, float $interest, int $nper, int $currentNper);
+    public function rental(int $money, float $interestRate, int $nper, int $currentNper);
 
     /**
      * 当前还款日期
