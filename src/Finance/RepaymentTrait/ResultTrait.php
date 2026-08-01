@@ -34,6 +34,7 @@ trait ResultTrait
         string $date,
         ?array $principal = null
     ):array {
+        $this->checkPlan($plan);
         if ($plan === 'equalLimit'
             && $this->checkNperPrincipal($principal, $nper)
             && $this->checkPrincipalMoney($principal, $money)) {

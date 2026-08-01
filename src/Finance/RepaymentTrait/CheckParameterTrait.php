@@ -4,10 +4,14 @@ namespace MiaoChe168\Finance\RepaymentTrait;
 
 use MiaoChe168\Finance\Exceptions\InvalidDateException;
 use MiaoChe168\Finance\Exceptions\InvalidParameterException;
+
+
 use MiaoChe168\Finance\Util\DateTrait;
 
 trait CheckParameterTrait
 {
+    use DateTrait;
+
     /**
      * 检查期数
      * @param int $nper
@@ -32,7 +36,7 @@ trait CheckParameterTrait
      */
     private function checkDate(string $date):bool
     {
-        if (!DateTrait::verification($date)) {
+        if (!$this->verification($date)) {
             throw new InvalidDateException('Invalid Parameter for Date !');
         } else {
             return true;

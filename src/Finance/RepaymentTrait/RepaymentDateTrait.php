@@ -3,10 +3,14 @@ declare(strict_types=1);
 namespace MiaoChe168\Finance\RepaymentTrait;
 
 use MiaoChe168\Finance\Exceptions\InvalidDateException;
+
+
 use MiaoChe168\Finance\Util\DateTrait;
 
 trait RepaymentDateTrait
 {
+    use DateTrait;
+
     /**
      * 当前还款日期
      * @param int $currentNper
@@ -16,7 +20,7 @@ trait RepaymentDateTrait
      */
     public function currentRepaymentDate(int $currentNper, string $date)
     {
-        return DateTrait::dateAddMonth($date, $currentNper);
+        return $this->dateAddMonth($date, $currentNper);
     }
 
     /**
@@ -29,6 +33,6 @@ trait RepaymentDateTrait
      */
     public function nextRepaymentDate(int $nper, int $currentNper, string $date)
     {
-        return $currentNper === $nper ? '' : DateTrait::dateAddMonth($date, $currentNper + 1);
+        return $currentNper === $nper ? '' : $this->dateAddMonth($date, $currentNper + 1);
     }
 }

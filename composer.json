@@ -1,14 +1,29 @@
 {
-    "name": "MiaoChe168/FinancePkg",
+    "name": "miaoche168/financepkg",
     "type": "library",
     "license": "MIT",
+    "description": "融资租赁/分期还款计算公式库，提供多种还款方案的金额与日期计算能力，内置 CLI 测试工具",
     "minimum-stability": "dev",
     "require": {
         "php": ">=8.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
     },
     "autoload": {
         "psr-4": {
             "MiaoChe168\\Finance\\": "src/Finance"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MiaoChe168\\Finance\\Tests\\": "tests"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": false
+        },
+        "sort-packages": true
     }
 }
