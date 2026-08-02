@@ -80,7 +80,7 @@ stages:
 - name: 覆盖率报告
   displayName: 覆盖率报告
   strategy: naturally
-  trigger: manual
+  trigger: auto
   steps:
   - step: execute@docker
     name: coverage
