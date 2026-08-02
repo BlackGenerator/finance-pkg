@@ -10,7 +10,7 @@ stages:
   - step: build@docker
     name: build-image
     displayName: 构建 PHP 8.4 + Xdebug 镜像
-    repository: registry.cn-hangzhou.aliyuncs.com/miaoche168
+    repository: registry.cn-hangzhou.aliyuncs.com
     username: "${ACR_USERNAME}"
     password: "${ACR_PASSWORD}"
     tag: "financepkg:${GITEE_PIPELINE_BUILD_NUMBER}"
