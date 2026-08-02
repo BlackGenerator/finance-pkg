@@ -67,7 +67,7 @@ stages:
     - composer config -g secure-http false
     - composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
     - COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --optimize-autoloader
-    - XDEBUG_MODE=coverage phpunit tests --coverage-clover coverage.xml --coverage-html coverage
+    - XDEBUG_MODE=coverage vendor/bin/phpunit tests --coverage-clover coverage.xml --coverage-html coverage
     - echo ">>> 覆盖率报告位置: coverage/index.html"
     report:
       index: coverage/index.html
