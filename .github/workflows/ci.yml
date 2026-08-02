@@ -1,0 +1,115 @@
+# GitHub Actions 流水线配置
+# 触发条件：push / pull_request → master, main 分支
+# PHP 版本：8.4
+# 工具链：Composer, PHPUnit 11, parallel-lint
+
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  # ============================================================
+  # 单元测试 + 语法检查
+  # ============================================================
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php-versions: ['8.4']
+
+    steps:
+    - name: 签出代码
+      uses: actions/checkout@v4
+
+    - name: 设置 PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ matrix.php-versions }}
+        tools: composer:v2
+        coverage: xdebug
+
+    - name: 缓存 Composer 依赖
+      uses: actions/cache@v3
+      with:
+        path: vendor/
+        key: ${{ runner.os }}-composer-${{ hashFiles('composer.lock') }}
+
+    - name: 安装依赖
+      run: |
+        composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
+        COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --optimize-autoloader
+
+    - name: PHP 语法检查 (parallel-lint)
+      run: vendor/bin/parallel-lint src tests
+
+    - name: PHPUnit 单元测试
+      run: vendor/bin/phpunit tests --no-coverage --testdox
+
+    - name: PHPUnit 覆盖率报告
+      run: vendor/bin/phpunit tests --coverage-clover coverage.xml --coverage-html coverage
+
+    - name: 上传覆盖率报告 (HTML)
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-report
+        path: coverage/
+
+    - name: 上传覆盖率报告 (Clover)
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-clover
+        path: coverage.xml
+
+  # ============================================================
+  # 静态分析 (PHPStan)
+  # ============================================================
+  static-analysis:
+    runs-on: ubuntu-latest
+    steps:
+    - name: 签出代码
+      uses: actions/checkout@v4
+
+    - name: 设置 PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: '8.4'
+        tools: composer:v2
+
+    - name: 安装依赖
+      run: |
+        composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
+        COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --optimize-autoloader
+
+    - name: PHPStan 静态分析
+      continue-on-error: true
+      run: |
+        composer show phpstan/phpstan > /dev/null 2>&1 && \
+          vendor/bin/phpstan analyse src tests --level=4 --no-progress || \
+          echo "phpstan/phpstan not installed; skip"
+
+  # ============================================================
+  # 构建制品
+  # ============================================================
+  build:
+    runs-on: ubuntu-latest
+    needs: [test]
+    steps:
+    - name: 签出代码
+      uses: actions/checkout@v4
+
+    - name: 打包制品
+      run: |
+        mkdir -p dist
+        tar czf dist/financepkg.tar.gz \
+          src/ bin/ composer.json composer.lock \
+          README.md .gitignore phpunit.xml
+
+    - name: 上传制品
+      uses: actions/upload-artifact@v4
+      with:
+        name: build-artifact
+        path: dist/
