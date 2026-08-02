@@ -13,7 +13,7 @@ stages:
     tag: "${GITEE_PIPELINE_BUILD_NUMBER}"
     dockerfile: ./Dockerfile
     context: ""
-    processorType: "[amd64]"
+    processorType: '["amd64"]'
     outParamsAlias:
       GITEE_DOCKER_IMAGE: GITEE_DOCKER_IMAGE_0
     notify: []
