@@ -8,6 +8,7 @@
         "php": ">=8.4"
     },
     "require-dev": {
+        "php-parallel-lint/php-parallel-lint": "^1.4",
         "phpunit/phpunit": "^11.0"
     },
     "autoload": {
