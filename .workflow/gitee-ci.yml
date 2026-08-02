@@ -141,6 +141,12 @@ stages:
         memory: "2"
 triggers:
   trigger: auto
+  push:
+    branches:
+      prefix: []
+      precise:
+      - master
+      include: []
 notify: []
 strategy:
   blocking: true
