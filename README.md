@@ -9,6 +9,7 @@
 
 ## 目录
 
+- [版本信息](#版本信息)
 - [安装](#安装)
 - [快速开始](#快速开始)
 - [还款方案](#还款方案)
@@ -20,10 +21,53 @@
 
 ---
 
+## 版本信息
+
+| 项 | 值 |
+|---|---|
+| 当前分支 | `v1` |
+| 当前版本 | `1.0.0`（已打 tag） |
+| PHP 要求 | ≥ 7.1 |
+| 远端 | `git@gitee.com:miaoche168/FinancePkg.git` |
+
+`v1` 分支为 1.x 系列：`composer` 将分支 `v1` 解析为 `1.x-dev`。
+
+---
+
 ## 安装
 
+本包未发布到 Packagist，需要先配置仓库源为 Gitee VCS。
+
+### 依赖 1.0.0 正式版（推荐）
+
 ```bash
-composer require miaoche168/financepkg
+composer config repositories.financepkg vcs git@gitee.com:miaoche168/FinancePkg.git
+composer require miaoche168/financepkg:^1.0
+```
+
+### 依赖 v1 分支（持续跟随开发）
+
+```bash
+composer config repositories.financepkg vcs git@gitee.com:miaoche168/FinancePkg.git
+composer require miaoche168/financepkg:1.x-dev
+```
+
+> ⚠️ 注意：分支 `v1` 不能使用 `dev-v1` 约束（不匹配），必须使用 `1.x-dev` 或 `v1.x-dev`。
+
+### 本地 Path 仓库（开发调试）
+
+```json
+{
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../FinancePkg"
+        }
+    ],
+    "require": {
+        "miaoche168/financepkg": "1.x-dev"
+    }
+}
 ```
 
 > **PHP 版本要求**：≥ 7.1
