@@ -2,7 +2,7 @@
     "name": "miaoche168/financepkg",
     "type": "library",
     "license": "MIT",
-    "description": "融资租赁/分期还款计算公式库，提供多种还款方案的金额与日期计算能力，内置 CLI 测试工具",
+    "description": "v2: 融资租赁/分期还款计算公式库，PHP 8.4+，支持 4 种还款方案，内置 CLI 工具与 PHPUnit 测试套件",
     "minimum-stability": "dev",
     "require": {
         "php": ">=8.4"

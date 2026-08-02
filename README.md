@@ -7,11 +7,13 @@
 [![GitHub Actions](https://github.com/miaoche168/FinancePkg/actions/workflows/ci.yml/badge.svg)](https://github.com/miaoche168/FinancePkg/actions/workflows/ci.yml)
 
 一个面向融资租赁/分期还款的 PHP Composer 库，提供多种还款方案的金额与日期计算能力。
+**v2 版本**：PHP 8.4+，内置 CLI 工具与 PHPUnit 测试套件。
 
 ---
 
 ## 目录
 
+- [版本信息](#版本信息)
 - [安装](#安装)
 - [快速开始](#快速开始)
 - [还款方案](#还款方案)
@@ -26,13 +28,51 @@
 
 ---
 
+## 版本信息
+
+| 项 | v1 | v2（当前） |
+|---|---|---|
+| 分支 | `v1` | `v2` |
+| 版本 | `1.0.0` | `2.0` |
+| PHP 要求 | ≥ 7.1 | **≥ 8.4** |
+| 测试框架 | 无 | **PHPUnit 11**（77 测试 / 141 断言） |
+| CLI 工具 | `resources/mock.php`（手动） | **`bin/repayment-calc`**（Composer 注册） |
+| 代码覆盖率 | 无 | **90.1%**（行覆盖率） |
+| CI 流水线 | 无 | Gitee CI + GitHub Actions |
+| 语法检查 | 无 | `parallel-lint` |
+| 代码质量报告 | 无 | `CODE_QUALITY_REPORT.md` |
+| 历史遗留代码 | `resources/` 目录 | 已移除，仅保留核心 `src/` |
+
+---
+
 ## 安装
 
+### 依赖 2.x 稳定版
+
 ```bash
-composer require miaoche168/financepkg
+composer config repositories.financepkg vcs git@gitee.com:miaoche168/FinancePkg.git
+composer require miaoche168/financepkg:^2.0
 ```
 
 > **PHP 版本要求**：≥ 8.4
+
+### 依赖 v2 分支（持续跟随开发）
+
+```bash
+composer config repositories.financepkg vcs git@gitee.com:miaoche168/FinancePkg.git
+composer require miaoche168/financepkg:2.x-dev
+```
+
+### 升级 v1 → v2
+
+v2 相对于 v1 不向后兼容，升级时需注意：
+
+| 变更 | 说明 |
+|---|---|
+| PHP 版本 | 从 ≥7.1 提升至 **≥8.4** |
+| `resources/` 目录 | 已移除（历史代码，不在 PSR-4 范围内） |
+| CLI 工具 | `resources/mock.php` 替换为 `bin/repayment-calc` |
+| 测试 | 新增 PHPUnit 11 测试套件（非运行时依赖） |
 
 ---
 
