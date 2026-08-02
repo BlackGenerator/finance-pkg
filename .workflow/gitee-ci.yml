@@ -1,28 +1,54 @@
 version: "1.0"
-name: 测试、语法检查、覆盖率报告
-displayName: 测试、语法检查、覆盖率报告
+name: 构建镜像 → 测试 → 覆盖率 → 打包
+displayName: 构建镜像 → 测试 → 覆盖率 → 打包
 stages:
+- name: 构建镜像
+  displayName: 构建镜像
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: build@docker
+    name: build-image
+    displayName: 构建 PHP 8.4 + Xdebug 镜像
+    type: cert
+    certificate: ""
+    repository: ""
+    username: ""
+    password: ""
+    tag: "${GITEE_PIPELINE_BUILD_NUMBER}"
+    dockerfile: ./Dockerfile
+    context: ""
+    artifacts: []
+    isCache: false
+    processorType: "[amd64]"
+    outParamsAlias:
+      GITEE_DOCKER_IMAGE: GITEE_DOCKER_IMAGE_0
+    notify: []
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
+
 - name: 单元测试
   displayName: 单元测试
   strategy: naturally
   trigger: auto
   steps:
-  - step: ut@php
+  - step: execute@docker
     name: phpunit
     displayName: PHP 单元测试 (PHPUnit 11)
-    phpVersion: "8.4"
-    commands:
-    - composer config -g secure-http false
-    - composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
-    - COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --optimize-autoloader
-    - phpunit tests --no-coverage --testdox-html index.html
-    report:
-      index: index.html
-    checkpoints:
-      key: TestPassRate
-      relationalOperator: '>='
-      value: "1"
-      logicalOperator: '&&'
+    certificate: ""
+    image: "${GITEE_DOCKER_IMAGE_0}"
+    command: >
+      composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/ &&
+      composer install --no-interaction --prefer-dist --optimize-autoloader &&
+      phpunit tests --no-coverage --testdox-html index.html
+    artifacts:
+    - name: TEST_REPORT
+      path:
+      - ./index.html
+      type: .tar.gz
     notify: []
     strategy:
       retry: "0"
@@ -35,14 +61,15 @@ stages:
   strategy: naturally
   trigger: auto
   steps:
-  - step: build@php
+  - step: execute@docker
     name: lint
     displayName: PHP 语法检查
-    phpVersion: "8.4"
-    commands:
-    - echo ">>> 检查 src/ 和 tests/ 下所有 .php 文件的语法..."
-    - vendor/bin/parallel-lint src tests
-    - echo ">>> 语法检查完成"
+    certificate: ""
+    image: "${GITEE_DOCKER_IMAGE_0}"
+    command: >
+      composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/ &&
+      composer install --no-interaction --prefer-dist --optimize-autoloader &&
+      vendor/bin/parallel-lint src tests
     notify: []
     strategy:
       retry: "0"
@@ -55,32 +82,20 @@ stages:
   strategy: naturally
   trigger: manual
   steps:
-  - step: build@php
+  - step: execute@docker
     name: coverage
     displayName: 生成测试覆盖率报告
-    phpVersion: "8.4"
-    commands:
-    - echo ">>> 诊断: 环境信息"
-    - which pecl 2>/dev/null && echo "pecl 可用" || echo "pecl: 不可用"
-    - which apt-get 2>/dev/null && echo "apt-get 可用" || echo "apt-get: 不可用"
-    - php -m 2>/dev/null | grep -iE "xdebug|pcov" && echo ">>> 已有覆盖率驱动" || echo ">>> 未检测到 coverage driver"
-    - echo ">>> 尝试安装覆盖率驱动..."
-    - which pecl 2>/dev/null && pecl install pcov 2>&1 | tail -5 && echo ">>> PCOV 安装成功" || echo ">>> PCOV 安装失败（pecl 不可用或安装失败）"
-    - which pecl 2>/dev/null && pecl install xdebug 2>&1 | tail -5 && echo ">>> Xdebug 安装成功" || echo ">>> Xdebug 安装失败"
-    - php -m 2>/dev/null | grep -iE "xdebug|pcov" && echo ">>> 覆盖率驱动已就绪" || echo ">>> 警告: 未检测到 coverage driver，覆盖率报告将跳过（请手动在本地生成）"
-    - composer config -g secure-http false
-    - composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
-    - COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --optimize-autoloader
-    - php -m 2>/dev/null | grep -qiE "xdebug|pcov" && XDEBUG_MODE=coverage vendor/bin/phpunit tests --coverage-clover coverage.xml --coverage-html coverage || echo ">>> 跳过覆盖率报告（无 coverage driver）"
-    - mkdir -p coverage  # 确保 artifacts 路径存在，避免 cp 失败
-    - echo ">>> 覆盖率报告阶段完成"
-    report:
-      index: coverage/index.html
-      type: coverage
+    certificate: ""
+    image: "${GITEE_DOCKER_IMAGE_0}"
+    command: >
+      composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/ &&
+      composer install --no-interaction --prefer-dist --optimize-autoloader &&
+      XDEBUG_MODE=coverage phpunit tests --coverage-clover coverage.xml --coverage-html coverage
     artifacts:
     - name: COVERAGE_ARTIFACT
       path:
       - ./coverage/
+      - ./coverage.xml
       type: .tar.gz
     notify: []
     strategy:
@@ -94,15 +109,14 @@ stages:
   strategy: naturally
   trigger: auto
   steps:
-  - step: build@php
+  - step: execute@docker
     name: build
     displayName: 构建包制品
-    phpVersion: "8.4"
-    commands:
-    - echo ">>> 构建包制品..."
-    - mkdir -p dist
-    - tar czf dist/financepkg.tar.gz src/ bin/ composer.json composer.lock README.md .gitignore phpunit.xml
-    - echo ">>> 制品已生成: dist/financepkg.tar.gz"
+    certificate: ""
+    image: "${GITEE_DOCKER_IMAGE_0}"
+    command: >
+      mkdir -p dist &&
+      tar czf dist/financepkg.tar.gz src/ bin/ composer.json composer.lock README.md .gitignore phpunit.xml
     artifacts:
     - name: BUILD_ARTIFACT
       path:
