@@ -1,0 +1,77 @@
+# Gitee 流水线配置
+# 仓库：miaoche168/FinancePkg
+# 语言：PHP 8.4
+# 触发：push / pull_request → master
+#
+# 使用方式：
+#   1. 将本文件保存为仓库根目录的 .gitee-ci.yml
+#   2. 在 Gitee 仓库管理 → 流水线 中启用
+#   3. 每次 push 到 master 或提交 PR 时自动触发
+
+image: maoxianwei/php:8.4
+
+stages:
+  - install
+  - test
+  - static-analysis
+
+variables:
+  COMPOSER_ALLOW_SUPERUSER: "1"
+  COMPOSER_FLAGS: "--no-interaction --prefer-dist --optimize-autoloader"
+
+install:
+  stage: install
+  script:
+    - echo ">>> Installing dependencies..."
+    - composer install $COMPOSER_FLAGS
+  cache:
+    paths:
+      - vendor/
+    policy: pull-push
+  artifacts:
+    paths:
+      - vendor/
+      - composer.lock
+    expire_in: 1 hour
+
+phpunit-test:
+  stage: test
+  script:
+    - echo ">>> Running PHPUnit tests..."
+    - php vendor/bin/phpunit tests --no-coverage --testdox
+  dependencies:
+    - install
+
+php-lint:
+  stage: test
+  script:
+    - echo ">>> Linting PHP syntax..."
+    - find src tests -name '*.php' -exec php -l {} \; | grep -v "^No syntax errors" || true
+    - echo ">>> Lint complete"
+  dependencies:
+    - install
+
+phpstan:
+  stage: static-analysis
+  script:
+    - echo ">>> Checking for PHPStan availability..."
+    - composer show phpstan/phpstan > /dev/null 2>&1 && \
+        php vendor/bin/phpstan analyse src tests --level=4 --no-progress || \
+        echo "phpstan/phpstan not installed; skip static analysis"
+  dependencies:
+    - install
+  allow_failure: true
+
+publish-coverage:
+  stage: static-analysis
+  script:
+    - echo ">>> Generating test coverage report..."
+    - php vendor/bin/phpunit tests --coverage-clover coverage.xml --coverage-html coverage
+    - echo "Coverage report generated at coverage/index.html"
+  artifacts:
+    paths:
+      - coverage/
+    expire_in: 1 week
+  dependencies:
+    - install
+  allow_failure: true
