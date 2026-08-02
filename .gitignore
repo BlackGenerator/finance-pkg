@@ -1,4 +1,5 @@
 .idea/
 /vendor/
 /.reasonix/
-/phpunit.cache/
+/.phpunit.cache/
+/coverage/

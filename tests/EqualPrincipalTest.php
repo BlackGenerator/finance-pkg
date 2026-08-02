@@ -76,4 +76,11 @@ class EqualPrincipalTest extends RepaymentTestCase
         $result = $this->callGetResult($this->input(['currentNper' => 4]));
         $this->assertEquals(1300, $result['rental'], '', 0.01);
     }
+
+    public function testZeroNperRentalIsInterestOnly(): void
+    {
+        // currentNper === 0 分支：应还总额 = 仅利息
+        $result = $this->callGetResult($this->input(['currentNper' => 0]));
+        $this->assertEquals(26.00, $result['rental'], '', 0.01);
+    }
 }
