@@ -266,12 +266,23 @@ php vendor/bin/phpunit tests --no-coverage
 
 | Stage | Step | 作用 |
 |---|---|---|
-| 构建镜像 | 构建 Docker 镜像 | 基于 `Dockerfile` 构建 PHP 8.4 + Xdebug 镜像 |
+| 构建镜像 | 构建 Docker 镜像 | 基于 `Dockerfile` 构建 PHP 8.4 + Xdebug 镜像，推送到阿里云 ACR |
 | 单元测试 | PHPUnit 11 | 运行 77 个测试，生成 `testdox-html` 报告 |
 | 代码检查 | PHP 语法检查 | `parallel-lint` 并行检查 `src/` 和 `tests/` |
-| 覆盖率报告 | 生成报告 | 手动触发，`coverage.xml` + HTML，上传为 artifacts |
+| 覆盖率报告 | 生成报告 | 自动触发，`coverage.xml` + HTML，上传为 artifacts |
 | 构建制品 | 打包 | `tar.gz` 包含 `src/`、`bin/`、配置文件、README |
 | 发布 | 手动触发 | `publish@release_artifacts`，版本号自动递增 |
+
+### 前提条件
+
+流水线使用**阿里云容器镜像服务（ACR）**作为镜像仓库。需要在 Gitee 仓库设置中添加以下环境变量：
+
+| 变量名 | 说明 | 获取方式 |
+|---|---|---|
+| `${ACR_USERNAME}` | ACR 用户名 | 阿里云账号全名，如 `tuqian@hotmail.com` |
+| `${ACR_PASSWORD}` | ACR 密码 | ACR 控制台 → 访问凭证 → 设置固定密码 |
+
+> 设置路径：Gitee 仓库 → 管理 → 流水线 → 环境变量。密码建议使用**加密变量**。
 
 ### 镜像说明
 
@@ -281,13 +292,11 @@ php vendor/bin/phpunit tests --no-coverage
 - Composer（最新版）
 - git、unzip、zip 扩展
 
-镜像构建后自动缓存，后续 Stage 通过 `execute@docker` 复用，无需每次重新安装依赖。
+镜像通过 `build@docker` 构建并推送到 ACR，后续 Stage 通过 `execute@docker` 拉取复用。
 
 ### 覆盖率报告
 
-由于自定义镜像已预装 Xdebug，覆盖率 Stage 可正常生成报告。
-
-> 之前的 `build@php` / `ut@php` 步骤受限于 Gitee 容器环境，无法安装 Xdebug/PCOV。迁移到 `build@docker` + `execute@docker` 后，环境完全可控。
+由于自定义镜像已预装 Xdebug，覆盖率 Stage 可正常生成报告，且为**自动触发**。
 
 配置文件见：[`Dockerfile`](Dockerfile) | [`.gitee-ci.yml`](.gitee-ci.yml)
 
