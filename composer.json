@@ -20,6 +20,9 @@
             "MiaoChe168\\Finance\\Tests\\": "tests"
         }
     },
+    "bin": [
+        "bin/repayment-calc"
+    ],
     "config": {
         "allow-plugins": {
             "php-http/discovery": false
