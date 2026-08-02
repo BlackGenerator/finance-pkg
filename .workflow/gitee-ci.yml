@@ -33,7 +33,7 @@ stages:
     displayName: PHP 单元测试 (PHPUnit 11)
     phpVersion: "8.4"
     commands:
-    - phpunit tests --no-coverage --bootstrap vendor/autoload.php --testdox-html index.html
+    - phpunit tests --no-coverage --testdox-html index.html
     report:
       index: index.html
     checkpoints:
@@ -78,7 +78,7 @@ stages:
     displayName: 生成测试覆盖率报告
     phpVersion: "8.4"
     commands:
-    - phpunit tests --bootstrap vendor/autoload.php --coverage-clover coverage.xml --coverage-html coverage
+    - phpunit tests --coverage-clover coverage.xml --coverage-html coverage
     - echo ">>> 覆盖率报告已生成: coverage/index.html"
     report:
       index: coverage/index.html

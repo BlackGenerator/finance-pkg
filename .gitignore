@@ -1,3 +1,4 @@
 .idea/
 /vendor/
 /.reasonix/
+/phpunit.cache/
