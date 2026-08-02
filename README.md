@@ -4,6 +4,7 @@
 [![PHP](https://img.shields.io/badge/php-%3E%3D8.4-777bb3.svg)](https://php.net)
 [![PHPUnit](https://img.shields.io/badge/tests-PHPUnit%2011-8a2be2.svg)](tests)
 [![Gitee CI](https://gitee.com/miaoche168/FinancePkg/badge/ci.svg?theme=flat)](https://gitee.com/miaoche168/FinancePkg/actions)
+[![GitHub Actions](https://github.com/miaoche168/FinancePkg/actions/workflows/ci.yml/badge.svg)](https://github.com/miaoche168/FinancePkg/actions/workflows/ci.yml)
 
 一个面向融资租赁/分期还款的 PHP Composer 库，提供多种还款方案的金额与日期计算能力。
 
@@ -299,6 +300,36 @@ php vendor/bin/phpunit tests --no-coverage
 由于自定义镜像已预装 Xdebug，覆盖率 Stage 可正常生成报告，且为**自动触发**。
 
 配置文件见：[`Dockerfile`](Dockerfile) | [`.gitee-ci.yml`](.gitee-ci.yml)
+
+---
+
+## GitHub Actions
+
+项目同时支持 GitHub Actions 流水线，配置文件见 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)。
+
+### 触发条件
+
+push / pull_request → `master`、`main` 分支
+
+### Jobs
+
+| Job | 作用 |
+|---|---|
+| `test` | PHP 语法检查 + PHPUnit 单元测试 + 覆盖率报告 + 上传 artifacts |
+| `static-analysis` | PHPStan 静态分析（`continue-on-error: true`） |
+| `build` | 打包制品（依赖 `test` 通过后执行） |
+
+### 与 Gitee CI 的区别
+
+| 特性 | Gitee CI | GitHub Actions |
+|---|---|---|
+| 镜像 | 自定义 Docker 镜像（ACR + Xdebug） | `shivammathur/setup-php` 官方 action |
+| 覆盖率 | ✅ 支持（Xdebug 预装） | ✅ 支持（`coverage: xdebug`） |
+| 静态分析 | ❌ 未配置 | ✅ PHPStan（选装） |
+| 制品上传 | 流水线内 artifacts | `actions/upload-artifact` |
+| 触发 | push / 手动 | push / pull_request |
+
+> 徽章使用前提：`miaoche168/FinancePkg` 仓库已同步到 GitHub。若未同步，徽章链接无效，但流水线配置本身可直接使用。
 
 ---
 
