@@ -1,77 +1,149 @@
-# Gitee 流水线配置
-# 仓库：miaoche168/FinancePkg
-# 语言：PHP 8.4
-# 触发：push / pull_request → master
-#
-# 使用方式：
-#   1. 将本文件保存为仓库根目录的 .gitee-ci.yml
-#   2. 在 Gitee 仓库管理 → 流水线 中启用
-#   3. 每次 push 到 master 或提交 PR 时自动触发
-
-image: maoxianwei/php:8.4
-
+version: "1.0"
+name: 测试、语法检查、覆盖率报告
+displayName: 测试、语法检查、覆盖率报告
 stages:
-  - install
-  - test
-  - static-analysis
+- name: 测试
+  displayName: 测试
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: build@php
+    name: install
+    displayName: 安装依赖
+    phpVersion: "8.4"
+    commands:
+    - composer config -g secure-http false
+    - composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
+    - COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --optimize-autoloader
+    - echo ">>> PHP version:" && php -v
+    notify: []
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
 
-variables:
-  COMPOSER_ALLOW_SUPERUSER: "1"
-  COMPOSER_FLAGS: "--no-interaction --prefer-dist --optimize-autoloader"
+- name: 单元测试
+  displayName: 单元测试
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: ut@php
+    name: phpunit
+    displayName: PHP 单元测试 (PHPUnit 11)
+    phpVersion: "8.4"
+    commands:
+    - php vendor/bin/phpunit tests --no-coverage --testdox-html index.html
+    report:
+      index: index.html
+    checkpoints:
+      key: TestPassRate
+      relationalOperator: '>='
+      value: "1"
+      logicalOperator: '&&'
+    notify: []
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
 
-install:
-  stage: install
-  script:
-    - echo ">>> Installing dependencies..."
-    - composer install $COMPOSER_FLAGS
-  cache:
-    paths:
-      - vendor/
-    policy: pull-push
-  artifacts:
-    paths:
-      - vendor/
-      - composer.lock
-    expire_in: 1 hour
+- name: 代码检查
+  displayName: 代码检查
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: build@php
+    name: lint
+    displayName: PHP 语法检查
+    phpVersion: "8.4"
+    commands:
+    - echo ">>> 检查 src/ 和 tests/ 下所有 .php 文件的语法..."
+    - for f in $(find src tests -name '*.php'); do php -l "$f"; done
+    - echo ">>> 语法检查完成"
+    notify: []
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "1"
+        memory: "2"
 
-phpunit-test:
-  stage: test
-  script:
-    - echo ">>> Running PHPUnit tests..."
-    - php vendor/bin/phpunit tests --no-coverage --testdox
-  dependencies:
-    - install
-
-php-lint:
-  stage: test
-  script:
-    - echo ">>> Linting PHP syntax..."
-    - find src tests -name '*.php' -exec php -l {} \; | grep -v "^No syntax errors" || true
-    - echo ">>> Lint complete"
-  dependencies:
-    - install
-
-phpstan:
-  stage: static-analysis
-  script:
-    - echo ">>> Checking for PHPStan availability..."
-    - composer show phpstan/phpstan > /dev/null 2>&1 && \
-        php vendor/bin/phpstan analyse src tests --level=4 --no-progress || \
-        echo "phpstan/phpstan not installed; skip static analysis"
-  dependencies:
-    - install
-  allow_failure: true
-
-publish-coverage:
-  stage: static-analysis
-  script:
-    - echo ">>> Generating test coverage report..."
+- name: 覆盖率报告
+  displayName: 覆盖率报告
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: ut@php
+    name: coverage
+    displayName: 生成测试覆盖率报告
+    phpVersion: "8.4"
+    commands:
     - php vendor/bin/phpunit tests --coverage-clover coverage.xml --coverage-html coverage
-    - echo "Coverage report generated at coverage/index.html"
-  artifacts:
-    paths:
-      - coverage/
-    expire_in: 1 week
-  dependencies:
-    - install
-  allow_failure: true
+    - echo ">>> 覆盖率报告已生成: coverage/index.html"
+    report:
+      index: coverage/index.html
+      type: coverage
+    artifacts:
+    - name: COVERAGE_ARTIFACT
+      path:
+      - ./coverage/
+      type: .tar.gz
+    notify: []
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "2"
+        memory: "4"
+
+- name: 构建制品
+  displayName: 构建制品
+  strategy: naturally
+  trigger: auto
+  steps:
+  - step: build@php
+    name: build
+    displayName: 构建包制品
+    phpVersion: "8.4"
+    commands:
+    - echo ">>> 构建包制品..."
+    - mkdir -p dist
+    - tar czf dist/financepkg.tar.gz src/ bin/ composer.json composer.lock README.md .gitignore
+    - echo ">>> 制品已生成: dist/financepkg.tar.gz"
+    artifacts:
+    - name: BUILD_ARTIFACT
+      path:
+      - ./dist/
+      type: .tar.gz
+    notify: []
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "1"
+        memory: "2"
+
+- name: 发布
+  displayName: 发布
+  strategy: naturally
+  trigger: manual
+  steps:
+  - step: publish@release_artifacts
+    name: release
+    displayName: 发布制品
+    dependArtifact: BUILD_ARTIFACT
+    version: 1.0.0.0
+    autoIncrement: true
+    notify: []
+    strategy:
+      retry: "0"
+      resource:
+        cpu: "1"
+        memory: "2"
+triggers:
+  trigger: auto
+  branches:
+    include:
+    - master
+    - main
+notify: []
+strategy:
+  blocking: true
