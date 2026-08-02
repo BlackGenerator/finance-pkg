@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PHP](https://img.shields.io/badge/php-%3E%3D8.4-777bb3.svg)](https://php.net)
 [![PHPUnit](https://img.shields.io/badge/tests-PHPUnit%2011-8a2be2.svg)](tests)
+[![Gitee CI](https://gitee.com/miaoche168/FinancePkg/badge/ci.svg?theme=flat)](https://gitee.com/miaoche168/FinancePkg/actions)
 
 一个面向融资租赁/分期还款的 PHP Composer 库，提供多种还款方案的金额与日期计算能力。
 
@@ -17,6 +18,7 @@
 - [CLI 工具](#cli-工具)
 - [单元测试](#单元测试)
 - [异常处理](#异常处理)
+- [持续集成（Gitee CI）](#持续集成gitee-ci)
 - [项目结构](#项目结构)
 - [许可](#许可)
 
@@ -221,6 +223,31 @@ php vendor/bin/phpunit tests --no-coverage
 
 ---
 
+## 持续集成（Gitee CI）
+
+项目配置了 Gitee 流水线（`.gitee-ci.yml`），每次 push 到 `master` 或 `main` 分支自动触发。
+
+### 流水线 Stage
+
+| Stage | Step | 作用 |
+|---|---|---|
+| 测试 | 安装依赖 | 配置阿里 Composer 镜像，`composer install` |
+| 单元测试 | PHPUnit 11 | 运行 62 个测试，生成 `testdox-html` 报告 |
+| 代码检查 | PHP 语法检查 | `php -l` 检查 `src/` 和 `tests/` 全部文件 |
+| 覆盖率报告 | 生成报告 | `coverage.xml` + HTML，上传为 artifacts |
+| 构建制品 | 打包 | `tar.gz` 包含 `src/`、`bin/`、配置文件、README |
+| 发布 | 手动触发 | `publish@release_artifacts`，版本号自动递增 |
+
+### 使用
+
+1. 登录 Gitee → 仓库管理 → 流水线 → 启用
+2. 每次 push 自动运行测试和语法检查
+3. 发布阶段需手动触发，版本号自动递增
+
+配置文件见：[`.gitee-ci.yml`](.gitee-ci.yml)
+
+---
+
 ## 项目结构
 
 ```
@@ -259,6 +286,7 @@ FinancePkg/
 │   ├── EqualPrincipalTest.php
 │   └── FinancingEqualPrincipalTest.php
 ├── Test.php                        # 手动演示脚本
+├── .gitee-ci.yml                   # Gitee 流水线配置
 ├── composer.json
 └── .gitignore
 ```
