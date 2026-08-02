@@ -72,6 +72,7 @@ stages:
     - composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
     - COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --optimize-autoloader
     - php -m 2>/dev/null | grep -qiE "xdebug|pcov" && XDEBUG_MODE=coverage vendor/bin/phpunit tests --coverage-clover coverage.xml --coverage-html coverage || echo ">>> 跳过覆盖率报告（无 coverage driver）"
+    - mkdir -p coverage  # 确保 artifacts 路径存在，避免 cp 失败
     - echo ">>> 覆盖率报告阶段完成"
     report:
       index: coverage/index.html
