@@ -60,13 +60,18 @@ stages:
     displayName: 生成测试覆盖率报告
     phpVersion: "8.4"
     commands:
-    - echo ">>> 覆盖率报告阶段（需 Xdebug/PCOV，请确保 PHP 环境已安装覆盖率驱动）"
+    - echo ">>> 安装覆盖率驱动 (PCOV) ..."
+    - (pecl install pcov 2>/dev/null && echo "extension=pcov.so" > $(php --ini | grep "Scan for additional" | cut -d: -f2)/pcov.ini 2>/dev/null) || (apt-get update -y 2>/dev/null && apt-get install -y php-pcov 2>/dev/null) || echo ">>> PCOV 安装失败，尝试 Xdebug"
+    - (pecl install xdebug 2>/dev/null && echo "zend_extension=xdebug.so" > $(php --ini | grep "Scan for additional" | cut -d: -f2)/xdebug.ini 2>/dev/null) || (apt-get update -y 2>/dev/null && apt-get install -y php-xdebug 2>/dev/null) || echo ">>> Xdebug 安装失败"
+    - php -m 2>/dev/null | grep -iE "xdebug|pcov" && echo ">>> 覆盖率驱动已就绪" || echo ">>> 警告: 未检测到 coverage driver"
     - composer config -g secure-http false
     - composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
     - COMPOSER_ALLOW_SUPERUSER=1 composer install --no-interaction --prefer-dist --optimize-autoloader
-    - php -m 2>/dev/null | grep -iE "xdebug|pcov" || echo ">>> 警告: 未检测到 coverage driver（xdebug/pcov），覆盖率报告可能不可用"
-    - phpunit tests --coverage-clover coverage.xml --coverage-html coverage || echo ">>> 覆盖率报告生成失败（缺少 coverage driver），跳过"
+    - XDEBUG_MODE=coverage phpunit tests --coverage-clover coverage.xml --coverage-html coverage
     - echo ">>> 覆盖率报告位置: coverage/index.html"
+    report:
+      index: coverage/index.html
+      type: coverage
     artifacts:
     - name: COVERAGE_ARTIFACT
       path:
