@@ -10,16 +10,9 @@ stages:
   - step: build@docker
     name: build-image
     displayName: 构建 PHP 8.4 + Xdebug 镜像
-    type: cert
-    certificate: ""
-    repository: ""
-    username: ""
-    password: ""
     tag: "${GITEE_PIPELINE_BUILD_NUMBER}"
     dockerfile: ./Dockerfile
     context: ""
-    artifacts: []
-    isCache: false
     processorType: "[amd64]"
     outParamsAlias:
       GITEE_DOCKER_IMAGE: GITEE_DOCKER_IMAGE_0
