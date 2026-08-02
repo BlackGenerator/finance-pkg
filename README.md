@@ -266,20 +266,30 @@ php vendor/bin/phpunit tests --no-coverage
 
 | Stage | Step | 作用 |
 |---|---|---|
-| 测试 | 安装依赖 | 配置阿里 Composer 镜像，`composer install` |
+| 构建镜像 | 构建 Docker 镜像 | 基于 `Dockerfile` 构建 PHP 8.4 + Xdebug 镜像 |
 | 单元测试 | PHPUnit 11 | 运行 77 个测试，生成 `testdox-html` 报告 |
-| 代码检查 | PHP 语法检查 | `php -l` 检查 `src/` 和 `tests/` 全部文件 |
-| 覆盖率报告 | 生成报告 | `coverage.xml` + HTML，上传为 artifacts |
+| 代码检查 | PHP 语法检查 | `parallel-lint` 并行检查 `src/` 和 `tests/` |
+| 覆盖率报告 | 生成报告 | 手动触发，`coverage.xml` + HTML，上传为 artifacts |
 | 构建制品 | 打包 | `tar.gz` 包含 `src/`、`bin/`、配置文件、README |
 | 发布 | 手动触发 | `publish@release_artifacts`，版本号自动递增 |
 
-### 使用
+### 镜像说明
 
-1. 登录 Gitee → 仓库管理 → 流水线 → 启用
-2. 每次 push 自动运行测试和语法检查
-3. 发布阶段需手动触发，版本号自动递增
+流水线使用自定义 Docker 镜像（`Dockerfile`），基于 `php:8.4-cli` 预装：
 
-配置文件见：[`.gitee-ci.yml`](.gitee-ci.yml)
+- Xdebug 3.x（覆盖率驱动，`xdebug.mode=coverage`）
+- Composer（最新版）
+- git、unzip、zip 扩展
+
+镜像构建后自动缓存，后续 Stage 通过 `execute@docker` 复用，无需每次重新安装依赖。
+
+### 覆盖率报告
+
+由于自定义镜像已预装 Xdebug，覆盖率 Stage 可正常生成报告。
+
+> 之前的 `build@php` / `ut@php` 步骤受限于 Gitee 容器环境，无法安装 Xdebug/PCOV。迁移到 `build@docker` + `execute@docker` 后，环境完全可控。
+
+配置文件见：[`Dockerfile`](Dockerfile) | [`.gitee-ci.yml`](.gitee-ci.yml)
 
 ---
 
@@ -322,6 +332,7 @@ FinancePkg/
 │   └── FinancingEqualPrincipalTest.php
 ├── Test.php                        # 手动演示脚本
 ├── CODE_QUALITY_REPORT.md          # 代码质量分析报告
+├── Dockerfile                      # 流水线 Docker 镜像（PHP 8.4 + Xdebug）
 ├── .gitee-ci.yml                   # Gitee 流水线配置
 ├── composer.json
 └── .gitignore
