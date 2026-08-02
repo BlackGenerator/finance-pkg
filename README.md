@@ -17,6 +17,7 @@
 - [API 参考](#api-参考)
 - [CLI 工具](#cli-工具)
 - [单元测试](#单元测试)
+- [代码质量报告](#代码质量报告)
 - [异常处理](#异常处理)
 - [持续集成（Gitee CI）](#持续集成gitee-ci)
 - [项目结构](#项目结构)
@@ -204,10 +205,44 @@ php vendor/bin/phpunit tests --no-coverage
 |---|---|---|
 | `BeforeInterestTest` | 11 | 先息后本金额计算 + 异常 |
 | `EqualPrincipalTest` | 9 | 等本等息金额计算 + 异常 |
-| `FinancingEqualPrincipalTest` | 9 | 融资等本等息 + 异常 |
+| `FinancingEqualPrincipalTest` | 10 | 融资等本等息 + 异常 |
 | `EqualLimitTest` | 12 | 等额本息 + principal 校验异常 |
 | `RepaymentTestCase`（通用） | 21 | 结构校验、参数异常、日期异常 |
-| **合计** | **62** | 118 条断言 |
+| `RepaymentCalculatorTest` | 13 | CLI 工具参数解析、执行、输出 |
+| **合计** | **77** | 141 条断言 |
+
+---
+
+## 代码质量报告
+
+项目已完成全量代码质量分析，报告见 [`CODE_QUALITY_REPORT.md`](CODE_QUALITY_REPORT.md)。
+
+### 已知问题概览
+
+| 严重度 | 数量 | 涉及文件 |
+|---|---|---|
+| Critical | 6 | `EqualLimitAbstract.php`（4）、`DateTrait.php`（2） |
+| High | 1 | `RepaymentCalculator.php` |
+| Medium | 2 | `RepaymentCalculator.php` |
+| Major | 5 | `DateTrait.php`、`EqualLimitAbstract.php` |
+| Minor | 4 | 多个文件 |
+
+### 核心 Critical 问题
+
+| # | 文件 | 问题 |
+|---|---|---|
+| 1 | `EqualLimitAbstract.php` | `static $principal` 跨实例共享，并发下数据互相覆盖 |
+| 2 | `EqualLimitAbstract.php` | `for ($i<=$count)` 循环越界，数组偏移溢出 |
+| 3 | `EqualLimitAbstract.php` | `surplusInterest()` 忽略 `$currentNper`，始终返回总利息 |
+| 4 | `EqualLimitAbstract.php` | `surplusPrincipal()` 永远返回原始金额，剩余本金计算完全错误 |
+| 5 | `DateTrait.php` | `dateAddMonth()` 用 `+30 天` 模拟加一个月，每月漂移 1–2 天 |
+| 6 | `DateTrait.php` | 月末截断缺失（1月31日 → 2月结果不可能是31日） |
+
+### 完整报告
+
+详见 [`CODE_QUALITY_REPORT.md`](CODE_QUALITY_REPORT.md)，包含每项问题的代码行号、严重度、影响分析及修复建议。
+
+> ⚠️ 注意：`EqualLimitAbstract` 虽测试覆盖率 100%，但其 `surplusInterest()` 和 `surplusPrincipal()` 的业务逻辑本身有误，覆盖率无法发现逻辑缺陷。建议在修复逻辑后重新设计对应测试。
 
 ---
 
@@ -232,7 +267,7 @@ php vendor/bin/phpunit tests --no-coverage
 | Stage | Step | 作用 |
 |---|---|---|
 | 测试 | 安装依赖 | 配置阿里 Composer 镜像，`composer install` |
-| 单元测试 | PHPUnit 11 | 运行 62 个测试，生成 `testdox-html` 报告 |
+| 单元测试 | PHPUnit 11 | 运行 77 个测试，生成 `testdox-html` 报告 |
 | 代码检查 | PHP 语法检查 | `php -l` 检查 `src/` 和 `tests/` 全部文件 |
 | 覆盖率报告 | 生成报告 | `coverage.xml` + HTML，上传为 artifacts |
 | 构建制品 | 打包 | `tar.gz` 包含 `src/`、`bin/`、配置文件、README |
@@ -286,6 +321,7 @@ FinancePkg/
 │   ├── EqualPrincipalTest.php
 │   └── FinancingEqualPrincipalTest.php
 ├── Test.php                        # 手动演示脚本
+├── CODE_QUALITY_REPORT.md          # 代码质量分析报告
 ├── .gitee-ci.yml                   # Gitee 流水线配置
 ├── composer.json
 └── .gitignore
